@@ -1,0 +1,84 @@
+<section id="filter" class="fb" style="position:relative;height:620vh;background:#071326" aria-label="How we choose">
+<style>
+.fb .vw{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.fb .wrap{width:100%;max-width:1240px;margin:0 auto;padding:84px 48px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:72px;align-items:center}
+.fb .k{margin:0 0 14px;font:600 12px Inter,Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8FB8E0}
+.fb h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(30px,3vw,42px);line-height:1.06;color:#fff}
+.fb .bar{display:flex;gap:6px;margin:30px 0 26px}
+.fb .bar i{flex:1;height:3px;border-radius:3px;background:rgba(143,184,224,.18);transition:background .5s}
+.fb .bar i.on{background:#8FB8E0}
+.fb .msgs{position:relative;min-height:300px}
+.fb .msg{position:absolute;inset:0;opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
+.fb .msg.on{opacity:1;transform:none;pointer-events:auto}
+.fb .step{font:600 12px Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#E7A28B}
+.fb .msg h3{margin:10px 0 10px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(28px,2.7vw,38px);line-height:1.1;color:#fff}
+.fb .msg p{margin:0;max-width:440px;font:400 16px/1.6 Inter,Arial,sans-serif;color:#B9CADC}
+.fb .left{margin-top:22px;display:flex;align-items:baseline;gap:12px;font:500 14px Inter,Arial,sans-serif;color:#8FA6C0}
+.fb .left b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:48px;line-height:1;color:#fff;font-variant-numeric:tabular-nums;min-width:1.4em}
+.fb .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fb .chips a{padding:10px 16px;border-radius:999px;border:1px solid rgba(143,184,224,.45);color:#E8F0F8;text-decoration:none;font:500 14px Inter,Arial,sans-serif}
+.fb .chips a:hover{background:#8FB8E0;color:#071326}
+.fb .note{margin-top:18px;font:400 11px Inter,Arial,sans-serif;letter-spacing:.04em;color:#5F7792}
+.fb .field{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(8px,1.2vw,16px);width:min(100%,520px);margin:0 auto;aspect-ratio:1}
+.fb .d{border-radius:50%;background:#33496A;transition:background .45s ease,opacity .7s ease .35s,transform .7s ease .35s,box-shadow .6s ease}
+.fb .d.hit{background:#E7A28B}
+.fb .d.gone{opacity:.07;transform:scale(.55)}
+.fb .d.win{background:#8FB8E0;transform:scale(1.25);box-shadow:0 0 0 6px rgba(143,184,224,.18),0 0 34px rgba(143,184,224,.65)}
+@media(max-width:860px){
+.fb .wrap{grid-template-columns:1fr;gap:22px;padding:70px 22px 24px}
+.fb .field{width:min(74vw,300px);gap:8px;order:-1}
+.fb h2{font-size:26px}.fb .k{margin-bottom:8px}
+.fb .bar{margin:16px 0 14px}.fb .msgs{min-height:250px}
+.fb .msg h3{font-size:25px;margin:6px 0 6px}.fb .msg p{font-size:14.5px}
+.fb .left{margin-top:12px}.fb .left b{font-size:36px}
+}
+@media(prefers-reduced-motion:reduce){.fb .d,.fb .msg{transition-duration:.01s;transition-delay:0s}}
+</style>
+<div class="vw"><div class="wrap">
+  <div>
+    <p class="k">How we choose</p>
+    <h2>The market is noise.<br>We filter it, five times.</h2>
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="msgs">
+      <div class="msg on"><span class="step">The starting point</span><h3>Most of what you’re offered won’t make the cut.</h3><p>Launches, brokers and “limited” deals all compete for your money. We start with everything, then remove what doesn’t hold up.</p><div class="left"><b>100</b><span>options on the table</span></div></div>
+      <div class="msg"><span class="step">Filter 1 of 5</span><h3>Developer track record</h3><p>We remove developers without a proven record of delivery, funding and build quality.</p><div class="left"><b>64</b><span>of 100 left</span></div></div>
+      <div class="msg"><span class="step">Filter 2 of 5</span><h3>Location demand</h3><p>We remove areas where demand rests on hype rather than jobs, infrastructure and tenants.</p><div class="left"><b>38</b><span>of 100 left</span></div></div>
+      <div class="msg"><span class="step">Filter 3 of 5</span><h3>Building &amp; micro-market</h3><p>We remove buildings that underperform within their own community.</p><div class="left"><b>19</b><span>of 100 left</span></div></div>
+      <div class="msg"><span class="step">Filter 4 of 5</span><h3>Unit &amp; exit liquidity</h3><p>We remove layouts, floors and views that will be hard to rent out or resell.</p><div class="left"><b>8</b><span>of 100 left</span></div></div>
+      <div class="msg"><span class="step">Filter 5 of 5</span><h3>Your goals</h3><p>We keep only what fits your budget, your timeline and what your capital needs to do.</p><div class="left"><b>3</b><span>of 100 left</span></div></div>
+      <div class="msg"><span class="step" style="color:#8FB8E0">Your shortlist</span><h3>Three options, each built around your goal.</h3><p>What’s left is a short list you can actually decide on, with the reasons behind every one.</p><div class="chips"><a href="#strategies">Capital growth</a><a href="#strategies">Rental income</a><a href="#strategies">Golden Visa route</a></div></div>
+    </div>
+    <p class="note">Numbers are illustrative.</p>
+  </div>
+  <div class="field" aria-hidden="true"></div>
+</div></div>
+<script>
+(function(){
+var sec=document.querySelector('.fb');if(!sec)return;
+var field=sec.querySelector('.field'),msgs=sec.querySelectorAll('.msg'),segs=sec.querySelectorAll('.bar i');
+// 100 dots: removal step 1..5, or 6 = survivor. Removes 36, 26, 19, 11, 5; keeps 3.
+var plan=[],counts=[36,26,19,11,5],win=[34,56,63];
+for(var k=0;k<5;k++)for(var j=0;j<counts[k];j++)plan.push(k+1);
+var seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280;}
+for(var i=plan.length-1;i>0;i--){var r=Math.floor(rnd()*(i+1)),t=plan[i];plan[i]=plan[r];plan[r]=t;}
+var dots=[],pi=0;
+for(var n=0;n<100;n++){var d=document.createElement('i');d.className='d';d.dataset.k=win.indexOf(n)>=0?6:plan[pi++];field.appendChild(d);dots.push(d);}
+var cur=-1,timers=[];
+function show(s){
+  if(s===cur)return;cur=s;
+  timers.forEach(clearTimeout);timers=[];
+  msgs.forEach(function(m,i){m.classList.toggle('on',i===s);});
+  segs.forEach(function(g,i){g.classList.toggle('on',i<s);});
+  dots.forEach(function(d){var k=+d.dataset.k;
+    d.classList.toggle('win',s===6&&k===6);
+    if(k===6){d.classList.remove('gone');d.classList.remove('hit');}
+    else if(k<s){d.classList.add('gone');d.classList.remove('hit');}
+    else if(k===s){d.classList.add('hit');d.classList.add('gone');}
+    else{d.classList.remove('gone');d.classList.remove('hit');}
+  });
+}
+function upd(){var r=sec.getBoundingClientRect(),H=innerHeight,p=-r.top/(sec.offsetHeight-H);p=p<0?0:p>1?1:p;show(Math.min(6,Math.floor(p*7)));}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
+</script>
+</section>
