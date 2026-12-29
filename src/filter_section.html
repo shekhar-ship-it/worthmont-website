@@ -1,0 +1,40 @@
+<section id="filter" class="sieve" style="position: relative; height: 640vh; background: #071326">
+<div style="position: sticky; top: 0; height: 100vh; overflow: hidden; padding: 92px 24px 24px">
+<div style="max-width: 1360px; height: 100%; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 20px 48px; align-content: stretch">
+<div class="steps" style="flex: 1 1 340px; max-width: 420px; display: flex; flex-direction: column; min-height: 0">
+<p style="margin: 0 0 10px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #8FB8E0; font-weight: 600">How we choose</p>
+<h2 class="serif" style="margin: 0; font-size: clamp(30px, 3.2vw, 46px); line-height: 1.04; color: #FFFFFF">The market is noise. We filter it, five times.</h2>
+<div style="margin: 22px 0 6px; display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.12em; color: #6F86A3"><span>MARKET NOISE</span><span>YOUR SHORTLIST</span></div>
+<div style="height: 6px; border-radius: 6px; background: rgba(214,230,245,0.12); overflow: hidden"><div class="meter" style="height: 100%; background: linear-gradient(90deg, #E7A28B, #8FB8E0); transform-origin: left"></div></div>
+<div style="position: relative; margin-top: 22px; display: flex; flex-direction: column; gap: 14px">
+<div aria-hidden="true" style="position: absolute; left: 15px; top: 16px; bottom: 16px; width: 2px; background: rgba(214,230,245,0.12)"></div>
+<div class="sline" aria-hidden="true" style="position: absolute; left: 15px; top: 16px; bottom: 16px; width: 2px; background: #8FB8E0; transform-origin: top"></div>
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
+<div class="{{ s.cls }}" style="position: relative; display: flex; gap: 16px; align-items: flex-start; opacity: 0.35">
+<span class="dot" style="flex: none; width: 32px; height: 32px; border-radius: 50%; border: 2px solid #8FB8E0; background: #071326; color: #8FB8E0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">{{ s.n }}</span>
+<div><p class="serif" style="margin: 0; font-size: 24px; line-height: 1.15; color: #FFFFFF">{{ s.title }}</p><p class="sdesc" style="margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: #A9BCD3">{{ s.desc }}</p></div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="position: relative; flex: 999 1 520px; min-height: 0; min-width: 0">
+<div class="grid tilegrid" style="height: 100%; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 10px">
+<sc-for list="{{ tiles }}" as="t" hint-placeholder-count="42">
+<div class="tile {{ t.cls }}" style="min-height: 0; animation-range: {{ t.range }}">
+<div class="{{ t.inner }}" style="height: 100%; position: relative; overflow: hidden; border-radius: 12px; background: #0C1E3B; border: 1px solid rgba(214,230,245,0.1); padding: 10px 12px; display: flex; flex-direction: column; justify-content: flex-end; animation-delay: {{ t.delay }}">
+<sc-if value="{{ t.img }}" hint-placeholder-val="{{ false }}"><img src="{{ t.img }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: {{ t.filter }}"></sc-if>
+<span style="position: relative; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: {{ t.color }}; line-height: 1.2">{{ t.label }}</span>
+<span style="position: relative; font-size: 10px; color: #7C93AE; line-height: 1.2">{{ t.sub }}</span>
+</div>
+</div>
+</sc-for>
+</div>
+<div class="res" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; align-content: center">
+<sc-for list="{{ results }}" as="r" hint-placeholder-count="3">
+<a class="{{ r.cls }} pcard" href="#strategies" style="position: relative; display: block; height: min(56vh, 480px); border-radius: 22px; overflow: hidden; color: #FFFFFF"><img class="pimg" src="{{ r.img }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><div style="position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgba(7,19,38,0.94))"></div><div style="position: absolute; left: 22px; right: 22px; bottom: 22px"><p style="margin: 0; font-size: 12px; letter-spacing: 0.2em; color: #A9CBEA; font-weight: 600">SHORTLIST · {{ r.tag }}</p><p class="serif" style="margin: 6px 0 0; font-size: 32px; line-height: 1.05">{{ r.title }}</p><p style="margin: 6px 0 0; font-size: 14px; color: #C9D8E8">{{ r.copy }}</p></div></a>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</section>

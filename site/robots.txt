@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /index-signal.html
+Sitemap: https://www.worthmont.com/sitemap.xml
