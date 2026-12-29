@@ -85,9 +85,7 @@ body{margin:0;background:#071326}a{color:#D6E6F5;text-decoration:none}a:hover{co
 .lz-p b{color:#fff;font-weight:600}
 .lz-cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
 .lz-cta a{cursor:pointer}
-.lz-hint{pointer-events:none;display:flex;align-items:center;gap:10px;font:500 13px Inter,Arial,sans-serif;color:rgba(214,230,245,.75)}
-.lz-hint i{width:30px;height:30px;border-radius:50%;border:1px solid rgba(214,230,245,.5);position:relative}
-.lz-hint i::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#D6E6F5;animation:lzhint 2.4s ease-in-out infinite}
+.lz-hint{pointer-events:none;display:flex;align-items:center;gap:14px;padding:12px 22px 12px 14px;border-radius:999px;background:rgba(10,26,51,.55);border:1px solid rgba(214,230,245,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 12px 40px rgba(0,0,0,.35),0 0 0 0 rgba(143,184,224,.5);font:600 16px Inter,Arial,sans-serif;letter-spacing:.01em;color:#fff;animation:lzpill 2.6s ease-in-out infinite;transition:opacity .6s,transform .6s}.lz-hint b{color:#A9CBEA;font-weight:600}.lz-hint i{flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid #D6E6F5;position:relative;box-shadow:inset 0 0 14px rgba(143,184,224,.35)}.lz-hint i::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;box-shadow:0 0 10px #8FB8E0;animation:lzhint 2.4s ease-in-out infinite}@keyframes lzpill{0%,100%{box-shadow:0 12px 40px rgba(0,0,0,.35),0 0 0 0 rgba(143,184,224,.45)}50%{box-shadow:0 12px 40px rgba(0,0,0,.35),0 0 0 10px rgba(143,184,224,0)}}.lz.lz-used .lz-hint{animation:none}
 @keyframes lzhint{0%,100%{transform:translate(-6px,0)}50%{transform:translate(6px,0)}}
 .lz-shade{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 12% 88%,rgba(7,19,38,.88),rgba(7,19,38,.55) 45%,transparent 75%);pointer-events:none}
 .lz h1,.lz p{text-wrap:balance}
@@ -143,7 +141,7 @@ body.past-hero .mcta{opacity:1;pointer-events:auto;transform:translate(-50%,0)!i
 <p class="lz-p">The market sells hype. We cut through it, so your capital only meets the few properties built to perform. <b>Strategy first. Property second.</b></p>
 <div class="lz-cta"><a class="btn" href="#contact" style="color:#0A1A33;padding:17px 30px;border-radius:999px;font:600 15px Inter,Arial,sans-serif">Book a strategy call</a><a class="ghost" href="#filter" style="border:1px solid rgba(214,230,245,.5);padding:17px 30px;border-radius:999px;font:500 15px Inter,Arial,sans-serif">See how we filter</a></div>
 </div>
-<div class="lz-hint"><i></i><span>Move the lens to cut through the noise</span></div>
+<div class="lz-hint"><i></i><span>Move the lens to <b>cut through the noise</b></span></div>
 </div></div>
 </section>
 <script>
@@ -193,7 +191,7 @@ if(MOB){
 }
 
 var x=hx||W/2,y=hy||H/2,tx=x,ty=y,r=0,last=-1e9,t0=performance.now();
-function pt(e){var b=hero.getBoundingClientRect();var c=e.touches?e.touches[0]:e;tx=c.clientX-b.left;ty=c.clientY-b.top;last=performance.now();}
+function pt(e){if(!hero.classList.contains('lz-used')){clearTimeout(pt.t);pt.t=setTimeout(function(){hero.classList.add('lz-used');},1800);}var b=hero.getBoundingClientRect();var c=e.touches?e.touches[0]:e;tx=c.clientX-b.left;ty=c.clientY-b.top;last=performance.now();}
 function inside(e){var b=hero.getBoundingClientRect();var c=e.touches?e.touches[0]:e;return c.clientY>=b.top&&c.clientY<=b.bottom&&c.clientX>=b.left&&c.clientX<=b.right;}
 function mv(e){if(inside(e))pt(e);else last=-1e9;}
 window.addEventListener('pointermove',mv,{passive:true});window.addEventListener('mousemove',mv,{passive:true});
