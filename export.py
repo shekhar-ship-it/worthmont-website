@@ -97,6 +97,9 @@ def convert(path, title, desc, extra_js='', hero='hero_lens.html'):
         a=body.index('<section id="top"'); b=body.index('</section>',a)+10
         body=body[:a]+open('/home/claude/wm/src/'+hero).read()+body[b:]
     import os
+    if 'id="contact"' in body:
+        a=body.index('<section id="contact"'); b=body.index('</section>',a)+10
+        body=body[:a]+open('/home/claude/wm/src/contact_form.html').read()+body[b:]
     if os.environ.get('FILTER')=='b' and 'id="filter"' in body:
         a=body.index('<section id="filter"'); b=body.index('</section>',a)+10
         body=body[:a]+open('/home/claude/wm/src/filter_b.html').read()+body[b:]

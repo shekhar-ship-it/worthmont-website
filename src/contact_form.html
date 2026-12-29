@@ -1,0 +1,109 @@
+<section id="contact" class="cf" style="position:relative;padding:150px 24px 130px;overflow:hidden;background:#071326">
+<img src="IMG:city_marina" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4">
+<div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(circle at 30% 50%,rgba(7,19,38,.6),rgba(7,19,38,.96))"></div>
+<style>
+.cf .in{position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:64px;align-items:center}
+.cf h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(44px,5.6vw,84px);line-height:.98;color:#fff}
+.cf h2 em{font-style:italic;color:#A9CBEA}
+.cf .lead{margin:26px 0 0;max-width:480px;color:#C9D8E8;font:400 18px/1.6 Inter,Arial,sans-serif}
+.cf .pts{list-style:none;margin:26px 0 0;padding:0;color:#C9D8E8;font:400 15px/1.5 Inter,Arial,sans-serif}
+.cf .pts li{padding-left:22px;position:relative;margin:8px 0}
+.cf .pts li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border:1.5px solid #8FB8E0;transform:rotate(45deg)}
+.cf .wa{display:inline-flex;align-items:center;gap:10px;margin-top:30px;border:1px solid rgba(214,230,245,.45);padding:14px 24px;border-radius:999px;color:#E8F0F8;text-decoration:none;font:500 15px Inter,Arial,sans-serif}
+.cf .wa:hover{background:rgba(214,230,245,.08)}
+.cf form,.cf .done{background:rgba(10,26,51,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(143,184,224,.22);border-radius:20px;padding:34px 32px 30px}
+.cf .ft{margin:0 0 4px;font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;color:#fff}
+.cf .fs{margin:0 0 22px;color:#9FB4CC;font:400 14px Inter,Arial,sans-serif}
+.cf .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cf label{display:block;margin-bottom:12px;font:500 12px Inter,Arial,sans-serif;letter-spacing:.06em;color:#9FB4CC}
+.cf input,.cf select,.cf textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px 14px;border-radius:10px;border:1px solid rgba(143,184,224,.28);background:rgba(7,19,38,.7);color:#fff;font:400 15px Inter,Arial,sans-serif;outline:none;transition:border-color .2s}
+.cf select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8FB8E0 50%),linear-gradient(135deg,#8FB8E0 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+.cf select option{color:#0A1A33}
+.cf textarea{min-height:84px;resize:vertical}
+.cf input:focus,.cf select:focus,.cf textarea:focus{border-color:#8FB8E0}
+.cf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cf .ts{margin:6px 0 14px;min-height:65px}
+.cf button{width:100%;padding:16px;border:0;border-radius:999px;background:#D6E6F5;color:#0A1A33;font:600 16px Inter,Arial,sans-serif;cursor:pointer;transition:background .2s,opacity .2s}
+.cf button:hover{background:#fff}.cf button[disabled]{opacity:.6;cursor:wait}
+.cf .err{display:none;margin:12px 0 0;padding:10px 12px;border-radius:10px;background:rgba(231,162,139,.14);color:#F2C1B1;font:400 14px Inter,Arial,sans-serif}
+.cf .priv{margin:12px 0 0;color:#6F86A3;font:400 12px/1.5 Inter,Arial,sans-serif;text-align:center}
+.cf .done{display:none;text-align:center;padding:56px 32px}
+.cf .done .tick{width:56px;height:56px;margin:0 auto 18px;border-radius:50%;border:2px solid #8FB8E0;display:flex;align-items:center;justify-content:center;color:#8FB8E0;font-size:26px}
+.cf .done p{color:#C9D8E8;font:400 16px/1.6 Inter,Arial,sans-serif;margin:8px 0 0}
+@media(max-width:900px){.cf{padding:110px 20px 120px!important}.cf .in{grid-template-columns:1fr;gap:36px}.cf h2{font-size:44px}.cf .lead{font-size:16px}.cf form,.cf .done{padding:26px 20px 22px}.cf .row{grid-template-columns:1fr;gap:0}}
+</style>
+<div class="in">
+  <div>
+    <h2 class="rv">What do you need your capital to <em>achieve?</em></h2>
+    <p class="lead rv">Book a 30-minute strategy call. No project pitches. Your goals, your options and an honest read of the market.</p>
+    <ul class="pts rv">
+      <li>A RERA-licensed advisor reviews your goals before the call</li>
+      <li>We reply within one working day</li>
+      <li>Investors from anywhere in the world, in nine languages</li>
+    </ul>
+    <a class="wa rv" href="https://wa.me/971569307073" data-track="whatsapp">Prefer WhatsApp? +971 56 930 7073</a>
+  </div>
+  <div>
+    <form id="leadForm" novalidate>
+      <p class="ft">Book your strategy call</p>
+      <p class="fs">Tell us a little about what you’re looking for.</p>
+      <label>Full name*<input name="name" autocomplete="name" required maxlength="120"></label>
+      <div class="row">
+        <label>Email*<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+        <label>Phone / WhatsApp*<input name="phone" type="tel" autocomplete="tel" required maxlength="40" placeholder="+1 555 123 4567"></label>
+      </div>
+      <div class="row">
+        <label>Country you live in<input name="country" autocomplete="country-name" maxlength="80"></label>
+        <label>Budget<select name="budget"><option value="">Select</option><option>Under AED 1M</option><option>AED 1M – 2M</option><option>AED 2M – 5M</option><option>AED 5M+</option><option>Not sure yet</option></select></label>
+      </div>
+      <div class="row">
+        <label>Main goal<select name="goal"><option value="">Select</option><option>Capital growth</option><option>Rental income</option><option>Holiday-home income</option><option>Golden Visa</option><option>A home for my family</option><option>Not sure yet</option></select></label>
+        <label>Timeline<select name="timeline"><option value="">Select</option><option>Within 3 months</option><option>3 – 6 months</option><option>6 – 12 months</option><option>Just exploring</option></select></label>
+      </div>
+      <label>Anything else we should know?<textarea name="message" maxlength="2000"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="ts cf-turnstile" data-sitekey="0x4AAAAAAHHlf9SW8kFjz0iH" data-theme="dark" data-size="flexible"></div>
+      <button type="submit">Request my strategy call</button>
+      <p class="err" role="alert"></p>
+      <p class="priv">We’ll only use your details to reply to your enquiry.</p>
+    </form>
+    <div class="done" role="status">
+      <div class="tick">✓</div>
+      <p class="ft" style="margin:0">Thank you. We’ve got it.</p>
+      <p>An advisor will be in touch within one working day. If it’s urgent, message us on <a href="https://wa.me/971569307073" data-track="whatsapp" style="color:#A9CBEA">WhatsApp</a>.</p>
+    </div>
+  </div>
+</div>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+(function(){
+// keep ad parameters from the landing page for the whole visit
+try{var q=new URLSearchParams(location.search),keep={};['utm_source','utm_campaign','utm_medium','utm_content','fbclid'].forEach(function(k){if(q.get(k))keep[k]=q.get(k);});
+if(Object.keys(keep).length)sessionStorage.setItem('wm_utm',JSON.stringify(keep));}catch(e){}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a&&window.fbq)fbq('track','Contact');});
+var f=document.getElementById('leadForm');if(!f)return;
+var btn=f.querySelector('button'),err=f.querySelector('.err'),done=f.parentNode.querySelector('.done');
+function fail(m){err.textContent=m;err.style.display='block';btn.disabled=false;btn.textContent='Request my strategy call';try{window.turnstile&&turnstile.reset();}catch(e){}}
+f.addEventListener('submit',function(e){
+  e.preventDefault();err.style.display='none';
+  var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim();});
+  if(!d.name)return fail('Please add your name.');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||''))return fail('Please check your email address.');
+  if((d.phone||'').replace(/\D/g,'').length<7)return fail('Please add a phone or WhatsApp number, with the country code.');
+  d.token=d['cf-turnstile-response']||'';delete d['cf-turnstile-response'];
+  if(!d.token)return fail('Please complete the quick security check above the button.');
+  try{var u=JSON.parse(sessionStorage.getItem('wm_utm')||'{}');for(var k in u)d[k]=u[k];}catch(x){}
+  d.page=location.pathname+location.search;
+  btn.disabled=true;btn.textContent='Sending…';
+  fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+   .then(function(r){return r.json().catch(function(){return{ok:false};});})
+   .then(function(j){
+     if(!j.ok)return fail(j.error||'Something went wrong. Please try again or WhatsApp us.');
+     f.style.display='none';done.style.display='block';
+     if(window.fbq)fbq('track','Lead');
+     if(window.gtag)gtag('event','generate_lead');
+   }).catch(function(){fail('Connection problem. Please try again or WhatsApp us.');});
+});
+})();
+</script>
+</section>
