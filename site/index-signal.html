@@ -732,7 +732,7 @@ if(reduce||seen){finish();}else{play();}
 .cf input,.cf select,.cf textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px 14px;border-radius:10px;border:1px solid rgba(143,184,224,.28);background:rgba(7,19,38,.7);color:#fff;font:400 15px Inter,Arial,sans-serif;outline:none;transition:border-color .2s}
 .cf select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8FB8E0 50%),linear-gradient(135deg,#8FB8E0 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
 .cf select option{color:#0A1A33}
-.cf textarea{min-height:84px;resize:vertical}
+.cf textarea{min-height:110px;resize:vertical}
 .cf input:focus,.cf select:focus,.cf textarea:focus{border-color:#8FB8E0}
 .cf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .cf .ts{margin:6px 0 14px;min-height:65px}
@@ -760,20 +760,15 @@ if(reduce||seen){finish();}else{play();}
     <form id="leadForm" novalidate>
       <p class="ft">Book your strategy call</p>
       <p class="fs">Tell us a little about what you’re looking for.</p>
-      <label>Full name*<input name="name" autocomplete="name" required maxlength="120"></label>
+      <div class="row">
+        <label>First name*<input name="first_name" autocomplete="given-name" required maxlength="80"></label>
+        <label>Last name*<input name="last_name" autocomplete="family-name" required maxlength="80"></label>
+      </div>
       <div class="row">
         <label>Email*<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
         <label>Phone / WhatsApp*<input name="phone" type="tel" autocomplete="tel" required maxlength="40" placeholder="+1 555 123 4567"></label>
       </div>
-      <div class="row">
-        <label>Country you live in<input name="country" autocomplete="country-name" maxlength="80"></label>
-        <label>Budget<select name="budget"><option value="">Select</option><option>Under AED 1M</option><option>AED 1M – 2M</option><option>AED 2M – 5M</option><option>AED 5M+</option><option>Not sure yet</option></select></label>
-      </div>
-      <div class="row">
-        <label>Main goal<select name="goal"><option value="">Select</option><option>Capital growth</option><option>Rental income</option><option>Holiday-home income</option><option>Golden Visa</option><option>A home for my family</option><option>Not sure yet</option></select></label>
-        <label>Timeline<select name="timeline"><option value="">Select</option><option>Within 3 months</option><option>3 – 6 months</option><option>6 – 12 months</option><option>Just exploring</option></select></label>
-      </div>
-      <label>Anything else we should know?<textarea name="message" maxlength="2000"></textarea></label>
+      <label>Message*<textarea name="message" required maxlength="2000" placeholder="Tell us what you're looking for: budget, goal, timeline."></textarea></label>
       <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="ts cf-turnstile" data-sitekey="0x4AAAAAAHHlf9SW8kFjz0iH" data-theme="dark" data-size="flexible"></div>
       <button type="submit">Request my strategy call</button>
@@ -800,9 +795,10 @@ function fail(m){err.textContent=m;err.style.display='block';btn.disabled=false;
 f.addEventListener('submit',function(e){
   e.preventDefault();err.style.display='none';
   var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim();});
-  if(!d.name)return fail('Please add your name.');
+  if(!d.first_name||!d.last_name)return fail('Please add your first and last name.');
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||''))return fail('Please check your email address.');
   if((d.phone||'').replace(/\D/g,'').length<7)return fail('Please add a phone or WhatsApp number, with the country code.');
+  if(!d.message)return fail('Please add a short message.');
   d.token=d['cf-turnstile-response']||'';delete d['cf-turnstile-response'];
   if(!d.token)return fail('Please complete the quick security check above the button.');
   try{var u=JSON.parse(sessionStorage.getItem('wm_utm')||'{}');for(var k in u)d[k]=u[k];}catch(x){}

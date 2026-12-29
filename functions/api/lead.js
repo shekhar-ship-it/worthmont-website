@@ -1,6 +1,5 @@
 // Receives the website lead form, checks Cloudflare Turnstile, then passes the lead
-// to the Google Apps Script web app that writes it to the WORTHMONT WEBSITE LEADS sheet
-// and emails the team. Secrets live in Cloudflare Pages settings, never in the page.
+// to the Google Apps Script web app that emails it to the team. Secrets live in Cloudflare Pages settings, never in the page.
 // Env: TURNSTILE_SECRET, LEAD_KEY, LEAD_WEBHOOK
 const json = (o, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json' } });
@@ -12,14 +11,14 @@ export async function onRequestPost({ request, env }) {
 
   const s = (v, n = 300) => String(v ?? '').trim().slice(0, n);
   const lead = {
-    name: s(d.name, 120), email: s(d.email, 160), phone: s(d.phone, 40),
-    country: s(d.country, 80), budget: s(d.budget, 60), goal: s(d.goal, 80),
-    timeline: s(d.timeline, 60), message: s(d.message, 2000), page: s(d.page, 300),
+    first_name: s(d.first_name, 80), last_name: s(d.last_name, 80), email: s(d.email, 160),
+    phone: s(d.phone, 40), message: s(d.message, 2000), page: s(d.page, 300),
     utm_source: s(d.utm_source, 120), utm_campaign: s(d.utm_campaign, 160),
     utm_medium: s(d.utm_medium, 120), utm_content: s(d.utm_content, 160), fbclid: s(d.fbclid, 300),
   };
-  if (!lead.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email) || lead.phone.replace(/\D/g, '').length < 7)
-    return json({ ok: false, error: 'Please check your name, email and phone number.' }, 400);
+  if (!lead.first_name || !lead.last_name || !lead.message ||
+      !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email) || lead.phone.replace(/\D/g, '').length < 7)
+    return json({ ok: false, error: 'Please fill in every field: first and last name, email, phone and a message.' }, 400);
 
   const fd = new FormData();
   fd.append('secret', env.TURNSTILE_SECRET || '');
