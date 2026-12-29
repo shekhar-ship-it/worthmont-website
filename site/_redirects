@@ -1,0 +1,10 @@
+# Old Wix addresses -> new site (301 = permanent, keeps Google ranking)
+/post/:slug              /insights/:slug.html   301
+/insights/categories/*   /insights/             301
+/blog                    /insights/             301
+/blog/*                  /insights/             301
+/about-1                 /#team                 301
+/contact-8               /#contact              301
+/methodology             /#filter               301
+/investor-faqs           /#contact              301
+/dubai-2040-plan         /insights/             301
