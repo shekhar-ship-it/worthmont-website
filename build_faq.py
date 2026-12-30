@@ -174,7 +174,7 @@ mark.tbc{background:none;color:inherit}.review mark.tbc{background:rgba(231,162,
 /* responsive */
 @media(max-width:1180px){.stats{grid-template-columns:repeat(3,1fr)}.hdr nav{gap:20px}}
 @media(max-width:980px){.main{grid-template-columns:minmax(0,1fr);gap:0;padding-top:28px}.rail{display:none}.hdr nav{display:none}
-.mrail{position:sticky;top:76px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:12px 20px;margin:0 -28px 26px;background:rgba(7,19,38,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln);scrollbar-width:none}.mrail::-webkit-scrollbar{display:none}
+.mrail{position:sticky;top:71px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:12px 20px;margin:0 -28px 26px;background:rgba(7,19,38,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln);scrollbar-width:none}.mrail::-webkit-scrollbar{display:none}
 .mrail a{flex:none;font-size:13px;text-decoration:none;color:var(--mu);padding:7px 13px;border-radius:999px;border:1px solid var(--ln)}.mrail a.on{color:#0A1A33;background:#D6E6F5;border-color:#D6E6F5}}
 @media(min-width:981px){.mrail{display:none}}
 @media(max-width:720px){.vid.playing{height:auto;aspect-ratio:9/16;max-width:320px}.wrap{padding:0 20px}.hero{padding:124px 0 40px}.hero .l{font-size:16px}.stats{grid-template-columns:repeat(2,1fr);gap:10px}.sc{padding:16px 14px}.sc b{font-size:28px}.sc p{font-size:12px}
@@ -192,7 +192,7 @@ var host=location.hostname;if(host!=='www.worthmont.com'&&host!=='worthmont.com'
 var TOTAL=%TOTAL%,IDX=%INDEX%;
 var store={get:function(){try{return JSON.parse(localStorage.getItem('wm_faq_seen')||'[]')}catch(e){return []}},set:function(a){try{localStorage.setItem('wm_faq_seen',JSON.stringify(a))}catch(e){}}};
 var seen=store.get();
-var hdr=document.querySelector('.hdr'),bar=document.querySelector('.bar');
+var hdr=document.querySelector('.wmh'),bar=document.querySelector('.bar');
 function upd(){var n=seen.length;bar.style.width=(n/TOTAL*100)+'%';document.querySelectorAll('[data-seen]').forEach(function(e){e.textContent=n});
  var c=document.querySelector('.prog circle.f');if(c){var L=2*Math.PI*16;c.style.strokeDasharray=L;c.style.strokeDashoffset=L*(1-n/TOTAL);}
  document.querySelectorAll('.rail > a').forEach(function(a){var t=a.dataset.topic,of=+a.querySelector('.rp').dataset.of,k=0;document.querySelectorAll('.qa[data-topic="'+t+'"]').forEach(function(q){if(seen.indexOf(q.id)>-1){k++;q.classList.add('seen')}});a.querySelector('.rp i').style.width=(k/of*100)+'%';});
@@ -231,6 +231,9 @@ if(location.hash.length>1){var id=decodeURIComponent(location.hash.slice(1));if(
 })();
 '''.replace('%TOTAL%', str(TOTAL)).replace('%INDEX%', json.dumps(index, ensure_ascii=False))
 
+from site_header import header as _hdr
+HEADER = _hdr('../', 'faq')
+
 page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Investor FAQ | Worthmont: Dubai real estate, answered clearly</title>
@@ -243,9 +246,7 @@ page = f'''<!doctype html>
 <style>{CSS}</style></head>
 <body>
 <div class="bar" aria-hidden="true"></div>
-<header class="hdr"><div class="wrap"><a href="../index.html" aria-label="Worthmont home"><img src="../assets/logo.png" alt="Worthmont"></a>
-<nav aria-label="Main"><a href="../index.html#filter">How we choose</a><a href="../index.html#strategies">Strategies</a><a href="../index.html#services">Services</a><a href="../insights/index.html">Insights</a><a class="on" href="./">FAQ</a></nav>
-<a class="btn" href="../index.html#contact">Book a strategy call</a></div></header>
+{HEADER}
 <section class="hero"><div class="wrap">
 <p class="k">Investor FAQ</p>
 <h1 class="serif">Every question,<br><em>answered clearly.</em></h1>

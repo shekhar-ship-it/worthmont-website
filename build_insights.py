@@ -19,10 +19,10 @@ a{color:inherit;text-decoration:none}.serif{font-family:'Cormorant Garamond',Geo
 .hdr img{height:24px;filter:brightness(0) invert(1);display:block}
 .hdr nav{display:flex;gap:30px;font-size:14px;letter-spacing:.04em}.hdr nav a:hover,.hdr nav a.on{color:#fff}.hdr nav a{color:#BFD5EA}
 .btn{display:inline-block;color:#0A1A33;padding:12px 22px;border-radius:999px;font-weight:600;font-size:14px;background:linear-gradient(#fff,#fff) no-repeat left/0% 100%,#D6E6F5;transition:background-size .45s cubic-bezier(.7,0,.2,1)}.btn:hover{background-size:100% 100%}
-.prog{position:fixed;left:0;top:0;height:3px;width:100%;background:#8FB8E0;transform-origin:left;transform:scaleX(0);z-index:60}
+.prog{position:fixed;left:0;top:0;z-index:80;height:3px;width:100%;background:#8FB8E0;transform-origin:left;transform:scaleX(0)}
 @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 22%}}
-.hero{background:#071326;color:#fff;padding:96px 0 72px;position:relative;overflow:hidden}
+.hero{background:#071326;color:#fff;padding:170px 0 72px;position:relative;overflow:hidden}
 .hero .k{font:600 12px Inter;letter-spacing:.26em;text-transform:uppercase;color:#8FB8E0;margin:0 0 16px}
 .hero h1{margin:0;font-size:clamp(44px,6vw,88px);line-height:.98}.hero h1 em{color:#A9CBEA}
 .hero p.l{max-width:560px;color:#BFD5EA;margin:22px 0 0}
@@ -42,7 +42,7 @@ a{color:inherit;text-decoration:none}.serif{font-family:'Cormorant Garamond',Geo
 .ext{font-size:12px;color:#4A5D78;margin-top:12px;display:inline-block}
 .band{background:#0A1A33;color:#fff;padding:100px 0;text-align:center}.band h2{margin:0 auto;max-width:820px;font-size:clamp(36px,5vw,70px);line-height:1.02}.band h2 em{color:#A9CBEA}.band p{color:#A9BCD3;max-width:540px;margin:18px auto 30px}
 .ftr{background:#040C19;color:#A9BCD3;padding:56px 0 80px;font-size:14px}.ftr .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
-.art-hero{background:#071326;color:#fff;padding:72px 0 0}
+.art-hero{background:#071326;color:#fff;padding:146px 0 0}
 .art-hero .wrap{max-width:980px}.back{font-size:14px;color:#BFD5EA}.back:hover{color:#fff}
 .art-hero h1{margin:22px 0 0;font-size:clamp(36px,4.6vw,64px);line-height:1.04}
 .art-hero .sub{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:22px 0 40px;color:#BFD5EA;font-size:14px}
@@ -67,10 +67,11 @@ a{color:inherit;text-decoration:none}.serif{font-family:'Cormorant Garamond',Geo
 """
 
 
-def header(prefix, active=''):
-    return f'''<header class="hdr"><div class="wrap"><a href="{prefix}index.html" aria-label="Worthmont home"><img src="{prefix}assets/logo.png" alt="Worthmont"></a>
-<nav aria-label="Main"><a href="{prefix}index.html#filter">How we choose</a><a href="{prefix}index.html#strategies">Strategies</a><a href="{prefix}index.html#services">Services</a><a href="{prefix}index.html#team">Team</a><a class="on" href="{prefix}insights/index.html">Insights</a><a href="{prefix}faq/">FAQ</a></nav>
-<a class="btn" href="{prefix}index.html#contact">Book a strategy call</a></div></header>'''
+from site_header import header as _h
+
+
+def header(prefix, active='insights'):
+    return _h(prefix, active)
 
 
 def footer():
