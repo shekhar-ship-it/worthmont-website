@@ -2,7 +2,10 @@ name: DLD project tracker weekly update
 on:
   schedule:
     - cron: '17 2 * * 1'   # Mondays 02:17 UTC (06:17 Dubai)
-  workflow_dispatch: {}     # lets you run it by hand from the Actions tab
+  workflow_dispatch: {}     # run it by hand from the Actions tab
+  push:
+    branches: [main]
+    paths: ['scripts/dld_pull.py', '.github/workflows/dld-weekly.yml']
 permissions:
   contents: write
 jobs:
@@ -14,18 +17,22 @@ jobs:
         with:
           python-version: '3.12'
       - name: Pull DLD register from Dubai Pulse
+        id: pull
+        continue-on-error: true
         env:
           DUBAI_PULSE_KEY: ${{ secrets.DUBAI_PULSE_KEY }}
           DUBAI_PULSE_SECRET: ${{ secrets.DUBAI_PULSE_SECRET }}
           DP_URL: ${{ secrets.DP_URL }}
         run: python scripts/dld_pull.py
       - name: Rebuild the tracker page
+        if: steps.pull.outcome == 'success'
         run: python build_tracker.py
-      - name: Publish if anything changed
+      - name: Publish the update and the run status
         run: |
           git config user.name "Worthmont data bot"
           git config user.email "noreply@worthmont.com"
           git add -A content site/project-tracker
-          if git diff --cached --quiet; then echo "No changes this week."; exit 0; fi
-          git commit -m "Tracker: weekly DLD data update"
-          git push
+          if git diff --cached --quiet; then echo "No changes."; else git commit -m "Tracker: DLD data sync (${{ steps.pull.outcome }})" && git push; fi
+      - name: Fail the run if the pull failed
+        if: steps.pull.outcome != 'success'
+        run: exit 1
