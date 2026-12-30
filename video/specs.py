@@ -8,11 +8,10 @@ V.append(dict(id='can-foreigners-buy',num='08',topic='Who can buy',words='words_
  dict(type='list',start='That means',img=I('who-inherits-your-dubai-property-what'),kicker='Your rights',title='It is <em>yours.</em>',items=[dict(at='live in',t='<b>Live</b> in it'),dict(at='rent it',t='<b>Rent</b> it out'),dict(at='sell it',t='<b>Sell</b> it'),dict(at='pass it',t='<b>Pass it on</b> to your family')]),
  dict(type='big',start='And you receive',img=I('emaar-s-top-developments-in-dubai'),kicker='Dubai Land Department',title='A title deed <em>in your own name.</em>',at='title deed',src='No residency needed. No need to live here.'),
  dict(type='end',img=I('hero-downtown'),title='Full ownership. <em>Fully protected.</em>')]))
-V.append(dict(id='is-it-a-bubble',num='02',topic='Why Dubai',words='words_bubble.json',audio='vo_bubble.mp3',cutAfter='more than when.',scenes=[
+V.append(dict(id='is-it-a-bubble',num='02',topic='Why Dubai',words='words_bubble.json',audio='vo_bubble.mp3',cutAfter='more than when.',cuts=[['Even through','record highs.']],scenes=[
  dict(type='hook',start='Is Dubai',img=I('hero-downtown'),kicker='Investor FAQ',title='Is Dubai property <em>a bubble?</em>',sub="Here's what the numbers say."),
  dict(type='stat',start='In 2025',img=I('dubai-real-estate-2026-what-most'),kicker='2025 · Dubai real estate',pre='AED',value=917,suffix='B',count='nine hundred and seventeen billion',lines=[dict(at='two hundred',t='<b>270,328</b> transactions'),dict(at='An all-time',t='An <b>all-time record</b>')],src='Source: Dubai Land Department, Annual Review 2025'),
  dict(type='list',start="And today's",img=I('buying-off-plan-in-dubai-here'),kicker='Not 2008',title='Built <em>differently.</em>',items=[dict(at='Off-plan payments',t='Off-plan payments held in <b>regulated escrow</b>'),dict(at='The Central',t='Central Bank <b>caps mortgage lending</b>'),dict(at='And demand',t='<b class="cn">+332,000</b> new residents in one year')],src='Sources: RERA · CBUAE · Dubai Data & Statistics'),
- dict(type='big',start='Even through',img=I('how-dubai-s-property-market-responded'),kicker='Even through 2026',title='Average prices hit <em>record highs.</em>',at='average prices',src='Source: Khaleej Times, Dec 2026 (DLD data)'),
  dict(type='quote',start='Cycles happen',img=I('where-are-us-investors-actually-making'),pre='Cycles happen in every market.',preAt='Cycles',title='<em>What</em> and <em>where</em> you buy matter more than <em>when.</em>',at="That's why"),
  dict(type='end',img=I('hero-downtown'),title='Buy right, <em>not just early.</em>')]))
 V.append(dict(id='how-safe-is-dubai',num='05',topic='Why Dubai',words='words_safety.json',audio='vo_safety.mp3',scenes=[
@@ -27,7 +26,7 @@ V.append(dict(id='rental-yields',num='27',topic='Returns',words='words_yields.js
  dict(type='bars',start='Compare that',img=I('dubai-property-tax-us-residents'),kicker='Typical gross yields',title='Dubai vs <em>the world.</em>',rows=[dict(at='Compare',l='Dubai apartments',v='~7%',w=88,hi=True),dict(at='London',l='London',v='3–4%',w=44),dict(at='New York',l='New York',v='3–4%',w=44),dict(at='Singapore',l='Singapore',v='3–4%',w=40)],src='Sources: Property Monitor · Global Property Guide'),
  dict(type='big',start="And in Dubai",img=I('how-to-exit-your-dubai-property'),kicker='And then',title="<em>0%</em> income tax on your rent.",at='no income'),
  dict(type='quote',start='Net yields',img=I('how-to-check-a-dubai-developer'),pre='Net yields run 1–2 points lower after service charges and management.',preAt='Net yields',title='The right unit matters as much as <em>the right city.</em>',at='Which is why'),
- dict(type='end',img=I('hero-downtown'),title='Income, <em>tax-free.</em>')]))
+ dict(type='end',img=I('hero-downtown'),title='Higher yields. <em>No UAE income tax.</em>')]))
 V.append(dict(id='is-it-tax-free',num='36',topic='Visa & tax',words='words_tax.json',audio='vo_tax.mp3',scenes=[
  dict(type='hook',start='Is Dubai',img=I('dubai-real-estate-2026-what-most'),kicker='Investor FAQ',title='Is Dubai property <em>really tax-free?</em>',sub='In the UAE, yes.'),
  dict(type='list',start="There's no",img=I('dubai-property-tax-us-residents'),kicker='UAE tax on property',title='Four <em>zeros.</em>',items=[dict(at="There's no income",t='<b>0%</b> income tax on rent'),dict(at='No capital',t='<b>0%</b> capital gains tax'),dict(at='No annual',t='<b>0%</b> annual property tax'),dict(at='And no inheritance',t='<b>0%</b> inheritance tax')],src='Source: UAE Ministry of Finance'),
@@ -35,18 +34,17 @@ V.append(dict(id='is-it-tax-free',num='36',topic='Visa & tax',words='words_tax.j
  dict(type='big',start="And the UAE's",img=I('tenant-and-landlord-rights-in-dubai'),kicker='Corporate tax',title='Applies to companies, <em>not individual owners.</em>',at='applies to'),
  dict(type='quote',start='Just remember',img=I('who-inherits-your-dubai-property-what'),pre='Your home country may have rules of its own.',preAt='Just remember',title='Plan your structure <em>before you buy.</em>',at='So plan'),
  dict(type='end',img=I('hero-downtown'),title='Keep more of <em>what you earn.</em>')]))
-V.append(dict(id='golden-visa',num='33',topic='Visa & tax',words='words_golden.json',audio='vo_golden.mp3',scenes=[
+V.append(dict(id='golden-visa',num='33',topic='Visa & tax',words='words_golden.json',audio='vo_golden.mp3',cuts=[['And since','2026,']],scenes=[
  dict(type='hook',start='What is',img=I('how-to-get-the-uae-golden'),kicker='Investor FAQ',title='What is the <em>Golden Visa?</em>',sub='Residency through property, explained.'),
  dict(type='stat',start="It's a ten-year",img=I('hero-downtown'),kicker='UAE Golden Visa',value=10,suffix=' yrs',count='ten-year',lines=[dict(at='renewable',t='<b>Renewable</b> residency'),dict(at='live, work',t='Live, work and study. <b>No minimum stay.</b>')]),
  dict(type='stat',start='You qualify',img=I('how-to-exit-your-dubai-property'),kicker='Qualifying property value',pre='AED',value=2,suffix='M+',count='two million',lines=[dict(at="That's around",t='About <b>USD 545,000</b>'),dict(at='It can be',t='One property, or <b>several combined</b>')],src='Source: Dubai Land Department · GDRFA'),
- dict(type='big',start='And since',img=I('emaar-s-top-developments-in-dubai'),kicker='Since February 2026',title='Mortgaged property counts <em>at full value.</em>',at='value that counts'),
+ dict(type='big',start="it's the property's",img=I('emaar-s-top-developments-in-dubai'),kicker='Mortgaged or off-plan',title='The full value <em>still counts.</em>',at="it's the property's"),
  dict(type='list',start='Your spouse',img=I('who-inherits-your-dubai-property-what'),kicker='Family included',title='Bring <em>your family.</em>',items=[dict(at='Your spouse',t='Your <b>spouse</b>'),dict(at='and children',t='Your <b>children</b>')]),
  dict(type='quote',start='A decade',img=I('abu-dhabi-real-estate-market-2026'),pre='',preAt='A decade',title='A decade of residency, from an asset <em>that earns rent.</em>',at='A decade'),
  dict(type='end',img=I('hero-downtown'),title='Live here. <em>Invest here.</em>')]))
-V.append(dict(id='off-plan-protection',num='19',topic='Off-plan',words='words_offplan.json',audio='vo_offplan.mp3',scenes=[
+V.append(dict(id='off-plan-protection',num='19',topic='Off-plan',words='words_offplan.json',audio='vo_offplan.mp3',cuts=[['If a project','from escrow.']],scenes=[
  dict(type='hook',start='Buying off-plan',img=I('buying-off-plan-in-dubai-here'),kicker='Investor FAQ',title='Buying off-plan? <em>Your money is protected.</em>',sub="Here's how."),
  dict(type='list',start='Every project',img=I('how-to-check-a-dubai-developer'),kicker='Four layers of protection',title=None,top=600,numbered=True,items=[dict(at='Every project',t='Every project <b>registered with RERA</b> before sale'),dict(at='Your payments',t='Payments go into a <b>project escrow account</b>'),dict(at='That money',t='Released only as <b>engineers verify progress</b>'),dict(at='And your purchase',t='Registered at the DLD via <b>Oqood</b>, from day one')],src='Sources: RERA · Dubai Land Department'),
- dict(type='big',start='If a project',img=I('dubai-property-tax-us-residents'),kicker='If a project is cancelled',title='Buyers are refunded <em>from escrow.</em>',at='buyers are'),
  dict(type='quote',start="It's one",img=I('hero-downtown'),pre='',preAt="It's one",title='One of the strongest off-plan frameworks <em>in the world.</em>',at="It's one"),
  dict(type='end',img=I('how-dubai-s-property-market-responded'),title='Buy the future, <em>safely.</em>')]))
 V.append(dict(id='total-buying-costs',num='13',topic='Costs & fees',words='words_costs.json',audio='vo_costs.mp3',scenes=[
@@ -56,8 +54,8 @@ V.append(dict(id='total-buying-costs',num='13',topic='Costs & fees',words='words
  dict(type='stat',start='And when',img=I('emaar-s-top-developments-in-dubai'),kicker='Agency fee for buyers',value='Zero',lines=[dict(at='because the seller',t='With Worthmont, <b>the seller pays it</b>')]),
  dict(type='quote',start='So as',img=I('dubai-real-estate-2026-what-most'),pre='Rule of thumb:',preAt='So as',title='Budget just over <em>4% on top.</em>',at='budget just'),
  dict(type='end',img=I('hero-downtown'),title='No annual property tax. <em>Ever.</em>')]))
-V.append(dict(id='buy-remotely',num='23',topic='Buying process',words='words_remote.json',audio='vo_remote.mp3',scenes=[
- dict(type='hook',start='Can you',img=I('how-to-buy-property-in-dubai'),kicker='Investor FAQ',title='Buy in Dubai <em>without flying in?</em>',sub='Yes. Most international investors do.'),
+V.append(dict(id='buy-remotely',num='23',topic='Buying process',words='words_remote.json',audio='vo_remote.mp3',cuts=[['and most international','investors do.']],scenes=[
+ dict(type='hook',start='Can you',img=I('how-to-buy-property-in-dubai'),kicker='Investor FAQ',title='Buy in Dubai <em>without flying in?</em>',sub='Yes. Here is how it works.'),
  dict(type='list',start='Viewings',img=I('how-to-exit-your-dubai-property'),kicker='How it works',title=None,top=600,numbered=True,items=[dict(at='Viewings',t='<b>Video</b> viewings and walkthroughs'),dict(at='Contracts',t='Contracts <b>signed digitally</b>'),dict(at='Payments',t='<b>International transfer</b>, straight to escrow'),dict(at='And for ready',t='<b>Power of attorney</b> for ready transfers')]),
  dict(type='big',start='Your title',img=I('abu-dhabi-real-estate-market-2026'),kicker='Dubai Land Department',title='Title deed in your name, <em>wherever you are.</em>',at='Your title'),
  dict(type='quote',start='Dubai, from',img=I('emaar-s-top-developments-in-dubai'),pre='',preAt='Dubai, from',title='Dubai, from <em>your living room.</em>',at='Dubai, from'),

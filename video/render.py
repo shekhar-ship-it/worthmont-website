@@ -8,6 +8,12 @@ def find(ph,after=0):
   for i in range(after,len(W)-len(toks)+1):
     if all(norm(W[i+j][0]).startswith(toks[j]) for j in range(len(toks))): return i,i+len(toks)-1
   raise SystemExit('anchor not found: '+ph)
+for k,(ph1,ph2) in enumerate(spec.get('cuts',[])):
+  a1,_=find(ph1); _,b2=find(ph2,a1)
+  t0=(W[a1-1][2]+W[a1][1])/2 if a1>0 else 0; t1=(W[b2][2]+W[b2+1][1])/2 if b2+1<len(W) else W[b2][2]
+  src=spec['audio']; out=f"cut_{spec['id']}_{k}.mp3"
+  subprocess.run(['ffmpeg','-y','-loglevel','error','-i',src,'-filter_complex',f"[0:a]atrim=0:{t0},asetpts=PTS-STARTPTS[a];[0:a]atrim={t1},asetpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=0:a=1[o]",'-map','[o]','-b:a','192k',out],check=True)
+  sh=t1-t0; W=W[:a1]+[[w[0],w[1]-sh,w[2]-sh] for w in W[b2+1:]]; spec['audio']=out
 cut=spec.get('cutAfter')
 if cut: a,b=find(cut); W=W[:b+1]
 last=W[-1][2]
