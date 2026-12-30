@@ -47,7 +47,10 @@ def get(url, headers):
 # Data.Dubai (which replaced Dubai Pulse): the API key goes in the x-gateway-apikey header. No token, no secret, no expiry.
 key = env('DUBAI_PULSE_KEY')
 HDR = {'x-gateway-apikey': key, 'Accept': 'application/json'}
-rows, limit, base = [], 1000, env('DP_URL').split('?')[0].strip()
+import re
+rows, limit = [], 1000
+m = re.search(r'https://apis\.data\.dubai/open/[^/?\s]+/[^/?\s]+?-open-api', env('DP_URL'))
+base = m.group(0) if m else env('DP_URL').split('?')[0].strip()
 if 'dubaipulse' in base or not base.startswith('https://'):
     base = 'https://apis.data.dubai/open/dld/dld_projects-open-api'
 print('endpoint:', base)
@@ -79,12 +82,23 @@ while offset < 200000:
 
 if len(rows) < 1000:
     fail(f'Only {len(rows)} rows came back, so the current data was kept.')
-low = [{str(k).lower(): ('' if v is None else v) for k, v in r.items()} for r in rows]
+def norm(v):  # the API returns whole numbers as 1532.0; the register files use 1532
+    if v is None:
+        return ''
+    if isinstance(v, float) and v.is_integer():
+        return str(int(v))
+    return v
+
+
+low = [{str(k).lower(): norm(v) for k, v in r.items()} for r in rows]
 stamp = max((str(r.get('load_timestamp', ''))[:10] for r in low if str(r.get('load_timestamp', ''))[:4].isdigit()), default=str(date.today()))
 out = os.path.join(ROOT, 'content', f'dld_register_{stamp}.csv')
 for old in glob.glob(os.path.join(ROOT, 'content', 'dld_register_*.csv')):
     if old != out:
-        os.remove(old)
+        try:
+            os.remove(old)
+        except OSError:  # e.g. a folder where deleting isn't allowed; the newest file is still picked up
+            pass
 with open(out, 'w', encoding='utf-8', newline='') as f:
     w = csv.DictWriter(f, fieldnames=COLS, extrasaction='ignore', quoting=csv.QUOTE_ALL)
     w.writeheader()

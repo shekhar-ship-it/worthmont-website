@@ -1,11 +1,9 @@
 name: DLD project tracker weekly update
+# Data.Dubai only answers requests from inside the UAE, so GitHub's US servers time out.
+# The weekly update now runs from Shekhar's Mac (Public/worthmont-sync) via a Claude scheduled task.
+# This workflow is kept for manual runs only.
 on:
-  schedule:
-    - cron: '17 2 * * 1'   # Mondays 02:17 UTC (06:17 Dubai)
-  workflow_dispatch: {}     # run it by hand from the Actions tab
-  push:
-    branches: [main]
-    paths: ['scripts/dld_pull.py', '.github/workflows/dld-weekly.yml']
+  workflow_dispatch: {}
 permissions:
   contents: write
 jobs:
