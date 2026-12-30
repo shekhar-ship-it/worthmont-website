@@ -1,5 +1,6 @@
 {
  "ok": false,
- "at": "2026-12-30T15:06:37+00:00",
- "error": "Dubai Pulse refused access (HTTP 401): {\"Exception\":\"API Gateway encountered an error. Error Message:  Unauthorized application request. Request Details: Service - SDG-DDADS-OpenAPI, Operation - /{entity}/{dataset_name}, Invocation Time:7:06:37 PM, Date:Dec 30, 2026,  Client IP - 134.138.58.228, User - Default and Application:sys:default"
+ "at": "2026-12-30T15:32:05+00:00",
+ "error": "Data.Dubai refused the request (HTTP 408) at offset 0: {\"Exception\":\"API Gateway encountered an error. Error Message:  Downtime exception: Read timed out. Request Details: Service - SDG-DDADS-OpenAPI, Operation - /{entity}/{dataset_name}, Invocation Time:7:32:05 PM, Date:Dec 30, 2026,  Client IP - 172.185.31.220, User - Default and Application:SDG-DDADS-OPEN-USR-UID-881961516_20261230142814\"}",
+ "endpoint": "https://apis.data.dubai/open/dld/dld_projects-open-api"
 }
