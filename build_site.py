@@ -224,8 +224,8 @@ page('market/index.html', 'Dubai property market report | DXB RE Tracker', 'Mont
 # ---------- home ----------
 pop = ''.join(f'<a href="/area/{a["slug"]}/">{esc(a["name"])}</a>' for a in areas_sorted[:18])
 popd = ''.join(f'<a href="/developer/{d["slug"]}/">{esc(d["short"])}</a>' for d in devs_sorted[:12])
-home = f'''<section class="hero"><div class="wrap"><h1>What Dubai property actually sells for</h1>
-<p>Every sale registered with Dubai Land Department, next to each project’s real construction progress. Search a building, a community or a developer.</p>{search_box()}</div></section>
+home = f'''<section class="hero"><div class="wrap"><h1>Every Dubai property transaction, in one place</h1>
+<p>Every sale and rental registered with Dubai Land Department, next to each project’s construction progress. Search a building, a community or a developer.</p>{search_box()}</div></section>
 <main><div class="wrap">
 {raw_table("/d/latest.json", "Project or building", "Latest registered sales", "The most recent sales registered with Dubai Land Department, as recorded.")}
 <section class="sec"><h2>Free with sign-up</h2><p class="note">Raw sales records are open to everyone. Sign up to see what they add up to.</p>
@@ -236,7 +236,7 @@ home = f'''<section class="hero"><div class="wrap"><h1>What Dubai property actua
 <div class="grid2"><section class="sec"><h2>Busiest areas</h2><div class="cols" style="columns:2 160px">{pop}</div><p class="small" style="margin-top:10px"><a href="/areas/">All areas</a></p></section>
 <section class="sec"><h2>Developers</h2><div class="cols" style="columns:2 160px">{popd}</div><p class="small" style="margin-top:10px"><a href="/developers/">All developers</a></p></section></div>
 </div></main>'''
-page('index.html', 'DXB RE Tracker: Dubai property sale prices and project progress', 'Every registered Dubai property sale and the construction progress of every project, from Dubai Land Department data.', home, 'home', '', 'Home', '/')
+page('index.html', 'DXB RE Tracker: every Dubai property transaction in one place', 'Every Dubai property sale and rental registered with Dubai Land Department, with the construction progress of every project.', home, 'home', '', 'Home', '/')
 
 page('privacy/index.html', 'Privacy | DXB RE Tracker', 'How DXB RE Tracker uses your details.', '''<div class="head"><div class="wrap"><h1>Privacy</h1></div></div><main><div class="wrap"><section class="sec" style="max-width:780px">
 <p>DXB RE Tracker is run by Worthmont Properties LLC, a real estate brokerage in Dubai (RERA ORN 53438).</p>
