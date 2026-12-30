@@ -1,216 +1,674 @@
 {
-  "stats": [
-    {"n": "AED 917B", "l": "Dubai real estate transactions in 2025, an all-time record", "s": "Dubai Land Department"},
-    {"n": "0%", "l": "Tax on rental income, capital gains and property", "s": "UAE law"},
-    {"n": "~7%", "l": "Average gross rental yield on Dubai apartments", "s": "Property Monitor, Nov 2026"},
-    {"n": "95.2M", "l": "Passengers through DXB in 2025, the world's busiest international airport", "s": "Dubai Airports"},
-    {"n": "#1", "l": "City in the world for greenfield FDI, five years running", "s": "FT fDi Markets"},
-    {"n": "4.85M", "l": "Dubai residents, +267,000 in 2026 alone", "s": "Dubai Data & Statistics, Nov 2026"}
-  ],
-  "topics": [
+ "stats": [
+  {
+   "n": "AED 917B",
+   "l": "Dubai real estate transactions in 2025, an all-time record",
+   "s": "Dubai Land Department"
+  },
+  {
+   "n": "0%",
+   "l": "Tax on rental income, capital gains and property",
+   "s": "UAE law"
+  },
+  {
+   "n": "~7%",
+   "l": "Average gross rental yield on Dubai apartments",
+   "s": "Property Monitor, Nov 2026"
+  },
+  {
+   "n": "95.2M",
+   "l": "Passengers through DXB in 2025, the world's busiest international airport",
+   "s": "Dubai Airports"
+  },
+  {
+   "n": "#1",
+   "l": "City in the world for greenfield FDI, five years running",
+   "s": "FT fDi Markets"
+  },
+  {
+   "n": "4.85M",
+   "l": "Dubai residents, +267,000 in 2026 alone",
+   "s": "Dubai Data & Statistics, Nov 2026"
+  }
+ ],
+ "topics": [
+  {
+   "id": "why-dubai",
+   "title": "Why Dubai",
+   "lede": "The market, the money and the momentum behind it.",
+   "img": "../assets/insights/dubai-real-estate-2026-what-most.jpg",
+   "qs": [
     {
-      "id": "why-dubai", "title": "Why Dubai", "lede": "The market, the money and the momentum behind it.",
-      "img": "../assets/insights/dubai-real-estate-2026-what-most.jpg",
-      "qs": [
-        {"id": "what-makes-dubai-different", "q": "What makes Dubai real estate different from other global markets?",
-         "a": ["Very few cities combine all of this at once: **zero tax** on rental income, capital gains and property ownership, **full freehold ownership** for foreigners, gross rental yields roughly **double** those of London or New York, a currency **pegged to the US dollar**, and a residency visa that comes with the purchase.", "Add a location within a four-hour flight of a third of the world's population, and you get one of the most investable property markets anywhere."],
-         "stat": {"n": "0%", "l": "income, capital gains and property tax"},
-         "src": "UAE Ministry of Finance; Property Monitor (Nov 2026)", "link": null},
-        {"id": "is-it-a-bubble", "q": "Is Dubai's growth sustainable, or is it a bubble?",
-         "a": ["The numbers are real. 2025 was Dubai's strongest year on record: **270,328 transactions worth AED 917 billion**, up 20%, from **193,100 individual investors**.", "Today's market is also built very differently from 2008. Off-plan money must sit in **regulated escrow**, the Central Bank **caps mortgage lending**, and demand is backed by real people: Dubai added **332,000 residents in 2025**.", "Sales cooled from that record pace during 2026's regional disruption, yet average prices still reached **record highs in the first ten months of the year**. Cycles happen in every market, which is exactly why *what* and *where* you buy matters more than *when*."],
-         "stat": {"n": "+20%", "l": "transaction value growth in 2025"},
-         "src": "Dubai Land Department Annual Review 2025; Khaleej Times (Dec 2026)", "link": "dubai-real-estate-2026-what-most-investors-are-getting-wrong"},
-        {"id": "who-is-moving-to-dubai", "q": "Who is moving to Dubai, and what's driving housing demand?",
-         "a": ["Dubai's population reached **4.58 million at the end of 2025**, up 7.5% in a single year, and passed **4.85 million by November 2026**. The city added **62,800 families** in 2025 alone.", "Wealth is following. The UAE is the **world's #1 destination for relocating millionaires** for the third year running, with an estimated **9,800** arriving in 2025, bringing around **USD 63 billion** with them.", "More people with more money, arriving every month: that's what keeps rents and values supported."],
-         "stat": {"n": "9,800", "l": "millionaires relocating to the UAE in 2025, #1 globally"},
-         "src": "Dubai Data & Statistics Establishment; Henley Private Wealth Migration Report 2025", "link": null},
-        {"id": "global-business-hub", "q": "Why are global businesses choosing Dubai?",
-         "a": ["Dubai has ranked **#1 in the world for greenfield foreign direct investment** for five consecutive years, attracting **1,253 new projects in 2025**, more than any other city, and it leads the world for new company headquarters.", "The infrastructure keeps pace: **DXB handled a record 95.2 million passengers** in 2025, the most international traffic of any airport ever, and a **USD 35 billion expansion of Al Maktoum International** will eventually take capacity to **260 million** a year. Add the Burj Khalifa, Dubai Mall and Jebel Ali, the world's largest man-made harbour, and you see a city that builds for the next 50 years."],
-         "stat": {"n": "1,253", "l": "greenfield FDI projects in 2025, #1 worldwide"},
-         "src": "FT fDi Markets via Dubai Media Office (2026); Dubai Airports (Feb 2026)", "link": null},
-        {"id": "how-safe-is-dubai", "q": "How safe is Dubai for families and investors?",
-         "a": ["Among the safest places on earth. The UAE was named the **world's safest country** in Numbeo's Safety Index for the second year running in January 2026, and **five UAE cities**, Dubai among them, sit in the **global top 10** for safety.", "Abu Dhabi has been ranked the **#1 safest city in the world for ten consecutive years**. For families, that means walking anywhere at night; for investors, it means strong laws, stable governance and courts that enforce property rights."],
-         "stat": {"n": "Top 10", "l": "Dubai's global rank for safety, Numbeo mid-2026"},
-         "src": "Numbeo Safety Index 2026", "link": null},
-        {"id": "regional-instability", "q": "What happens to my investment if there's regional instability?",
-         "a": ["2026 gave us a real-world answer. When conflict hit the region, activity slowed and some residents left temporarily, but Dubai's population **rebounded within months** and was up **267,000 for the year by November**.", "Your ownership never changed hands: title deeds sit on the **Dubai Land Department's register**, and off-plan payments sit in **escrow**. The IMF now forecasts UAE growth of **7.7% in 2027**, one of the strongest outlooks in the world."],
-         "stat": {"n": "7.7%", "l": "IMF's UAE growth forecast for 2027"},
-         "src": "Dubai Data & Statistics (2026); IMF World Economic Outlook (Oct 2026)", "link": "how-dubai-s-property-market-responded-to-the-2026-geopolitical-crisis-and-what-it-tells-investors"},
-        {"id": "currency-risk", "q": "Is the dirham really pegged to the dollar? Is there currency risk?",
-         "a": ["Yes. The UAE dirham has been pegged at **AED 3.6725 to USD 1** since 1997, backed by one of the world's largest sovereign reserves.", "For dollar-based investors that removes currency risk entirely: your purchase price, rent and sale proceeds all hold their dollar value. For investors in other currencies, it's effectively a dollar-denominated asset that pays a dollar-linked income."],
-         "stat": {"n": "Since 1997", "l": "AED pegged at 3.6725 per US dollar"},
-         "src": "Central Bank of the UAE", "link": null}
-      ]
+     "id": "what-makes-dubai-different",
+     "q": "What makes Dubai real estate different from other global markets?",
+     "a": [
+      "Very few cities combine all of this at once: **zero tax** on rental income, capital gains and property ownership, **full freehold ownership** for foreigners, gross rental yields roughly **double** those of London or New York, a currency **pegged to the US dollar**, and a residency visa that comes with the purchase.",
+      "Add a location within a four-hour flight of a third of the world's population, and you get one of the most investable property markets anywhere."
+     ],
+     "stat": {
+      "n": "0%",
+      "l": "income, capital gains and property tax"
+     },
+     "src": "UAE Ministry of Finance; Property Monitor (Nov 2026)",
+     "link": null
     },
     {
-      "id": "buying", "title": "Who can buy", "lede": "Ownership rights for international investors.",
-      "img": "../assets/insights/how-to-buy-property-in-dubai.jpg",
-      "qs": [
-        {"id": "can-foreigners-buy", "q": "Can foreigners buy property in Dubai?",
-         "a": ["Yes, with **no restrictions by nationality**. Non-UAE nationals can own property **100% freehold** in Dubai's designated freehold areas, which include the most sought-after communities: Downtown, Dubai Marina, Palm Jumeirah, Business Bay, Dubai Hills, JVC and many more.", "You receive a **title deed from the Dubai Land Department** in your own name, exactly as a UAE national would."],
-         "stat": null, "src": "Dubai Land Department", "link": null},
-        {"id": "do-i-need-to-live-there", "q": "Do I need to live in, or even visit, the UAE to buy?",
-         "a": ["No. UAE residents and overseas investors have **exactly the same ownership rights**, and you don't need a visa or residency to buy.", "Most of our international clients complete the whole purchase **without flying in**: viewings and walkthroughs over video, documents signed digitally or through a power of attorney, and payments by international transfer."],
-         "stat": null, "src": null, "link": "how-to-buy-property-in-dubai-from-the-us-a-step-by-step-guide-for-us-based-investors"},
-        {"id": "what-is-freehold", "q": "What does freehold actually mean?",
-         "a": ["Freehold is **outright, permanent ownership** of the property and its share of the land. You can live in it, rent it out, sell it, gift it or pass it on to your heirs, with no time limit.", "It's registered with the Dubai Land Department, so your ownership is public, protected and recognised by UAE courts."],
-         "stat": null, "src": "Dubai Land Department", "link": "dubai-real-estate-glossary-every-term-abbreviation-and-document-you-will-encounter-as-an-investor"},
-        {"id": "own-name-joint-company", "q": "Can I buy in my own name, jointly, or through a company?",
-         "a": ["All three. Most investors buy in their **own name**. You can also buy **jointly**, with each owner's share shown on the title deed, or through an **approved company structure**.", "The right choice depends on your estate planning and your tax position at home, and it's much easier to get right *before* you buy than to change later. We walk through it on your strategy call."],
-         "stat": null, "src": null, "link": "who-inherits-your-dubai-property-what-every-international-investor-needs-to-know"},
-        {"id": "abu-dhabi", "q": "Can I buy in Abu Dhabi too, and how is it different?",
-         "a": ["Yes. Foreigners can buy freehold in Abu Dhabi's **investment zones**, including Saadiyat Island, Yas Island and Al Reem Island.", "Abu Dhabi tends to be **steadier and supply-constrained**, backed by the capital's sovereign wealth, while Dubai is **larger, faster and more liquid**. Many of our clients hold both. The same AED 2 million threshold qualifies for the Golden Visa in either emirate."],
-         "stat": null, "src": null, "link": "abu-dhabi-real-estate-market-2026-data-yields-and-what-us-investors-need-to-know"}
-      ]
+     "id": "is-it-a-bubble",
+     "q": "Is Dubai's growth sustainable, or is it a bubble?",
+     "a": [
+      "The numbers are real. 2025 was Dubai's strongest year on record: **270,328 transactions worth AED 917 billion**, up 20%, from **193,100 individual investors**.",
+      "Today's market is also built very differently from 2008. Off-plan money must sit in **regulated escrow**, the Central Bank **caps mortgage lending**, and demand is backed by real people: Dubai added **332,000 residents in 2025**.",
+      "Sales cooled from that record pace during 2026's regional disruption, yet average prices still reached **record highs in the first ten months of the year**. Cycles happen in every market, which is exactly why *what* and *where* you buy matters more than *when*."
+     ],
+     "stat": {
+      "n": "+20%",
+      "l": "transaction value growth in 2025"
+     },
+     "src": "Dubai Land Department Annual Review 2025; Khaleej Times (Dec 2026)",
+     "link": "dubai-real-estate-2026-what-most-investors-are-getting-wrong"
     },
     {
-      "id": "costs", "title": "Costs & fees", "lede": "Every dirham, before you commit to one.",
-      "img": "../assets/insights/dubai-real-estate-glossary-every-term.jpg",
-      "qs": [
-        {"id": "total-buying-costs", "q": "What does it cost to buy, beyond the purchase price?",
-         "a": ["The main cost is a one-time **4% Dubai Land Department transfer fee**. On top of that:", "- **Trustee registration:** AED 4,000 + VAT for properties above AED 500,000 (AED 2,000 + VAT below)\n- **Title deed and admin fees:** around AED 580\n- **Agency commission:** usually 2% + VAT on resale properties; typically none when buying new from a developer\n- **Mortgage registration:** 0.25% of the loan plus a small fee, if you finance", "As a rule of thumb, budget about **4% on top for new off-plan** and **6–7% for a ready resale**. Banks can't finance these costs, so plan them in cash."],
-         "stat": {"n": "4%", "l": "one-time DLD transfer fee, no annual property tax"},
-         "src": "Dubai Land Department; Property Finder DLD fee guide (2026)", "link": null},
-        {"id": "service-charges", "q": "What are service charges, and how much are they?",
-         "a": ["Service charges are the annual fees that keep your building running: maintenance, security, cleaning, pools, gyms and shared areas. They're similar to HOA fees in the US, but they're **regulated and published** through the Dubai Land Department's service charge index, so you can see the exact figure *before* you buy.", "They vary a lot by building and amenity level, which is why we **build them into every net yield we quote** rather than leaving them as a surprise."],
-         "stat": null, "src": "Dubai Land Department Service Charge Index", "link": null},
-        {"id": "worthmont-fee", "q": "Do I pay Worthmont a fee?",
-         "a": ["[[tbc:For most new-launch purchases, no. Our advisory is paid by the developer, so you pay the developer's official price and nothing extra to us.]]", "[[tbc:For resale, property management and other services, we quote our fees clearly and in writing before you commit to anything.]]"],
-         "stat": null, "src": null, "link": null},
-        {"id": "cost-to-sell", "q": "What does it cost to sell?",
-         "a": ["Selling is lighter than buying. There's **no capital gains tax** in the UAE, and the 4% transfer fee is customarily paid by the buyer.", "Sellers typically cover the **agency commission**, a **developer NOC** (no-objection certificate, usually a few thousand dirhams) and, if there's a mortgage, the bank's early settlement fee, which the Central Bank caps at 1% of the outstanding loan."],
-         "stat": {"n": "0%", "l": "capital gains tax when you sell"},
-         "src": "UAE law; Central Bank of the UAE", "link": "how-to-exit-your-dubai-property-investment-a-resale-guide-for-us-investors"}
-      ]
+     "id": "who-is-moving-to-dubai",
+     "q": "Who is moving to Dubai, and what's driving housing demand?",
+     "a": [
+      "Dubai's population reached **4.58 million at the end of 2025**, up 7.5% in a single year, and passed **4.85 million by November 2026**. The city added **62,800 families** in 2025 alone.",
+      "Wealth is following. The UAE is the **world's #1 destination for relocating millionaires** for the third year running, with an estimated **9,800** arriving in 2025, bringing around **USD 63 billion** with them.",
+      "More people with more money, arriving every month: that's what keeps rents and values supported."
+     ],
+     "stat": {
+      "n": "9,800",
+      "l": "millionaires relocating to the UAE in 2025, #1 globally"
+     },
+     "src": "Dubai Data & Statistics Establishment; Henley Private Wealth Migration Report 2025",
+     "link": null
     },
     {
-      "id": "off-plan", "title": "Off-plan vs ready", "lede": "Buying the future, safely.",
-      "img": "../assets/insights/buying-off-plan-in-dubai-here.jpg",
-      "qs": [
-        {"id": "off-plan-or-ready", "q": "Should I buy off-plan or ready?",
-         "a": ["It depends on what you need your capital to do.", "- **Off-plan** suits growth: a lower entry price, interest-free payment plans, a brand-new home, and potential appreciation before you've paid in full. The trade-off is no rent until handover.\n- **Ready** suits income: rent from month one, you see exactly what you buy, and it's easier to mortgage.", "Off-plan made up about **65% of Dubai's residential sales in 2025**, but plenty of our best-performing portfolios mix both."],
-         "stat": {"n": "65%", "l": "of 2025 Dubai residential sales were off-plan"},
-         "src": "Khaleej Times market review (Jan 2026)", "link": null},
-        {"id": "payment-plans", "q": "How do off-plan payment plans work?",
-         "a": ["You typically pay a **10–20% down payment**, then instalments tied to construction milestones, with the balance due at handover. Common structures are 60/40, 70/30 and 80/20.", "Many developers also offer **post-handover plans**, where you keep paying for two to five years *after* you get the keys, often while the property is already earning rent. Developer plans are **interest-free**, which is why many investors prefer them to a mortgage."],
-         "stat": {"n": "0%", "l": "interest on developer payment plans"},
-         "src": null, "link": null},
-        {"id": "off-plan-protection", "q": "How is my money protected if I buy off-plan?",
-         "a": ["Dubai has one of the strongest off-plan frameworks in the world:", "- Every project must be **registered with RERA** before it can be sold\n- Your payments go into a **project escrow account**, not the developer's pocket\n- Escrow funds are released **only as independent engineers verify construction progress**\n- Your purchase is registered at the DLD through **Oqood**, the interim title, from day one", "If a project is cancelled, buyers are refunded from escrow."],
-         "stat": null, "src": "Dubai Land Department; RERA", "link": "buying-off-plan-in-dubai-here-is-exactly-how-your-money-is-protected"},
-        {"id": "delays-cancellation", "q": "What if a developer delays or cancels a project?",
-         "a": ["Your sale and purchase agreement sets out the handover window and your remedies, and RERA can step in, up to cancelling a stalled project and returning buyers' money from escrow.", "The best protection, though, comes before you sign: choosing developers with a **proven delivery record**, strong finances and land they own outright. It's the first of our five filters, and it rules out a large part of what's on the market."],
-         "stat": null, "src": null, "link": "how-to-check-a-dubai-developer-before-you-buy-a-due-diligence-guide-for-us-investors"},
-        {"id": "sell-before-handover", "q": "Can I sell an off-plan property before handover?",
-         "a": ["Usually, yes. Once you've paid the percentage the developer requires, often **30–40%**, you can sell your contract to a new buyer. This is called an assignment, and it's registered through the DLD with the developer's NOC.", "This flexibility is one of off-plan's biggest advantages: you can exit with your gains **without ever paying in full**."],
-         "stat": null, "src": null, "link": "how-to-exit-your-dubai-property-investment-a-resale-guide-for-us-investors"}
-      ]
+     "id": "global-business-hub",
+     "q": "Why are global businesses choosing Dubai?",
+     "a": [
+      "Dubai has ranked **#1 in the world for greenfield foreign direct investment** for five consecutive years, attracting **1,253 new projects in 2025**, more than any other city, and it leads the world for new company headquarters.",
+      "The infrastructure keeps pace: **DXB handled a record 95.2 million passengers** in 2025, the most international traffic of any airport ever, and a **USD 35 billion expansion of Al Maktoum International** will eventually take capacity to **260 million** a year. Add the Burj Khalifa, Dubai Mall and Jebel Ali, the world's largest man-made harbour, and you see a city that builds for the next 50 years."
+     ],
+     "stat": {
+      "n": "1,253",
+      "l": "greenfield FDI projects in 2025, #1 worldwide"
+     },
+     "src": "FT fDi Markets via Dubai Media Office (2026); Dubai Airports (Feb 2026)",
+     "link": null
     },
     {
-      "id": "process", "title": "The buying process", "lede": "From first call to title deed.",
-      "img": "../assets/insights/how-to-check-a-dubai-developer.jpg",
-      "qs": [
-        {"id": "steps-and-timeline", "q": "What are the steps to buying, and how long does it take?",
-         "a": ["- **Strategy call:** we agree on what your capital needs to achieve\n- **Shortlist:** properties that pass all five of our filters, with the numbers\n- **Reserve:** a booking deposit secures the unit\n- **Sign:** the sale and purchase agreement (SPA)\n- **Register:** Oqood for off-plan, or a transfer at a DLD trustee office for ready homes\n- **Own:** your title deed is issued", "An off-plan purchase can be **secured within days**. A ready resale usually completes in about **30 days** with cash, a little longer with a mortgage."],
-         "stat": null, "src": null, "link": "how-to-buy-property-in-dubai-from-the-us-a-step-by-step-guide-for-us-based-investors"},
-        {"id": "buy-remotely", "q": "Can I really buy completely remotely?",
-         "a": ["Yes, and most of our international clients do. We handle **video viewings and walkthroughs**, contracts are **signed digitally**, payments go by **international transfer**, and for ready transfers a **power of attorney** lets someone sign on your behalf.", "You're kept updated at every step, and your title deed is issued in your name whether or not you're in the country."],
-         "stat": null, "src": null, "link": "how-to-buy-property-in-dubai-from-the-us-a-step-by-step-guide-for-us-based-investors"},
-        {"id": "mortgage-non-resident", "q": "Can non-residents get a mortgage?",
-         "a": ["Yes. Several major UAE banks lend to non-residents, typically up to **50–65% of the property's value**. UAE residents can borrow up to **80%** on a first home under AED 5 million.", "Most off-plan buyers don't need a mortgage at all, because the developer's **interest-free payment plan** spreads the cost over construction and, often, beyond."],
-         "stat": {"n": "50–65%", "l": "typical loan-to-value for non-residents"},
-         "src": "Central Bank of the UAE; bank published terms (2026)", "link": null},
-        {"id": "sending-money", "q": "How do I send money to Dubai for a purchase?",
-         "a": ["By international bank transfer, directly to the **developer's project escrow account** for off-plan, or through manager's cheques at the trustee office for ready transfers. Funds can be sent in USD, AED or other major currencies.", "One golden rule: **never pay a deposit into an individual's personal account.** Every legitimate payment has a traceable, registered destination, and we'll show you exactly where each one goes."],
-         "stat": null, "src": null, "link": null},
-        {"id": "check-a-developer", "q": "How do I check a developer before I buy?",
-         "a": ["Look at four things: their **delivery record** (on time, and to the promised quality), their **financial strength**, whether they **own the land outright**, and whether the project is **RERA-registered with an escrow account**.", "We do this work for every project we recommend. It's why our shortlists are short."],
-         "stat": null, "src": null, "link": "how-to-check-a-dubai-developer-before-you-buy-a-due-diligence-guide-for-us-investors"}
-      ]
+     "id": "how-safe-is-dubai",
+     "q": "How safe is Dubai for families and investors?",
+     "a": [
+      "Among the safest places on earth. The UAE was named the **world's safest country** in Numbeo's Safety Index for the second year running in January 2026, and **five UAE cities**, Dubai among them, sit in the **global top 10** for safety.",
+      "Abu Dhabi has been ranked the **#1 safest city in the world for ten consecutive years**. For families, that means walking anywhere at night; for investors, it means strong laws, stable governance and courts that enforce property rights."
+     ],
+     "stat": {
+      "n": "Top 10",
+      "l": "Dubai's global rank for safety, Numbeo mid-2026"
+     },
+     "src": "Numbeo Safety Index 2026",
+     "link": null
     },
     {
-      "id": "returns", "title": "Returns & renting", "lede": "What your property can earn, and who looks after it.",
-      "img": "../assets/insights/where-are-us-investors-actually-making.jpg",
-      "qs": [
-        {"id": "rental-yields", "q": "What rental yields can I realistically expect?",
-         "a": ["Dubai apartments average a **gross yield of about 7%**, with townhouses around **5.2%** and villas around **4.7%**. Studios and one-bedrooms in high-demand communities regularly reach **8% or more**.", "Net yields, after service charges and management, typically run one to two points lower, and there's **no income tax** to take a further bite. We always show you both numbers, unit by unit."],
-         "stat": {"n": "6.96%", "l": "average gross yield on Dubai apartments, Nov 2026"},
-         "src": "Property Monitor via Engel & Völkers (Nov 2026)", "link": "where-are-us-investors-actually-making-the-highest-returns-in-dubai-in-2026"},
-        {"id": "yields-vs-world", "q": "How do Dubai yields compare with London, New York and Singapore?",
-         "a": ["Favourably. Typical gross residential yields in London, New York and Singapore sit around **3–4%**, roughly **half of Dubai's apartment average**.", "And in those cities, rent is then taxed as income. In Dubai it isn't, so the gap is even wider on a net basis. Combine that with no capital gains tax on the way out, and the total return picture is hard to match anywhere in the developed world."],
-         "stat": {"n": "~2×", "l": "the gross yield of London or New York"},
-         "src": "Global Property Guide; Khaleej Times (2026)", "link": "dubai-property-tax-us-residents"},
-        {"id": "long-vs-short-term", "q": "Long-term rental or short-term holiday home: which is better?",
-         "a": ["**Long-term** lets you collect a steady annual rent with minimal involvement; Dubai registered over **one million rental contracts** in 2025.", "**Short-term** holiday homes can earn noticeably more in the right locations. Dubai welcomed a record **19.59 million international visitors** in 2025, and hotel occupancy topped **80%**. It needs a holiday-home permit and active management, which our team handles end to end."],
-         "stat": {"n": "19.59M", "l": "international overnight visitors in 2025, a record"},
-         "src": "Dubai Department of Economy & Tourism; Dubai Land Department", "link": null},
-        {"id": "who-manages", "q": "Who manages the property if I live abroad?",
-         "a": ["We do, if you'd like us to. Our management service covers **tenant sourcing and screening**, Ejari registration, **rent collection**, maintenance and renewals, with clear monthly statements.", "For holiday homes, we handle permits, furnishing, photography, listings, dynamic pricing, guests and cleaning. You own the asset; we make sure it keeps working."],
-         "stat": null, "src": null, "link": null},
-        {"id": "landlord-rights", "q": "What are my rights and obligations as a landlord?",
-         "a": ["Dubai's rental market is clearly regulated. Every lease is registered through **Ejari**, rent increases follow the **RERA rental index**, and disputes go to a dedicated **Rental Disputes Centre** that resolves them quickly.", "Landlords can reclaim a property for sale or personal use with **12 months' notarised notice**. Clear rules on both sides make for reliable income."],
-         "stat": null, "src": "RERA; Dubai Rental Disputes Centre", "link": "tenant-and-landlord-rights-in-dubai-what-every-property-owner-needs-to-know-2026"},
-        {"id": "exit-and-liquidity", "q": "How easy is it to sell later?",
-         "a": ["Dubai is one of the most liquid property markets in the world, with over **270,000 transactions in 2025**. Ready resales typically complete in about a month, and off-plan contracts can often be sold before handover.", "Liquidity isn't equal everywhere, though. Layout, floor, view and community all affect how fast a unit sells, which is why **exit liquidity is one of our five filters** from day one."],
-         "stat": {"n": "270K+", "l": "real estate transactions in Dubai in 2025"},
-         "src": "Dubai Land Department Annual Review 2025", "link": "how-to-exit-your-dubai-property-investment-a-resale-guide-for-us-investors"}
-      ]
+     "id": "regional-instability",
+     "q": "What happens to my investment if there's regional instability?",
+     "a": [
+      "2026 gave us a real-world answer. When conflict hit the region, activity slowed and some residents left temporarily, but Dubai's population **rebounded within months** and was up **267,000 for the year by November**.",
+      "Your ownership never changed hands: title deeds sit on the **Dubai Land Department's register**, and off-plan payments sit in **escrow**. The IMF now forecasts UAE growth of **7.7% in 2027**, one of the strongest outlooks in the world."
+     ],
+     "stat": {
+      "n": "7.7%",
+      "l": "IMF's UAE growth forecast for 2027"
+     },
+     "src": "Dubai Data & Statistics (2026); IMF World Economic Outlook (Oct 2026)",
+     "link": "how-dubai-s-property-market-responded-to-the-2026-geopolitical-crisis-and-what-it-tells-investors"
     },
     {
-      "id": "visa-tax", "title": "Golden Visa, tax & legacy", "lede": "Residency, tax and what you pass on.",
-      "img": "../assets/insights/how-to-get-the-uae-golden.jpg",
-      "qs": [
-        {"id": "golden-visa", "q": "What is the Golden Visa, and how does property qualify me?",
-         "a": ["The Golden Visa is a **10-year, renewable, self-sponsored UAE residency**. It lets you live, work and study in the UAE, with **no minimum stay** requirement.", "You qualify by owning property worth **AED 2 million (about USD 545,000)** or more, in one property or several combined. Since **February 2026**, eligibility is based on the property's value as certified by the Dubai Land Department, **regardless of any mortgage balance**."],
-         "stat": {"n": "10 years", "l": "renewable residency from AED 2M in property"},
-         "src": "Dubai Land Department; GDRFA", "link": "how-to-get-the-uae-golden-visa-through-property-investment-a-complete-guide-for-us-residents"},
-        {"id": "golden-visa-family", "q": "Who can I sponsor on the Golden Visa?",
-         "a": ["Your **spouse and children** can join you on the same long-term residency, and in many cases **parents and domestic staff** can be sponsored too.", "That's a decade of security for the whole family in one of the safest cities in the world, unlocked by an asset that's earning rent at the same time."],
-         "stat": null, "src": "GDRFA", "link": "how-to-get-the-uae-golden-visa-through-property-investment-a-complete-guide-for-us-residents"},
-        {"id": "visa-under-2m", "q": "Is there a visa for purchases under AED 2 million?",
-         "a": ["Yes. Since **May 2026**, Dubai's **2-year property investor visa** has **no minimum property value** for sole owners (joint owners each need a share of at least AED 400,000). The property must be completed, with a title deed, and the visa can be renewed indefinitely.", "Owners aged 55+ with a fully paid AED 1 million property can also apply for a **5-year retirement visa**."],
-         "stat": {"n": "No minimum", "l": "property value for the 2-year investor visa (sole owners)"},
-         "src": "Dubai Land Department (May 2026)", "link": null},
-        {"id": "is-it-tax-free", "q": "Is Dubai property really tax-free?",
-         "a": ["In the UAE, yes. There is **no personal income tax** on rent, **no capital gains tax** when you sell, **no annual property tax** and **no inheritance tax**. The only government charge is the one-time **4% transfer fee** when you buy.", "The UAE's 9% corporate tax applies to company profits above AED 375,000, not to individuals owning property in their own name."],
-         "stat": {"n": "0%", "l": "income, capital gains, property and inheritance tax"},
-         "src": "UAE Ministry of Finance", "link": "dubai-property-tax-us-residents"},
-        {"id": "home-country-tax", "q": "Will I still pay tax in my home country?",
-         "a": ["Possibly. It depends on where you're tax resident. US citizens and green-card holders, for example, report worldwide income to the IRS, but with depreciation and allowable expenses, **the US bill on Dubai rent is often close to zero**.", "Other countries have their own rules. We work alongside your tax advisor so the structure is right from day one."],
-         "stat": null, "src": null, "link": "dubai-property-tax-us-residents"},
-        {"id": "inheritance-will", "q": "What happens to my property if I die? Do I need a UAE will?",
-         "a": ["Yes, every owner should have one. There's **no inheritance tax** in the UAE, but a will made at home has **no automatic authority over UAE assets**. Without a UAE-registered will, distribution follows UAE rules, which may not match your wishes, and assets can be held up until the courts decide.", "A registered UAE will, or a foundation for larger portfolios, solves this simply. We arrange it as part of our allied services."],
-         "stat": null, "src": null, "link": "who-inherits-your-dubai-property-what-every-international-investor-needs-to-know"}
-      ]
-    },
-    {
-      "id": "worthmont", "title": "Working with Worthmont", "lede": "Who we are, and how we work for you.",
-      "img": "../assets/hero-downtown.jpg",
-      "qs": [
-        {"id": "what-worthmont-does", "q": "What does Worthmont do, and how are you different from a broker?",
-         "a": ["Most brokers start with a property and look for a buyer. **We start with your goals**: what you need your capital to achieve, by when, and with how much risk. Only then do we look at property. *Strategy first. Property second.*", "We cover the whole life of the investment: **acquisition**, **management**, **short-term rentals** and **allied services** such as the Golden Visa, wills and company setup."],
-         "stat": null, "src": null, "link": null},
-        {"id": "how-we-choose", "q": "How do you choose which properties to recommend?",
-         "a": ["Every property goes through **five filters**: developer track record, location demand, building and micro-market, unit and exit liquidity, and your goals.", "It then has to pass **three tests**: capital protection, liquidity and flexibility, and predictable long-term returns. Fail one, and we won't recommend it. Most of the market doesn't make it through."],
-         "stat": {"n": "5 filters", "l": "every property must pass"},
-         "src": null, "link": null, "cta": {"t": "See the filter in action", "h": "../index.html#filter"}},
-        {"id": "which-developers", "q": "Which developers do you work with?",
-         "a": ["We partner with Dubai's and Abu Dhabi's leading developers, including **Emaar, Sobha Realty, DAMAC, Aldar, Nakheel and Binghatti**, plus [[tbc:40+]] others.", "Being partnered with many developers means we're not tied to any one project, so our recommendation is the one that fits you best."],
-         "stat": null, "src": null, "link": "emaar-s-top-developments-in-dubai-a-guide-for-international-investors-2026"},
-        {"id": "are-you-licensed", "q": "Are you licensed?",
-         "a": ["Yes. Worthmont's advisors are **RERA-licensed**, and every transaction is registered with the **Dubai Land Department**. [[tbc:Our office registration number (ORN) is XXXXX.]]", "A licensed advisor is accountable to the regulator. Always check, whoever you work with."],
-         "stat": null, "src": null, "link": null},
-        {"id": "after-i-buy", "q": "What happens after I buy?",
-         "a": ["We stay with you. That means **handover and snagging** (checking the finished unit), **tenant placement** or **holiday-home setup**, ongoing **management**, Golden Visa processing, your **UAE will**, and, when the time comes, **resale pricing and exit timing**.", "One partner for the whole life of your investment, not just the day you sign."],
-         "stat": null, "src": null, "link": null},
-        {"id": "international-clients", "q": "Do you work with investors outside the UAE?",
-         "a": ["Most of our clients are international, from the US and UK to India, Europe and beyond. Our team speaks [[tbc:nine]] languages and schedules calls around your time zone.", "We've advised [[tbc:243+]] clients on [[tbc:USD 216M+]] of property. Our office is in Business Bay, Dubai, open seven days a week."],
-         "stat": {"n": "[[tbc:243+]]", "l": "clients advised worldwide"},
-         "src": null, "link": null},
-        {"id": "strategy-call", "q": "What happens on the strategy call? Is there any obligation?",
-         "a": ["It's a **30-minute conversation**, not a sales pitch. We talk about your goals, budget, timeline and questions, and give you an **honest read of the market**. A RERA-licensed advisor reviews your goals before the call so it's useful from minute one.", "There's **no obligation** and no project pitch. If Dubai isn't right for you, we'll tell you."],
-         "stat": null, "src": null, "link": null, "cta": {"t": "Book your strategy call", "h": "../index.html#contact"}}
-      ]
+     "id": "currency-risk",
+     "q": "Is the dirham really pegged to the dollar? Is there currency risk?",
+     "a": [
+      "Yes. The UAE dirham has been pegged at **AED 3.6725 to USD 1** since 1997, backed by one of the world's largest sovereign reserves.",
+      "For dollar-based investors that removes currency risk entirely: your purchase price, rent and sale proceeds all hold their dollar value. For investors in other currencies, it's effectively a dollar-denominated asset that pays a dollar-linked income."
+     ],
+     "stat": {
+      "n": "Since 1997",
+      "l": "AED pegged at 3.6725 per US dollar"
+     },
+     "src": "Central Bank of the UAE",
+     "link": null
     }
-  ]
+   ]
+  },
+  {
+   "id": "buying",
+   "title": "Who can buy",
+   "lede": "Ownership rights for international investors.",
+   "img": "../assets/insights/how-to-buy-property-in-dubai.jpg",
+   "qs": [
+    {
+     "id": "can-foreigners-buy",
+     "q": "Can foreigners buy property in Dubai?",
+     "a": [
+      "Yes, with **no restrictions by nationality**. Non-UAE nationals can own property **100% freehold** in Dubai's designated freehold areas, which include the most sought-after communities: Downtown, Dubai Marina, Palm Jumeirah, Business Bay, Dubai Hills, JVC and many more.",
+      "You receive a **title deed from the Dubai Land Department** in your own name, exactly as a UAE national would."
+     ],
+     "stat": null,
+     "src": "Dubai Land Department",
+     "link": null
+    },
+    {
+     "id": "do-i-need-to-live-there",
+     "q": "Do I need to live in, or even visit, the UAE to buy?",
+     "a": [
+      "No. UAE residents and overseas investors have **exactly the same ownership rights**, and you don't need a visa or residency to buy.",
+      "Most of our international clients complete the whole purchase **without flying in**: viewings and walkthroughs over video, documents signed digitally or through a power of attorney, and payments by international transfer."
+     ],
+     "stat": null,
+     "src": null,
+     "link": "how-to-buy-property-in-dubai-from-the-us-a-step-by-step-guide-for-us-based-investors"
+    },
+    {
+     "id": "what-is-freehold",
+     "q": "What does freehold actually mean?",
+     "a": [
+      "Freehold is **outright, permanent ownership** of the property and its share of the land. You can live in it, rent it out, sell it, gift it or pass it on to your heirs, with no time limit.",
+      "It's registered with the Dubai Land Department, so your ownership is public, protected and recognised by UAE courts."
+     ],
+     "stat": null,
+     "src": "Dubai Land Department",
+     "link": "dubai-real-estate-glossary-every-term-abbreviation-and-document-you-will-encounter-as-an-investor"
+    },
+    {
+     "id": "own-name-joint-company",
+     "q": "Can I buy in my own name, jointly, or through a company?",
+     "a": [
+      "All three. Most investors buy in their **own name**. You can also buy **jointly**, with each owner's share shown on the title deed, or through an **approved company structure**.",
+      "The right choice depends on your estate planning and your tax position at home, and it's much easier to get right *before* you buy than to change later. We walk through it on your strategy call."
+     ],
+     "stat": null,
+     "src": null,
+     "link": "who-inherits-your-dubai-property-what-every-international-investor-needs-to-know"
+    },
+    {
+     "id": "abu-dhabi",
+     "q": "Can I buy in Abu Dhabi too, and how is it different?",
+     "a": [
+      "Yes. Foreigners can buy freehold in Abu Dhabi's **investment zones**, including Saadiyat Island, Yas Island and Al Reem Island.",
+      "Abu Dhabi tends to be **steadier and supply-constrained**, backed by the capital's sovereign wealth, while Dubai is **larger, faster and more liquid**. Many of our clients hold both. The same AED 2 million threshold qualifies for the Golden Visa in either emirate."
+     ],
+     "stat": null,
+     "src": null,
+     "link": "abu-dhabi-real-estate-market-2026-data-yields-and-what-us-investors-need-to-know"
+    }
+   ]
+  },
+  {
+   "id": "costs",
+   "title": "Costs & fees",
+   "lede": "Every dirham, before you commit to one.",
+   "img": "../assets/insights/dubai-real-estate-glossary-every-term.jpg",
+   "qs": [
+    {
+     "id": "total-buying-costs",
+     "q": "What does it cost to buy, beyond the purchase price?",
+     "a": [
+      "The main cost is a one-time **4% Dubai Land Department transfer fee**. On top of that:",
+      "- **Trustee registration:** AED 4,000 + VAT for properties above AED 500,000 (AED 2,000 + VAT below)\n- **Title deed and admin fees:** around AED 580\n- **Agency commission:** none for you when you buy through Worthmont, because the seller pays it\n- **Mortgage registration:** 0.25% of the loan plus a small fee, if you finance",
+      "As a rule of thumb, budget **just over 4% on top of the price** for most purchases, a little more if you take a mortgage. Banks can't finance these costs, so plan them in cash."
+     ],
+     "stat": {
+      "n": "4%",
+      "l": "one-time DLD transfer fee, no annual property tax"
+     },
+     "src": "Dubai Land Department; Property Finder DLD fee guide (2026)",
+     "link": null
+    },
+    {
+     "id": "service-charges",
+     "q": "What are service charges, and how much are they?",
+     "a": [
+      "Service charges are the annual fees that keep your building running: maintenance, security, cleaning, pools, gyms and shared areas. They're similar to HOA fees in the US, but they're **regulated and published** through the Dubai Land Department's service charge index, so you can see the exact figure *before* you buy.",
+      "They vary a lot by building and amenity level, which is why we **build them into every net yield we quote** rather than leaving them as a surprise."
+     ],
+     "stat": null,
+     "src": "Dubai Land Department Service Charge Index",
+     "link": null
+    },
+    {
+     "id": "worthmont-fee",
+     "q": "Do I pay Worthmont a fee?",
+     "a": [
+      "**No.** In Dubai the seller pays the agency fee, not the buyer. On new launches, the developer pays us, so you pay the developer's official price and nothing more. On resale properties, our fee is paid by the seller.",
+      "The only time you'd pay us is later, as a seller: if you choose to sell your property through Worthmont, our fee comes out of that sale. Until then, our advice costs you nothing."
+     ],
+     "stat": {
+      "n": "AED 0",
+      "l": "Worthmont fee for buyers"
+     },
+     "src": null,
+     "link": null
+    },
+    {
+     "id": "cost-to-sell",
+     "q": "What does it cost to sell?",
+     "a": [
+      "Selling is lighter than buying. There's **no capital gains tax** in the UAE, and the 4% transfer fee is customarily paid by the buyer.",
+      "Sellers typically cover the **agency commission**, a **developer NOC** (no-objection certificate, usually a few thousand dirhams) and, if there's a mortgage, the bank's early settlement fee, which the Central Bank caps at 1% of the outstanding loan."
+     ],
+     "stat": {
+      "n": "0%",
+      "l": "capital gains tax when you sell"
+     },
+     "src": "UAE law; Central Bank of the UAE",
+     "link": "how-to-exit-your-dubai-property-investment-a-resale-guide-for-us-investors"
+    }
+   ]
+  },
+  {
+   "id": "off-plan",
+   "title": "Off-plan vs ready",
+   "lede": "Buying the future, safely.",
+   "img": "../assets/insights/buying-off-plan-in-dubai-here.jpg",
+   "qs": [
+    {
+     "id": "off-plan-or-ready",
+     "q": "Should I buy off-plan or ready?",
+     "a": [
+      "It depends on what you need your capital to do.",
+      "- **Off-plan** suits growth: a lower entry price, interest-free payment plans, a brand-new home, and potential appreciation before you've paid in full. The trade-off is no rent until handover.\n- **Ready** suits income: rent from month one, you see exactly what you buy, and it's easier to mortgage.",
+      "Off-plan made up about **65% of Dubai's residential sales in 2025**, but plenty of our best-performing portfolios mix both."
+     ],
+     "stat": {
+      "n": "65%",
+      "l": "of 2025 Dubai residential sales were off-plan"
+     },
+     "src": "Khaleej Times market review (Jan 2026)",
+     "link": null
+    },
+    {
+     "id": "payment-plans",
+     "q": "How do off-plan payment plans work?",
+     "a": [
+      "You typically pay a **10–20% down payment**, then instalments tied to construction milestones, with the balance due at handover. Common structures are 60/40, 70/30 and 80/20.",
+      "Many developers also offer **post-handover plans**, where you keep paying for two to five years *after* you get the keys, often while the property is already earning rent. Developer plans are **interest-free**, which is why many investors prefer them to a mortgage."
+     ],
+     "stat": {
+      "n": "0%",
+      "l": "interest on developer payment plans"
+     },
+     "src": null,
+     "link": null
+    },
+    {
+     "id": "off-plan-protection",
+     "q": "How is my money protected if I buy off-plan?",
+     "a": [
+      "Dubai has one of the strongest off-plan frameworks in the world:",
+      "- Every project must be **registered with RERA** before it can be sold\n- Your payments go into a **project escrow account**, not the developer's pocket\n- Escrow funds are released **only as independent engineers verify construction progress**\n- Your purchase is registered at the DLD through **Oqood**, the interim title, from day one",
+      "If a project is cancelled, buyers are refunded from escrow."
+     ],
+     "stat": null,
+     "src": "Dubai Land Department; RERA",
+     "link": "buying-off-plan-in-dubai-here-is-exactly-how-your-money-is-protected"
+    },
+    {
+     "id": "delays-cancellation",
+     "q": "What if a developer delays or cancels a project?",
+     "a": [
+      "Your sale and purchase agreement sets out the handover window and your remedies, and RERA can step in, up to cancelling a stalled project and returning buyers' money from escrow.",
+      "The best protection, though, comes before you sign: choosing developers with a **proven delivery record**, strong finances and land they own outright. It's the first of our five filters, and it rules out a large part of what's on the market."
+     ],
+     "stat": null,
+     "src": null,
+     "link": "how-to-check-a-dubai-developer-before-you-buy-a-due-diligence-guide-for-us-investors"
+    },
+    {
+     "id": "sell-before-handover",
+     "q": "Can I sell an off-plan property before handover?",
+     "a": [
+      "Usually, yes. Once you've paid the percentage the developer requires, often **30–40%**, you can sell your contract to a new buyer. This is called an assignment, and it's registered through the DLD with the developer's NOC.",
+      "This flexibility is one of off-plan's biggest advantages: you can exit with your gains **without ever paying in full**."
+     ],
+     "stat": null,
+     "src": null,
+     "link": "how-to-exit-your-dubai-property-investment-a-resale-guide-for-us-investors"
+    }
+   ]
+  },
+  {
+   "id": "process",
+   "title": "The buying process",
+   "lede": "From first call to title deed.",
+   "img": "../assets/insights/how-to-check-a-dubai-developer.jpg",
+   "qs": [
+    {
+     "id": "steps-and-timeline",
+     "q": "What are the steps to buying, and how long does it take?",
+     "a": [
+      "- **Strategy call:** we agree on what your capital needs to achieve\n- **Shortlist:** properties that pass all five of our filters, with the numbers\n- **Reserve:** a booking deposit secures the unit\n- **Sign:** the sale and purchase agreement (SPA)\n- **Register:** Oqood for off-plan, or a transfer at a DLD trustee office for ready homes\n- **Own:** your title deed is issued",
+      "An off-plan purchase can be **secured within days**. A ready resale usually completes in about **30 days** with cash, a little longer with a mortgage."
+     ],
+     "stat": null,
+     "src": null,
+     "link": "how-to-buy-property-in-dubai-from-the-us-a-step-by-step-guide-for-us-based-investors"
+    },
+    {
+     "id": "buy-remotely",
+     "q": "Can I really buy completely remotely?",
+     "a": [
+      "Yes, and most of our international clients do. We handle **video viewings and walkthroughs**, contracts are **signed digitally**, payments go by **international transfer**, and for ready transfers a **power of attorney** lets someone sign on your behalf.",
+      "You're kept updated at every step, and your title deed is issued in your name whether or not you're in the country."
+     ],
+     "stat": null,
+     "src": null,
+     "link": "how-to-buy-property-in-dubai-from-the-us-a-step-by-step-guide-for-us-based-investors"
+    },
+    {
+     "id": "mortgage-non-resident",
+     "q": "Can non-residents get a mortgage?",
+     "a": [
+      "Yes. Several major UAE banks lend to non-residents, typically up to **50–65% of the property's value**. UAE residents can borrow up to **80%** on a first home under AED 5 million.",
+      "Most off-plan buyers don't need a mortgage at all, because the developer's **interest-free payment plan** spreads the cost over construction and, often, beyond."
+     ],
+     "stat": {
+      "n": "50–65%",
+      "l": "typical loan-to-value for non-residents"
+     },
+     "src": "Central Bank of the UAE; bank published terms (2026)",
+     "link": null
+    },
+    {
+     "id": "sending-money",
+     "q": "How do I send money to Dubai for a purchase?",
+     "a": [
+      "By international bank transfer, directly to the **developer's project escrow account** for off-plan, or through manager's cheques at the trustee office for ready transfers. Funds can be sent in USD, AED or other major currencies.",
+      "One golden rule: **never pay a deposit into an individual's personal account.** Every legitimate payment has a traceable, registered destination, and we'll show you exactly where each one goes."
+     ],
+     "stat": null,
+     "src": null,
+     "link": null
+    },
+    {
+     "id": "check-a-developer",
+     "q": "How do I check a developer before I buy?",
+     "a": [
+      "Look at four things: their **delivery record** (on time, and to the promised quality), their **financial strength**, whether they **own the land outright**, and whether the project is **RERA-registered with an escrow account**.",
+      "We do this work for every project we recommend. It's why our shortlists are short."
+     ],
+     "stat": null,
+     "src": null,
+     "link": "how-to-check-a-dubai-developer-before-you-buy-a-due-diligence-guide-for-us-investors"
+    }
+   ]
+  },
+  {
+   "id": "returns",
+   "title": "Returns & renting",
+   "lede": "What your property can earn, and who looks after it.",
+   "img": "../assets/insights/where-are-us-investors-actually-making.jpg",
+   "qs": [
+    {
+     "id": "rental-yields",
+     "q": "What rental yields can I realistically expect?",
+     "a": [
+      "Dubai apartments average a **gross yield of about 7%**, with townhouses around **5.2%** and villas around **4.7%**. Studios and one-bedrooms in high-demand communities regularly reach **8% or more**.",
+      "Net yields, after service charges and management, typically run one to two points lower, and there's **no income tax** to take a further bite. We always show you both numbers, unit by unit."
+     ],
+     "stat": {
+      "n": "6.96%",
+      "l": "average gross yield on Dubai apartments, Nov 2026"
+     },
+     "src": "Property Monitor via Engel & Völkers (Nov 2026)",
+     "link": "where-are-us-investors-actually-making-the-highest-returns-in-dubai-in-2026"
+    },
+    {
+     "id": "yields-vs-world",
+     "q": "How do Dubai yields compare with London, New York and Singapore?",
+     "a": [
+      "Favourably. Typical gross residential yields in London, New York and Singapore sit around **3–4%**, roughly **half of Dubai's apartment average**.",
+      "And in those cities, rent is then taxed as income. In Dubai it isn't, so the gap is even wider on a net basis. Combine that with no capital gains tax on the way out, and the total return picture is hard to match anywhere in the developed world."
+     ],
+     "stat": {
+      "n": "~2×",
+      "l": "the gross yield of London or New York"
+     },
+     "src": "Global Property Guide; Khaleej Times (2026)",
+     "link": "dubai-property-tax-us-residents"
+    },
+    {
+     "id": "long-vs-short-term",
+     "q": "Long-term rental or short-term holiday home: which is better?",
+     "a": [
+      "**Long-term** lets you collect a steady annual rent with minimal involvement; Dubai registered over **one million rental contracts** in 2025.",
+      "**Short-term** holiday homes can earn noticeably more in the right locations. Dubai welcomed a record **19.59 million international visitors** in 2025, and hotel occupancy topped **80%**. It needs a holiday-home permit and active management, which our team handles end to end."
+     ],
+     "stat": {
+      "n": "19.59M",
+      "l": "international overnight visitors in 2025, a record"
+     },
+     "src": "Dubai Department of Economy & Tourism; Dubai Land Department",
+     "link": null
+    },
+    {
+     "id": "who-manages",
+     "q": "Who manages the property if I live abroad?",
+     "a": [
+      "We do, if you'd like us to. Our management service covers **tenant sourcing and screening**, Ejari registration, **rent collection**, maintenance and renewals, with clear monthly statements.",
+      "For holiday homes, we handle permits, furnishing, photography, listings, dynamic pricing, guests and cleaning. You own the asset; we make sure it keeps working."
+     ],
+     "stat": null,
+     "src": null,
+     "link": null
+    },
+    {
+     "id": "landlord-rights",
+     "q": "What are my rights and obligations as a landlord?",
+     "a": [
+      "Dubai's rental market is clearly regulated. Every lease is registered through **Ejari**, rent increases follow the **RERA rental index**, and disputes go to a dedicated **Rental Disputes Centre** that resolves them quickly.",
+      "Landlords can reclaim a property for sale or personal use with **12 months' notarised notice**. Clear rules on both sides make for reliable income."
+     ],
+     "stat": null,
+     "src": "RERA; Dubai Rental Disputes Centre",
+     "link": "tenant-and-landlord-rights-in-dubai-what-every-property-owner-needs-to-know-2026"
+    },
+    {
+     "id": "exit-and-liquidity",
+     "q": "How easy is it to sell later?",
+     "a": [
+      "Dubai is one of the most liquid property markets in the world, with over **270,000 transactions in 2025**. Ready resales typically complete in about a month, and off-plan contracts can often be sold before handover.",
+      "Liquidity isn't equal everywhere, though. Layout, floor, view and community all affect how fast a unit sells, which is why **exit liquidity is one of our five filters** from day one."
+     ],
+     "stat": {
+      "n": "270K+",
+      "l": "real estate transactions in Dubai in 2025"
+     },
+     "src": "Dubai Land Department Annual Review 2025",
+     "link": "how-to-exit-your-dubai-property-investment-a-resale-guide-for-us-investors"
+    }
+   ]
+  },
+  {
+   "id": "visa-tax",
+   "title": "Golden Visa, tax & legacy",
+   "lede": "Residency, tax and what you pass on.",
+   "img": "../assets/insights/how-to-get-the-uae-golden.jpg",
+   "qs": [
+    {
+     "id": "golden-visa",
+     "q": "What is the Golden Visa, and how does property qualify me?",
+     "a": [
+      "The Golden Visa is a **10-year, renewable, self-sponsored UAE residency**. It lets you live, work and study in the UAE, with **no minimum stay** requirement.",
+      "You qualify by owning property worth **AED 2 million (about USD 545,000)** or more, in one property or several combined. Since **February 2026**, eligibility is based on the property's value as certified by the Dubai Land Department, **regardless of any mortgage balance**."
+     ],
+     "stat": {
+      "n": "10 years",
+      "l": "renewable residency from AED 2M in property"
+     },
+     "src": "Dubai Land Department; GDRFA",
+     "link": "how-to-get-the-uae-golden-visa-through-property-investment-a-complete-guide-for-us-residents"
+    },
+    {
+     "id": "golden-visa-family",
+     "q": "Who can I sponsor on the Golden Visa?",
+     "a": [
+      "Your **spouse and children** can join you on the same long-term residency, and in many cases **parents and domestic staff** can be sponsored too.",
+      "That's a decade of security for the whole family in one of the safest cities in the world, unlocked by an asset that's earning rent at the same time."
+     ],
+     "stat": null,
+     "src": "GDRFA",
+     "link": "how-to-get-the-uae-golden-visa-through-property-investment-a-complete-guide-for-us-residents"
+    },
+    {
+     "id": "visa-under-2m",
+     "q": "Is there a visa for purchases under AED 2 million?",
+     "a": [
+      "Yes. Since **May 2026**, Dubai's **2-year property investor visa** has **no minimum property value** for sole owners (joint owners each need a share of at least AED 400,000). The property must be completed, with a title deed, and the visa can be renewed indefinitely.",
+      "Owners aged 55+ with a fully paid AED 1 million property can also apply for a **5-year retirement visa**."
+     ],
+     "stat": {
+      "n": "No minimum",
+      "l": "property value for the 2-year investor visa (sole owners)"
+     },
+     "src": "Dubai Land Department (May 2026)",
+     "link": null
+    },
+    {
+     "id": "is-it-tax-free",
+     "q": "Is Dubai property really tax-free?",
+     "a": [
+      "In the UAE, yes. There is **no personal income tax** on rent, **no capital gains tax** when you sell, **no annual property tax** and **no inheritance tax**. The only government charge is the one-time **4% transfer fee** when you buy.",
+      "The UAE's 9% corporate tax applies to company profits above AED 375,000, not to individuals owning property in their own name."
+     ],
+     "stat": {
+      "n": "0%",
+      "l": "income, capital gains, property and inheritance tax"
+     },
+     "src": "UAE Ministry of Finance",
+     "link": "dubai-property-tax-us-residents"
+    },
+    {
+     "id": "home-country-tax",
+     "q": "Will I still pay tax in my home country?",
+     "a": [
+      "Possibly. It depends on where you're tax resident. US citizens and green-card holders, for example, report worldwide income to the IRS, but with depreciation and allowable expenses, **the US bill on Dubai rent is often close to zero**.",
+      "Other countries have their own rules. We work alongside your tax advisor so the structure is right from day one."
+     ],
+     "stat": null,
+     "src": null,
+     "link": "dubai-property-tax-us-residents"
+    },
+    {
+     "id": "inheritance-will",
+     "q": "What happens to my property if I die? Do I need a UAE will?",
+     "a": [
+      "Yes, every owner should have one. There's **no inheritance tax** in the UAE, but a will made at home has **no automatic authority over UAE assets**. Without a UAE-registered will, distribution follows UAE rules, which may not match your wishes, and assets can be held up until the courts decide.",
+      "A registered UAE will, or a foundation for larger portfolios, solves this simply. We arrange it as part of our allied services."
+     ],
+     "stat": null,
+     "src": null,
+     "link": "who-inherits-your-dubai-property-what-every-international-investor-needs-to-know"
+    }
+   ]
+  },
+  {
+   "id": "worthmont",
+   "title": "Working with Worthmont",
+   "lede": "Who we are, and how we work for you.",
+   "img": "../assets/hero-downtown.jpg",
+   "qs": [
+    {
+     "id": "what-worthmont-does",
+     "q": "What does Worthmont do, and how are you different from a broker?",
+     "a": [
+      "Most brokers start with a property and look for a buyer. **We start with your goals**: what you need your capital to achieve, by when, and with how much risk. Only then do we look at property. *Strategy first. Property second.*",
+      "We cover the whole life of the investment: **acquisition**, **management**, **short-term rentals** and **allied services** such as the Golden Visa, wills and company setup."
+     ],
+     "stat": null,
+     "src": null,
+     "link": null
+    },
+    {
+     "id": "how-we-choose",
+     "q": "How do you choose which properties to recommend?",
+     "a": [
+      "Every property goes through **five filters**: developer track record, location demand, building and micro-market, unit and exit liquidity, and your goals.",
+      "It then has to pass **three tests**: capital protection, liquidity and flexibility, and predictable long-term returns. Fail one, and we won't recommend it. Most of the market doesn't make it through."
+     ],
+     "stat": {
+      "n": "5 filters",
+      "l": "every property must pass"
+     },
+     "src": null,
+     "link": null,
+     "cta": {
+      "t": "See the filter in action",
+      "h": "../index.html#filter"
+     }
+    },
+    {
+     "id": "which-developers",
+     "q": "Which developers do you work with?",
+     "a": [
+      "We partner with Dubai's and Abu Dhabi's leading developers, including **Emaar, Sobha Realty, DAMAC, Aldar, Nakheel and Binghatti**, plus 40+ others.",
+      "Being partnered with many developers means we're not tied to any one project, so our recommendation is the one that fits you best."
+     ],
+     "stat": null,
+     "src": null,
+     "link": "emaar-s-top-developments-in-dubai-a-guide-for-international-investors-2026"
+    },
+    {
+     "id": "are-you-licensed",
+     "q": "Are you licensed?",
+     "a": [
+      "Yes. Worthmont is **registered with RERA under ORN 53438**, our advisors are RERA-licensed, and every transaction is registered with the **Dubai Land Department**.",
+      "A licensed advisor is accountable to the regulator. Always check, whoever you work with: you can look up any ORN on the Dubai REST app."
+     ],
+     "stat": null,
+     "src": null,
+     "link": null
+    },
+    {
+     "id": "after-i-buy",
+     "q": "What happens after I buy?",
+     "a": [
+      "We stay with you. That means **handover and snagging** (checking the finished unit), **tenant placement** or **holiday-home setup**, ongoing **management**, Golden Visa processing, your **UAE will**, and, when the time comes, **resale pricing and exit timing**.",
+      "One partner for the whole life of your investment, not just the day you sign."
+     ],
+     "stat": null,
+     "src": null,
+     "link": null
+    },
+    {
+     "id": "international-clients",
+     "q": "Do you work with investors outside the UAE?",
+     "a": [
+      "Most of our clients are international, from the US and UK to India, Europe and beyond. Our team speaks nine languages and schedules calls around your time zone.",
+      "We've advised 243+ clients on USD 216M+ of property. Our office is in Business Bay, Dubai, open seven days a week."
+     ],
+     "stat": {
+      "n": "243+",
+      "l": "clients advised worldwide"
+     },
+     "src": null,
+     "link": null
+    },
+    {
+     "id": "strategy-call",
+     "q": "What happens on the strategy call? Is there any obligation?",
+     "a": [
+      "It's a **30-minute conversation**, not a sales pitch. We talk about your goals, budget, timeline and questions, and give you an **honest read of the market**. A RERA-licensed advisor reviews your goals before the call so it's useful from minute one.",
+      "There's **no obligation** and no project pitch. If Dubai isn't right for you, we'll tell you."
+     ],
+     "stat": null,
+     "src": null,
+     "link": null,
+     "cta": {
+      "t": "Book your strategy call",
+      "h": "../index.html#contact"
+     }
+    }
+   ]
+  }
+ ]
 }
