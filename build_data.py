@@ -73,11 +73,17 @@ devs = {}
 for p in P.values():
     if p.get('dv') and p.get('dn'):
         devs.setdefault(p['dn'], {'dn': p['dn'], 'name': p['dv'], 'projects': []})['projects'].append(p['n'])
+ALIAS = {'Dubai Hills Estate': 'Emaar', 'Dubai Creek Harbour': 'Emaar', 'Island Oasis Properties': 'DAMAC'}  # project companies buyers know by the parent brand
+
+
 def brand(nm):
     for b in BRANDS:
         if re.match(re.escape(b) + r'\b', nm, re.I):
             return {'Damac': 'DAMAC', 'Mag': 'MAG'}.get(b, b)
     nm = re.sub(r'\s+Owned by .*$', '', nm, flags=re.I)
+    for k, v in ALIAS.items():
+        if nm.lower().startswith(k.lower()):
+            return v
     return re.sub(r'\s+(L\.?L\.?C|FZE|FZCO|FZ-LLC|PJSC|P\.J\.S\.C\.?|\(.*?\))\.?$', '', nm).strip()
 
 
@@ -248,6 +254,47 @@ mover.sort(key=lambda x: -x[2])
 write('g/market.json', {'monthly': monthly_volume('true', months=60), 'yearly': yearly('true'), 'top_areas': mk_top, 'top_developers': mk_dev,
                         'movers_up': mover[:10], 'movers_down': mover[-10:][::-1], 'ppsf_q': quarterly_ppsf('true'), 'bands': bands('true'), 'as_of': TODAY})
 
+
+# ---------- rents (Ejari contracts) ----------
+PILOT = [3713, 2717, 2066, 2482, 2948, 1937, 2884, 2047, 3349, 3226]
+HAS_RENT = c.execute("select count(*) from information_schema.tables where table_name = 'rent'").fetchone()[0] > 0
+rent_proj_cnt = {}
+if HAS_RENT:
+    c.execute("create or replace table r as select * from rent where sd <= ?", [LAST])
+    rent_proj_cnt = dict(rows("select proj, count(*) from r where proj is not null group by 1"))
+    def rent_q(where, *a):
+        out = defaultdict(dict)
+        for seg, y, q, md, n in rows(f"select seg, year(sd), quarter(sd), median(rent / sqft), count(*) from r where {where} and sqft > 100 and rent / sqft between 5 and 1000 group by all having count(*) >= {MIN_N} order by 2, 3", *a):
+            out[seg][f'{y} Q{q}'] = [r0(md, 1), n]
+        return out
+    def rent_rooms(where, *a):
+        return {rm: [r0(md), n] for rm, md, n in rows(f"select rooms, median(rent), count(*) from r where {where} and rooms is not null and sd > ?::date - interval 12 month group by 1 having count(*) >= {MIN_N}", *a, LAST)}
+    def price_rooms(where, *a):
+        return {rm: [r0(md), n] for rm, md, n in rows(f"select rooms, median(price), count(*) from s where ok and {where} and rooms is not null and d > ?::date - interval 24 month group by 1 having count(*) >= {MIN_N}", *a, LAST)}
+    def yields(rr, pr):
+        out = []
+        for rm in sorted(set(rr) & set(pr), key=lambda x: (0 if x == 'Studio' else int(x[0]) if x[0].isdigit() else 9)):
+            out.append([rm, rr[rm][0], rr[rm][1], pr[rm][0], pr[rm][1], r0(rr[rm][0] / pr[rm][0] * 100, 1)])
+        return out
+    for n in PILOT:
+        fn = os.path.join(SITE, f'g/p/{n}.json')
+        if not os.path.exists(fn):
+            continue
+        g = json.load(open(fn))
+        aid = rows("select mode(area_id) from s where proj=?", n)[0][0]
+        own_rr, own_pr = rent_rooms('proj=?', n), price_rooms('proj=?', n)
+        area_rr = rent_rooms('area_id=?', aid)
+        g['rent'] = {'contracts': rent_proj_cnt.get(n, 0), 'rent_psf_q': rent_q('proj=?', n), 'area_rent_psf_q': rent_q('area_id=?', aid),
+                     'rooms': [[rm, v[0], v[1]] for rm, v in sorted(own_rr.items())], 'yield': yields(own_rr, own_pr),
+                     # off-plan projects have no tenants yet: estimate from rents in the same area against this project's own prices
+                     'est_yield': [] if own_rr else yields(area_rr, own_pr), 'area': areas.get(aid, {}).get('name')}
+        json.dump(g, open(fn, 'w'), ensure_ascii=False, separators=(',', ':'))
+        lst = [[str(a), r0(b), r0(cq) if cq else None, rm or '', pt, rg] for a, b, cq, rm, pt, rg in rows(
+            "select sd, rent, sqft, rooms, case when seg='Villa' then 'Villa' else 'Apartment' end, reg from r where proj=? order by sd desc limit 3000", n)]
+        if lst:
+            write(f'd/r/{n}.json', lst)
+    print('rent analysis for pilot projects', len(PILOT))
+
 # ---------- entities for the page builder (raw facts only) ----------
 cnt_area = dict(rows("select area_id, count(*) from s where d > ?::date - interval 12 month group by 1", LAST))
 cnt_proj = dict(rows("select proj, count(*) from s where proj is not null group by 1"))
@@ -262,7 +309,7 @@ for n, p in P.items():
                      'late': p.get('late', 0), 'units': p.get('u', 0), 'villas': p.get('vl', 0), 'escrow': p.get('eb', ''), 'inspected': p.get('i', ''),
                      'dev': devs[dev_of[n]]['slug'] if n in dev_of else '', 'master_dev': p.get('md', ''),
                      'area': areas[aid]['slug'] if aid in areas else '', 'area_name': areas[aid]['name'] if aid in areas else (p.get('k') or p.get('a', '')),
-                     'sales': cnt_proj.get(n, 0), 'analysis': os.path.exists(os.path.join(SITE, f'g/p/{n}.json'))})
+                     'sales': cnt_proj.get(n, 0), 'rents': rent_proj_cnt.get(n, 0), 'pilot': n in PILOT, 'analysis': os.path.exists(os.path.join(SITE, f'g/p/{n}.json'))})
 json.dump({'as_of': TODAY, 'areas': [dict(a, sales_12m=cnt_area.get(a['id'], 0)) for a in areas.values()],
            'devs': [{'dn': d['dn'], 'name': d['name'], 'short': d['short'], 'slug': d['slug'], 'projects': d['projects'], 'entities': d['entities']} for d in devs.values()],
            'projects': projects}, open(os.path.join(ROOT, 'data', 'entities.json'), 'w'), ensure_ascii=False)

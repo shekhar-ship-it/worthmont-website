@@ -182,11 +182,13 @@
     function filt() { var t = fType && fType.value, b = fBeds && fBeds.value, y = fYear && fYear.value; return rows.filter(function (r) { return (!t || r[4] === t) && (!b || r[3] === b) && (!y || r[0].slice(0, 4) === y); }); }
     function draw() {
       var f = filt();
+      var rentK = el.getAttribute('data-rawkind') === 'rent';
       tb.innerHTML = f.slice(0, shown).map(function (r) {
+        if (rentK) return '<tr><td>' + dt(r[0]) + '</td><td>' + esc(r[4]) + '</td><td>' + esc(r[3] || '–') + '</td><td class="r">' + n(r[2]) + '</td><td class="r">' + n(r[1]) + '</td><td class="r">' + (r[2] ? n(Math.round(r[1] / r[2])) : '–') + '</td><td>' + esc(r[5] === 'Renew' ? 'Renewal' : r[5] || '–') + '</td></tr>';
         return '<tr><td>' + dt(r[0]) + '</td><td>' + esc(r[4]) + (r[5] ? ' <span class="tag op">Off-plan</span>' : '') + '</td><td>' + esc(r[3] || '–') + '</td><td class="r">' + n(r[2]) + '</td><td class="r">' + n(r[1]) + '</td><td class="r">' + (r[2] ? n(Math.round(r[1] / r[2])) : '–') + '</td>' +
           (r.length > 6 ? '<td>' + (r.length > 8 && r[8] ? '<a href="/p/' + r[8] + '/">' + esc(r[6]) + '</a>' : esc(r[6] || '–')) + '</td>' : '') + '</tr>';
       }).join('') || '<tr><td colspan="8">No sales match these filters. Clear a filter to see more.</td></tr>';
-      if (cnt) cnt.textContent = n(f.length) + ' sale' + (f.length === 1 ? '' : 's');
+      if (cnt) cnt.textContent = n(f.length) + (el.getAttribute('data-rawkind') === 'rent' ? ' contract' : ' sale') + (f.length === 1 ? '' : 's');
       more.hidden = f.length <= shown;
     }
     [fType, fBeds, fYear].forEach(function (s) { if (s) s.addEventListener('change', function () { shown = 25; draw(); }); });
@@ -251,18 +253,71 @@
     el.innerHTML = ''; el.classList.add('chart'); el.appendChild(s); el.appendChild(tip);
   }
   function hbars(el, items, f) { var mx = Math.max.apply(null, items.map(function (i) { return i[1]; }).concat([1])); el.innerHTML = '<div class="hbar">' + items.map(function (i) { return '<span>' + esc(i[0]) + '</span><div class="b" style="width:' + (i[1] / mx * 100).toFixed(1) + '%"></div><span class="num">' + (f || n)(i[1]) + '</span>'; }).join('') + '</div>'; }
-  function legend(items) { return '<div class="legend">' + items.map(function (i) { return '<span style="--c:' + i[1] + '">' + esc(i[0]) + '</span>'; }).join('') + '</div>'; }
+  function legend(items) { return '<div class="legend">' + items.map(function (i) { return '<span class="' + (i[3] || '') + '" style="--c:' + i[1] + (i[2] ? ';--ls:dashed' : '') + '">' + esc(i[0]) + '</span>'; }).join('') + '</div>'; }
   function qSeries(obj, keys) { return keys.map(function (k) { return obj && obj[k] ? obj[k][0] : null; }); }
   function qKeys() { var s = {}; for (var i = 0; i < arguments.length; i++) { var o = arguments[i] || {}; Object.keys(o).forEach(function (k) { s[k] = 1; }); } return Object.keys(s).sort(function (a, b) { return a.replace(' Q', '') < b.replace(' Q', '') ? -1 : 1; }); }
   function table(head, rows, right) { return '<div class="tblw"><table class="tbl"><thead><tr>' + head.map(function (h, i) { return '<th' + (right && right.indexOf(i) >= 0 ? ' class="r"' : '') + '>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return '<td' + (right && right.indexOf(i) >= 0 ? ' class="r"' : '') + '>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>'; }
-  function ppsfTrend(el, q, label, cmp, cmpName) {
+  function ppsfTrend(el, q, label, cmp, cmpName, unit) {
+    unit = unit || '/sq ft';
     var own = qKeys(q.Apartment, q.Villa), keys = qKeys(q.Apartment, q.Villa, cmp && cmp.Apartment).filter(function (k) { return k >= '2015' && (!cmp || !own.length || k >= own[0]); });
     var ser = []; if (q.Apartment) ser.push({ name: 'Apartments', color: 'var(--s1)', pts: qSeries(q.Apartment, keys) });
-    if (q.Villa) ser.push({ name: 'Villas and townhouses', color: 'var(--s2)', pts: qSeries(q.Villa, keys) });
-    if (cmp && cmp.Apartment && q.Apartment) ser.push({ name: cmpName + ' apartments', color: 'var(--s3)', dash: '4 4', pts: qSeries(cmp.Apartment, keys) });
-    if (!ser.length || !keys.length) { el.innerHTML = '<p class="muted">Not enough sales yet to plot a trend.</p>'; return; }
-    var lg = document.createElement('div'); lg.innerHTML = legend(ser.map(function (s) { return [s.name, s.color]; })); el.appendChild(lg);
-    var c = document.createElement('div'); el.appendChild(c); lineChart(c, keys, ser, { label: label, fmt: function (v) { return 'AED ' + n(v) + '/sq ft'; } });
+    if (q.Villa) ser.push({ name: 'Villas and townhouses', color: 'var(--s1)', dash: '6 4', pts: qSeries(q.Villa, keys) });
+    if (cmp && cmp.Apartment && q.Apartment) ser.push({ name: cmpName + ' apartments', color: 'var(--s3)', pts: qSeries(cmp.Apartment, keys) });
+    if (!ser.length || !keys.length) { el.innerHTML = '<p class="muted">Not enough records yet to plot a trend.</p>'; return; }
+    var lg = document.createElement('div'); lg.innerHTML = legend(ser.map(function (s) { return [s.name, s.color, !!s.dash]; })); el.appendChild(lg);
+    var c = document.createElement('div'); el.appendChild(c); lineChart(c, keys, ser, { label: label, fmt: function (v) { return 'AED ' + n(v) + unit; } });
+  }
+  // every sale as a dot (public, raw); signed-in members get the quarterly median drawn over it
+  var SCAT = {}, PQ = null;
+  function qOf(d) { return d.slice(0, 4) + ' Q' + (Math.floor((+d.slice(5, 7) - 1) / 3) + 1); }
+  function scatterChart(el, rows, median) {
+    var pts = rows.filter(function (r) { return r[2] > 0 && r[1] > 0; }).map(function (r) { return { t: Date.parse(r[0] + 'T00:00:00'), v: r[1] / r[2], r: r }; });
+    if (pts.length < 5) { el.innerHTML = '<p class="muted">Not enough sales to plot.</p>'; return; }
+    var vs = pts.map(function (p) { return p.v; }).sort(function (a, b) { return a - b; }), lo0 = vs[Math.floor(vs.length * .01)], hi0 = vs[Math.ceil(vs.length * .99) - 1];
+    pts = pts.filter(function (p) { return p.v >= lo0 * .9 && p.v <= hi0 * 1.1; });
+    var W = Math.max(300, el.clientWidth || 720), H = W < 500 ? 240 : 300, L = 56, R = 14, T = 12, Bm = 28, iw = W - L - R, ih = H - T - Bm;
+    var t0 = Math.min.apply(null, pts.map(function (p) { return p.t; })), t1 = Math.max.apply(null, pts.map(function (p) { return p.t; })); if (t1 - t0 < 864e5 * 60) { t0 -= 864e5 * 30; t1 += 864e5 * 30; }
+    var tk = ticks(Math.min.apply(null, pts.map(function (p) { return p.v; })), Math.max.apply(null, pts.map(function (p) { return p.v; }))), lo = tk[0], hi = tk[tk.length - 1];
+    var x = function (t) { return L + (t - t0) / (t1 - t0) * iw; }, y = function (v) { return T + ih - (v - lo) / (hi - lo) * ih; };
+    var s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Price per sq ft of every sale over time' }), g = svg('g', { class: 'grid' }); s.appendChild(g);
+    tk.forEach(function (v) { g.appendChild(svg('line', { x1: L, x2: W - R, y1: y(v), y2: y(v) })); var t = svg('text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end', class: 'ax' }); t.textContent = fmt.format(v); s.appendChild(t); });
+    var marks = [], y0 = new Date(t0).getFullYear(), y1 = new Date(t1).getFullYear();
+    if ((t1 - t0) / 864e5 > 900) { var ystep = Math.max(1, Math.ceil((y1 - y0 + 1) / Math.max(2, Math.floor(iw / 80)))); for (var yr = y0; yr <= y1 + 1; yr += ystep) marks.push([Date.parse(yr + '-01-01T00:00:00'), String(yr)]); }
+    else { for (var yq = y0; yq <= y1; yq++) for (var qn = 0; qn < 4; qn++) marks.push([Date.parse(yq + '-' + String(qn * 3 + 1).padStart(2, '0') + '-01T00:00:00'), 'Q' + (qn + 1) + ' ' + yq]); var qs = Math.max(1, Math.ceil(marks.length / Math.max(2, Math.floor(iw / 90)))); marks = marks.filter(function (m, i) { return i % qs === 0; }); }
+    marks.forEach(function (m) { if (m[0] < t0 || m[0] > t1) return; var tx = svg('text', { x: x(m[0]), y: H - 6, 'text-anchor': 'middle', class: 'ax' }); tx.textContent = m[1]; s.appendChild(tx); g.appendChild(svg('line', { x1: x(m[0]), x2: x(m[0]), y1: T, y2: T + ih })); });
+    pts.forEach(function (p) { var villa = p.r[4] === 'Villa'; s.appendChild(svg('circle', { cx: x(p.t).toFixed(1), cy: y(p.v).toFixed(1), r: 2.6, fill: villa ? 'none' : 'var(--s1)', stroke: villa ? 'var(--s1)' : 'none', 'fill-opacity': .32, 'stroke-opacity': .6 })); });
+    if (median) {
+      var d = '', pen = false; median.forEach(function (m) { if (m[1] == null) { pen = false; return; } d += (pen ? 'L' : 'M') + x(m[0]).toFixed(1) + ' ' + y(m[1]).toFixed(1); pen = true; });
+      s.appendChild(svg('path', { d: d, fill: 'none', stroke: '#fff', 'stroke-width': 5, 'stroke-linejoin': 'round' })); s.appendChild(svg('path', { d: d, fill: 'none', stroke: 'var(--s1)', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }));
+    }
+    var ring = svg('circle', { r: 6, fill: 'none', stroke: 'var(--s1)', 'stroke-width': 1.5, visibility: 'hidden' }); s.appendChild(ring);
+    var hit = svg('rect', { x: L, y: T, width: iw, height: ih, fill: 'transparent' }); s.appendChild(hit);
+    el.innerHTML = ''; el.classList.add('chart');
+    var lg = document.createElement('div'); lg.innerHTML = legend([['Apartment sale', 'var(--s1)', false, 'dot']].concat(pts.some(function (p) { return p.r[4] === 'Villa'; }) ? [['Villa sale (hollow)', 'var(--s1)', false, 'dot']] : []).concat(median ? [['Quarterly median', 'var(--s1)']] : [])); el.appendChild(lg);
+    el.appendChild(s); var tip = document.createElement('div'); tip.className = 'tip'; el.appendChild(tip);
+    function near(ev) {
+      var r = s.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width, py = (ev.clientY - r.top) * H / r.height, best = null, bd = 1e9;
+      pts.forEach(function (p) { var dx = x(p.t) - px, dy = y(p.v) - py, dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; best = p; } });
+      if (!best || bd > 900) { tip.style.display = 'none'; ring.setAttribute('visibility', 'hidden'); return; }
+      ring.setAttribute('cx', x(best.t)); ring.setAttribute('cy', y(best.v)); ring.setAttribute('visibility', 'visible');
+      tip.innerHTML = '<b>' + dt(best.r[0]) + '</b><br>' + esc(best.r[3] || best.r[4]) + ', ' + n(best.r[2]) + ' sq ft<br>' + aed(best.r[1]) + ' · AED ' + n(Math.round(best.v)) + '/sq ft';
+      tip.style.display = 'block'; tip.style.left = (x(best.t) / W * r.width) + 'px'; tip.style.top = (y(best.v) / H * r.height) + 'px';
+    }
+    hit.addEventListener('mousemove', near); hit.addEventListener('touchstart', function (e) { near(e.touches[0]); }, { passive: true }); hit.addEventListener('mouseleave', function () { tip.style.display = 'none'; ring.setAttribute('visibility', 'hidden'); });
+  }
+  $$('[data-scatter]').forEach(function (el) {
+    var sel = el.parentNode.querySelector('select[name=b]');
+    fetch(el.getAttribute('data-scatter')).then(function (r) { return r.json(); }).then(function (rows) {
+      var S = SCAT[el.getAttribute('data-scatter')] = { el: el, rows: rows, median: PQ, sel: sel };
+      var rooms = {}; rows.forEach(function (r) { if (r[3]) rooms[r[3]] = (rooms[r[3]] || 0) + 1; });
+      if (sel) { sel.innerHTML = '<option value="">All bedrooms</option>' + Object.keys(rooms).sort().filter(function (k) { return rooms[k] >= 5; }).map(function (k) { return '<option>' + esc(k) + '</option>'; }).join(''); sel.onchange = function () { drawScat(S); }; }
+      drawScat(S);
+    });
+  });
+  function drawScat(S) { var b = S.sel && S.sel.value; scatterChart(S.el, S.rows.filter(function (r) { return !b || r[3] === b; }), b ? null : S.median); }
+  function medianFrom(q) {
+    var o = q.Apartment || q.Villa; if (!o) return null;
+    return Object.keys(o).sort(function (a, b) { return a.replace(' Q', '') < b.replace(' Q', '') ? -1 : 1; }).map(function (k) { var y = +k.slice(0, 4), qq = +k.slice(-1); return [Date.UTC(y, (qq - 1) * 3 + 1, 15), o[k][0]]; });
   }
 
   /* ---------- analysis renderers (data arrives only for signed-in users) ---------- */
@@ -281,6 +336,19 @@
       if (d.monthly.length) barChart($('.t2', el), d.monthly.map(function (m) { return m[0]; }), d.monthly.map(function (m) { return m[1]; }), { label: 'Sales per month', fmt: function (v) { return v + ' sales'; } }); else $('.t2', el).innerHTML = '<p class="muted">No sales in the last 24 months.</p>';
       $('.t3', el).innerHTML = d.rooms.length ? table(['Bedrooms', 'Sales', 'Median price', 'AED/sq ft', 'Median size'], d.rooms.map(function (r) { return [esc(r[0]), n(r[1]), aed(r[2]), n(r[3]), n(r[4]) + ' sq ft']; }), [1, 2, 3, 4]) : '<p class="muted">Not enough recent sales by bedroom.</p>';
       $('.t4', el).innerHTML = table(['Year', 'Sales', 'Value', 'Median AED/sq ft', 'Off-plan share'], d.yearly.slice().reverse().map(function (y) { return [y[0], n(y[1]), aedM(y[2]), n(y[3]), (y[4] == null ? '–' : y[4] + '%')]; }), [1, 2, 3, 4]);
+      PQ = medianFrom(d.ppsf_q); Object.keys(SCAT).forEach(function (k) { SCAT[k].median = PQ; drawScat(SCAT[k]); });
+      if (d.rent) {
+        var rt = d.rent, box = document.createElement('div'); box.style.marginTop = '28px'; el.appendChild(box);
+        var yl = rt.yield.length ? rt.yield : rt.est_yield, est = !rt.yield.length;
+        var best = yl.slice().sort(function (a, b) { return b[2] - a[2]; })[0];
+        box.innerHTML = '<h2 style="margin-bottom:12px">Rents and yield</h2>' + (yl.length ? '<div class="kpis"><div><b class="num">' + best[5].toFixed(1) + '%</b><span>' + (est ? 'Estimated gross yield, ' : 'Gross yield, ') + esc(best[0]) + '</span></div><div><b class="num">' + aed(best[1]) + '</b><span>Median annual rent, ' + esc(best[0]) + (est ? ' in ' + esc(rt.area) : '') + '</span></div><div><b class="num">' + n(rt.contracts) + '</b><span>Ejari contracts for this project</span></div></div>' : '') +
+          (est ? '<p class="note">No tenancies are registered here yet' + (rt.contracts ? '' : ', which is usual before handover') + '. The yield is an estimate: median rents across ' + esc(rt.area) + ' over the last 12 months against this project’s own median prices.</p>' : '<p class="note">Gross yield is the median annual rent over the last 12 months divided by the median sale price over the last 24 months, for the same bedroom count.</p>') +
+          (yl.length ? table(['Bedrooms', 'Median annual rent', 'Contracts', 'Median price', 'Sales', est ? 'Estimated gross yield' : 'Gross yield'], yl.map(function (r) { return [esc(r[0]), aed(r[1]), n(r[2]), aed(r[3]), n(r[4]), '<b>' + r[5].toFixed(1) + '%</b>']; }), [1, 2, 3, 4, 5]) : '<p class="muted">Not enough rents or sales by bedroom to work out a yield.</p>') +
+          '<h3 style="margin-top:24px">Rent per sq ft a year</h3><div class="rt1"></div>';
+        var rq = rt.rent_psf_q.Apartment || rt.rent_psf_q.Villa ? rt.rent_psf_q : null;
+        if (rq) ppsfTrend($('.rt1', box), rq, 'Rent per sq ft by quarter', rt.area_rent_psf_q, rt.area, '/sq ft a year'); else ppsfTrend($('.rt1', box), rt.area_rent_psf_q, 'Area rent per sq ft by quarter', null, null, '/sq ft a year');
+        if (!rq) $('.rt1', box).insertAdjacentHTML('afterbegin', '<p class="note">Showing rents across ' + esc(rt.area) + ', since this project has no tenancies yet.</p>');
+      }
     },
     area: function (el, d) {
       el.innerHTML = '<div class="kpis"><div><b class="num ' + cls(d.yoy_apartment_pct) + '">' + pct(d.yoy_apartment_pct) + '</b><span>Apartment price per sq ft, last 4 quarters vs the 4 before</span></div>' +
@@ -343,6 +411,7 @@
     });
     var k = B.getAttribute('data-kind'), ref = B.getAttribute('data-ref');
     if (ME && k) track('view_' + k, ref, B.getAttribute('data-label'));
+    $$('.members-note').forEach(function (x) { x.hidden = !!ME; });
     if (ME) $$('[data-act=watch]').forEach(function (b) { if ((ME.watch || []).indexOf(b.getAttribute('data-kind') + ':' + b.getAttribute('data-ref')) >= 0) { b.setAttribute('aria-pressed', 'true'); b.textContent = 'On your watchlist'; } });
   }
   $$('[data-g]').forEach(function (el) { el.innerHTML = lockedHTML(el); });

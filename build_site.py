@@ -45,13 +45,13 @@ def page(path, title, desc, body, kind='', ref='', label='', cur=''):
     write(path, f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">{robots}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={AS_OF}"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"></head>
 <body data-kind="{kind}" data-ref="{esc(ref)}" data-label="{esc(label)}" data-ts="{TS_SITEKEY}">{stg}
-<header class="top"><div class="wrap"><a class="brand" href="/"><i aria-hidden="true"></i>DXB RE Tracker</a>
+<header class="top"><div class="wrap"><a class="brand" href="/"><i aria-hidden="true"></i><b>DXB RE Tracker</b></a>
 <button class="menu-t" aria-expanded="false" aria-label="Menu">Menu</button><nav class="nav">{nav}</nav><div class="acct"></div></div></header>
 {body}
-<footer><div class="wrap"><p>Sales records, project status and construction progress come from Dubai Land Department open data, published through Data.Dubai. Data last updated {dt(AS_OF)}. DXB RE Tracker is not affiliated with or endorsed by Dubai Land Department or the Government of Dubai.</p>
+<footer><div class="wrap"><a class="pw" href="https://www.worthmont.com/" target="_blank" rel="noopener"><span>Powered by</span><b>WORTHMONT</b></a><p>Sales records, rental contracts, project status and construction progress come from Dubai Land Department open data, published through Data.Dubai. Data last updated {dt(AS_OF)}. DXB RE Tracker is not affiliated with or endorsed by Dubai Land Department or the Government of Dubai.</p>
 <p>Prices are registered transaction values. Analysis is our own and is not a valuation or financial advice. Run by Worthmont Properties LLC, RERA ORN 53438. <a href="/privacy/">Privacy</a></p></div></footer>
 <script src="/assets/app.js?v={AS_OF}" defer></script></body></html>''')
 
@@ -66,6 +66,29 @@ def raw_table(url, col7, title='Sales records', note=''):
 <div class="filters"><select name="t" aria-label="Property type"></select><select name="b" aria-label="Bedrooms"></select><select name="y" aria-label="Year"></select></div>
 <div class="tblw"><table class="tbl"><thead><tr><th>Date</th><th>Type</th><th>Bedrooms</th><th class="r">Size (sq ft)</th><th class="r">Price (AED)</th><th class="r">AED per sq ft</th>{c7}</tr></thead><tbody><tr><td colspan="7" class="muted">Loading sales…</td></tr></tbody></table></div>
 <button class="btn btn-g more" hidden>Show more sales</button></section>'''
+
+
+def rent_table(url):
+    return f'''<section class="sec" data-raw="{url}" data-rawkind="rent"><h2>Rental contracts</h2><p class="note">Every residential tenancy registered with Ejari for this project, newest first. <span class="cnt"></span></p>
+<div class="filters"><select name="t" aria-label="Property type"></select><select name="b" aria-label="Bedrooms"></select><select name="y" aria-label="Year"></select></div>
+<div class="tblw"><table class="tbl"><thead><tr><th>Start date</th><th>Type</th><th>Bedrooms</th><th class="r">Size (sq ft)</th><th class="r">Annual rent (AED)</th><th class="r">AED per sq ft a year</th><th>Contract</th></tr></thead><tbody><tr><td colspan="7" class="muted">Loading contracts…</td></tr></tbody></table></div>
+<button class="btn btn-g more" hidden>Show more contracts</button></section>'''
+
+
+def scatter(url, name):
+    return f'''<section class="sec"><h2>Price trend</h2><p class="note">Every registered sale in {esc(name)}, plotted by date and price per sq ft. Hover over a point for the sale.</p>
+<div class="filters"><select name="b" aria-label="Bedrooms"></select></div><div data-scatter="{url}"><p class="muted">Loading sales…</p></div>
+<p class="note small members-note" style="margin:10px 0 0">Signed-in members also see the quarterly median line and how it compares with the area.</p></section>'''
+
+
+LOGOS = {k: f'/assets/logos/{k}.png' for k in ('emaar', 'sobha', 'damac', 'binghatti', 'nakheel', 'aldar')}
+
+
+def devlogo(dev):
+    if not dev:
+        return ''
+    inner = f'<img src="{LOGOS[dev["slug"]]}" alt="{esc(dev["short"])}">' if dev['slug'] in LOGOS else f'<span>{esc(dev["short"])}<small>Developer</small></span>'
+    return f'<a class="devlogo" href="/developer/{dev["slug"]}/" title="{esc(dev["short"])} projects">{inner}</a>'
 
 
 def gated(url, kind, title, unlocks):
@@ -112,17 +135,26 @@ for p in E['projects']:
              ('Villas', n(p['villas']) if p['villas'] else None), ('Escrow bank', esc(p['escrow']) if p['escrow'] else None)]
     fh = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in facts if v is not None)
     crumb = f'<a href="/projects/">Projects</a>' + (f' / <a href="/area/{area["slug"]}/">{esc(area["name"])}</a>' if area else '')
-    body = f'''<div class="head"><div class="wrap"><div class="crumb">{crumb}</div><h1>{esc(p["name"])}</h1>
-<p class="sub">DLD project {p["n"]}{", " + esc(area["name"]) if area else ""}. Construction status from Dubai Land Department inspections, with every registered sale.</p>
+    pilot = p.get('pilot')
+    title = f'<div class="crumb">{crumb}</div><h1>{esc(p["name"])}</h1>'
+    if pilot:
+        title = f'<div class="headrow"><div>{title}</div>{devlogo(dev)}</div>'
+    body = f'''<div class="head"><div class="wrap">{title}
+<p class="sub">DLD project {p["n"]}{", " + esc(area["name"]) if area else ""}. Construction status from Dubai Land Department inspections, with every registered sale{" and rental contract" if pilot and p.get("rents") else ""}.</p>
 {build_bar(p)}<dl class="facts">{fh}</dl>
 <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-b" data-act="watch" data-kind="project" data-ref="{p["n"]}" data-label="{esc(p["name"])}" aria-pressed="false">Add to watchlist</button>
 <button class="btn btn-g" data-act="download" data-kind="p" data-ref="{p["n"]}">Download sales (CSV)</button></div></div></div><main><div class="wrap">'''
+    if pilot and p['sales'] >= 5:
+        body += scatter(f'/d/p/{p["n"]}.json', p['name'])
     if p['analysis']:
-        body += gated(f'/g/p/{p["n"]}.json', 'project', f'Price trends and sales analysis for {p["name"]}',
+        extra = (['Rent per sq ft over time and gross rental yield by bedroom'] if p.get('rents') else ['Estimated rental yield from rents across the area']) if pilot else []
+        body += gated(f'/g/p/{p["n"]}.json', 'project', f'Price trends and {"rental yields" if pilot else "sales analysis"} for {p["name"]}',
                       ['Price per sq ft by quarter, compared with the area', 'Price change since its first sales and over the last year',
-                       'Median price, price per sq ft and size by bedroom', 'Sales per month and year, with off-plan share'])
+                       'Median price, price per sq ft and size by bedroom'] + extra + ['Sales per month and year, with off-plan share'])
     if p['sales']:
         body += raw_table(f'/d/p/{p["n"]}.json', 'Building')
+    if pilot and p.get('rents'):
+        body += rent_table(f'/d/r/{p["n"]}.json')
     else:
         body += '<section class="sec"><h2>Sales records</h2><p class="muted">No sales registered for this project yet.</p></section>'
     body += '</div></main>'
