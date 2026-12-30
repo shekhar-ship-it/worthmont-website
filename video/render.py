@@ -1,22 +1,52 @@
-import json,sys,subprocess,http.server,threading,functools
+import json,sys,subprocess,http.server,threading,functools,re,os
 from playwright.sync_api import sync_playwright
-spec=json.load(open(sys.argv[1]));words=json.load(open('words.json'));mode=sys.argv[2]
+spec=json.load(open(sys.argv[1]));mode=sys.argv[2]
+W=json.load(open(spec['words']))
+norm=lambda x:re.sub(r'[^a-z0-9]','',x.lower())
+def find(ph,after=0):
+  toks=[norm(x) for x in ph.split()];
+  for i in range(after,len(W)-len(toks)+1):
+    if all(norm(W[i+j][0]).startswith(toks[j]) for j in range(len(toks))): return i,i+len(toks)-1
+  raise SystemExit('anchor not found: '+ph)
+cut=spec.get('cutAfter')
+if cut: a,b=find(cut); W=W[:b+1]
+last=W[-1][2]
+pos=0;sc=spec['scenes']
+for s in sc:
+  if s['type']=='end': continue
+  i,_=find(s['start'],pos); pos=i; s['start']=max(0,W[i][1]-0.12) if s is not sc[0] else 0
+  for key in ('items','lines','rows'):
+    for it in s.get(key,[]): it['at']=W[find(it['at'],pos)[0]][1]
+  for key in ('at','preAt'):
+    if isinstance(s.get(key),str): s[key]=W[find(s[key],pos)[0]][1]
+  if isinstance(s.get('count'),str): a,b=find(s['count'],pos); s['countFrom']=W[a][1]; s['countTo']=W[b][2]
+for k,s in enumerate(sc):
+  if s['type']=='end': s['start']=last+0.45; s['end']=last+3.0
+  else: s['end']=sc[k+1]['start'] if sc[k+1]['type']!='end' else last+0.45
+spec['duration']=last+3.0
+for s in sc:
+  for key in ('items','lines','rows'):
+    for it in s.get(key,[]):
+      it['at']=it['at'] if isinstance(it['at'],(int,float)) else 0
 class Q(http.server.SimpleHTTPRequestHandler):
   def log_message(self,*a):pass
-s=http.server.ThreadingHTTPServer(('127.0.0.1',8820),functools.partial(Q,directory='.'));threading.Thread(target=s.serve_forever,daemon=True).start()
+port=8830+os.getpid()%50
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',port),functools.partial(Q,directory='.'));threading.Thread(target=srv.serve_forever,daemon=True).start()
 with sync_playwright() as p:
   b=p.chromium.launch();pg=b.new_page(viewport={'width':1080,'height':1920})
-  pg.goto('http://127.0.0.1:8820/template.html');pg.evaluate('([s,w])=>setup(s,w)',[spec,words]);pg.evaluate('document.fonts.ready');pg.wait_for_timeout(800)
+  pg.goto(f'http://127.0.0.1:{port}/template.html');pg.evaluate('([s,w])=>setup(s,w)',[spec,W]);pg.evaluate('document.fonts.ready');pg.wait_for_timeout(800)
+  if spec.get('dec') is not None: pg.evaluate(f"window._dec={spec['dec']}")
   if mode=='stills':
-    for t in [1.8,12.0,27.6,33.6,39.5,44.0]:
-      pg.evaluate(f'render({t})');pg.screenshot(path=f'still_{t}.jpg',type='jpeg',quality=80)
+    ts=[ (s['start']+s['end'])/2+0.6 for s in sc]
+    for k,t in enumerate(ts):
+      pg.evaluate(f'render({t})');pg.screenshot(path=f"st_{spec['id']}_{k}.jpg",type='jpeg',quality=78)
   else:
     fps=30;n=int(spec['duration']*fps);out=sys.argv[3]
-    ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-framerate',str(fps),'-i','-','-i','vo.mp3','-filter_complex','[1:a]adelay=250|250,apad[a]','-map','0:v','-map','[a]','-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-shortest','-movflags','+faststart',out],stdin=subprocess.PIPE)
+    af=f"[1:a]atrim=0:{last+0.5},afade=t=out:st={last+0.2}:d=0.3,adelay=250|250,apad[a]"
+    ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-framerate',str(fps),'-i','-','-i',spec['audio'],'-filter_complex',af,'-map','0:v','-map','[a]','-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-shortest','-movflags','+faststart',out],stdin=subprocess.PIPE)
     for i in range(n):
-      t=i/fps-0.25
-      pg.evaluate(f'render({max(t,0)})');ff.stdin.write(pg.screenshot(type='jpeg',quality=88))
-      if i%300==0:print('frame',i,'/',n,flush=True)
+      t=max(i/fps-0.25,0); pg.evaluate(f'render({t})'); ff.stdin.write(pg.screenshot(type='jpeg',quality=88))
     ff.stdin.close();ff.wait()
   b.close()
-s.shutdown()
+srv.shutdown()
+print('ok',spec['id'],round(spec['duration'],1))

@@ -66,7 +66,9 @@
      },
      "src": "Dubai Land Department Annual Review 2025; Khaleej Times (Dec 2026)",
      "link": "dubai-real-estate-2026-what-most-investors-are-getting-wrong",
-     "video": "../assets/faq-video/is-it-a-bubble.mp4"
+     "video": "../assets/faq-video/is-it-a-bubble.mp4",
+     "poster": "../assets/faq-video/is-it-a-bubble.jpg",
+     "dur": 44
     },
     {
      "id": "who-is-moving-to-dubai",
@@ -109,7 +111,10 @@
       "l": "Dubai's global rank for safety, Numbeo mid-2026"
      },
      "src": "Numbeo Safety Index 2026",
-     "link": null
+     "link": null,
+     "video": "../assets/faq-video/how-safe-is-dubai.mp4",
+     "poster": "../assets/faq-video/how-safe-is-dubai.jpg",
+     "dur": 38
     },
     {
      "id": "regional-instability",
@@ -156,7 +161,10 @@
      ],
      "stat": null,
      "src": "Dubai Land Department",
-     "link": null
+     "link": null,
+     "video": "../assets/faq-video/can-foreigners-buy.mp4",
+     "poster": "../assets/faq-video/can-foreigners-buy.jpg",
+     "dur": 39
     },
     {
      "id": "do-i-need-to-live-there",
@@ -223,7 +231,10 @@
       "l": "one-time DLD transfer fee, no annual property tax"
      },
      "src": "Dubai Land Department; Property Finder DLD fee guide (2026)",
-     "link": null
+     "link": null,
+     "video": "../assets/faq-video/total-buying-costs.mp4",
+     "poster": "../assets/faq-video/total-buying-costs.jpg",
+     "dur": 35
     },
     {
      "id": "service-charges",
@@ -311,7 +322,10 @@
      ],
      "stat": null,
      "src": "Dubai Land Department; RERA",
-     "link": "buying-off-plan-in-dubai-here-is-exactly-how-your-money-is-protected"
+     "link": "buying-off-plan-in-dubai-here-is-exactly-how-your-money-is-protected",
+     "video": "../assets/faq-video/off-plan-protection.mp4",
+     "poster": "../assets/faq-video/off-plan-protection.jpg",
+     "dur": 34
     },
     {
      "id": "delays-cancellation",
@@ -363,7 +377,10 @@
      ],
      "stat": null,
      "src": null,
-     "link": "how-to-buy-property-in-dubai-from-the-us-a-step-by-step-guide-for-us-based-investors"
+     "link": "how-to-buy-property-in-dubai-from-the-us-a-step-by-step-guide-for-us-based-investors",
+     "video": "../assets/faq-video/buy-remotely.mp4",
+     "poster": "../assets/faq-video/buy-remotely.jpg",
+     "dur": 31
     },
     {
      "id": "mortgage-non-resident",
@@ -421,7 +438,10 @@
       "l": "average gross yield on Dubai apartments, Nov 2026"
      },
      "src": "Property Monitor via Engel & Völkers (Nov 2026)",
-     "link": "where-are-us-investors-actually-making-the-highest-returns-in-dubai-in-2026"
+     "link": "where-are-us-investors-actually-making-the-highest-returns-in-dubai-in-2026",
+     "video": "../assets/faq-video/rental-yields.mp4",
+     "poster": "../assets/faq-video/rental-yields.jpg",
+     "dur": 39
     },
     {
      "id": "yields-vs-world",
@@ -507,7 +527,10 @@
       "l": "renewable residency from AED 2M in property"
      },
      "src": "Dubai Land Department; GDRFA",
-     "link": "how-to-get-the-uae-golden-visa-through-property-investment-a-complete-guide-for-us-residents"
+     "link": "how-to-get-the-uae-golden-visa-through-property-investment-a-complete-guide-for-us-residents",
+     "video": "../assets/faq-video/golden-visa.mp4",
+     "poster": "../assets/faq-video/golden-visa.jpg",
+     "dur": 39
     },
     {
      "id": "golden-visa-family",
@@ -546,7 +569,10 @@
       "l": "income, capital gains, property and inheritance tax"
      },
      "src": "UAE Ministry of Finance",
-     "link": "dubai-property-tax-us-residents"
+     "link": "dubai-property-tax-us-residents",
+     "video": "../assets/faq-video/is-it-tax-free.mp4",
+     "poster": "../assets/faq-video/is-it-tax-free.jpg",
+     "dur": 32
     },
     {
      "id": "home-country-tax",

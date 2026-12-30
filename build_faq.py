@@ -64,9 +64,9 @@ for ti, t in enumerate(topics):
         if nxt:
             up = f'<button class="next" data-go="{E(nxt[1]["id"])}"><span>Up next</span>{E(nxt[1]["q"])}<i>→</i></button>'
         cards.append(f'''<article class="qa" id="{E(q['id'])}" data-topic="{E(t['id'])}">
-<h3><button class="qh" aria-expanded="false" aria-controls="{E(q['id'])}-a"><span class="no">{qnum:02d}</span><span class="qt">{E(q['q'])}</span><span class="pm" aria-hidden="true"></span></button></h3>
+<h3><button class="qh" aria-expanded="false" aria-controls="{E(q['id'])}-a"><span class="no">{qnum:02d}</span><span class="qt">{E(q['q'])}{'<span class=vb>▶ Video</span>' if q.get('video') else ''}</span><span class="pm" aria-hidden="true"></span></button></h3>
 <div class="ab" id="{E(q['id'])}-a" role="region" hidden><div class="abi">
-<div class="vid" data-video="{E(q.get('video',''))}" style="--poster:url('{E(t['img'])}')"><button class="play" aria-label="Play the video answer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button><div class="vl"><b>Watch the answer</b><span>{"45-second video" if q.get("video") else "Video coming soon"}</span></div></div>
+<div class="vid{' has' if q.get('video') else ''}" data-video="{E(q.get('video',''))}" style="--poster:url('{E(q.get('poster') or t['img'])}')"><button class="play" aria-label="Play the video answer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button><div class="vl"><b>Watch the answer</b><span>{(str(q.get('dur'))+'-second video') if q.get('video') else 'Video coming soon'}</span></div></div>
 <div class="tx">{body}{stat}{src}<div class="acts">{link}{cta}</div>{up}</div>
 </div></div></article>''')
     count = len(t['qs'])
@@ -133,12 +133,12 @@ a{color:inherit}.serif{font-family:var(--serif);font-weight:500}.wrap{max-width:
 .qh{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:46px 1fr 30px;align-items:center;gap:10px;width:100%;padding:22px 6px;transition:color .2s}
 .qh:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:8px}
 .no{font-size:12.5px;color:#6F86A3;font-variant-numeric:tabular-nums}.qt{font-family:var(--serif);font-size:clamp(21px,1.9vw,26px);line-height:1.22;color:#F4F8FC;transition:color .2s}
-.qh:hover .qt{color:var(--ac)}.qa.seen .no::after{content:"  ✓";color:var(--ac)}
+.qh:hover .qt{color:var(--ac)}.vb{display:inline-block;vertical-align:middle;margin-left:12px;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#0A1A33;background:#8FB8E0;padding:4px 9px;border-radius:999px;position:relative;top:-3px}.qa.seen .no::after{content:"  ✓";color:var(--ac)}
 .pm{position:relative;width:30px;height:30px;border-radius:50%;border:1px solid rgba(214,230,245,.25);transition:transform .35s,background .2s,border-color .2s}.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;margin:-.75px 0 0 -5.5px;background:#D6E6F5;transition:transform .35s}.pm::after{transform:rotate(90deg)}
 .qa.open .pm{background:var(--ac);border-color:var(--ac);transform:rotate(180deg)}.qa.open .pm::before,.qa.open .pm::after{background:#0A1A33}.qa.open .pm::after{transform:rotate(0)}.qa.open .qt{color:#fff}
 .ab{overflow:hidden}.ab[hidden]{display:block!important;height:0}.abi{display:grid;grid-template-columns:200px 1fr;gap:34px;padding:4px 6px 34px 62px}
 .vid{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--poster) center/cover;box-shadow:0 24px 60px rgba(0,0,0,.45);align-self:start;isolation:isolate}
-.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,19,38,.2),rgba(7,19,38,.85));z-index:-1}
+.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,19,38,.2),rgba(7,19,38,.85));z-index:-1}.vid.has::before{background:linear-gradient(180deg,rgba(7,19,38,0) 55%,rgba(7,19,38,.85))}
 .play{all:unset;cursor:pointer;position:absolute;left:50%;top:44%;width:62px;height:62px;margin:-31px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .25s,background .25s}
 .play:hover{transform:scale(1.08);background:rgba(255,255,255,.28)}.play svg{width:24px;height:24px;fill:#fff;margin-left:3px}.play::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(255,255,255,.35);animation:ping 2.2s ease-out infinite}
 @keyframes ping{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
@@ -249,7 +249,7 @@ page = f'''<!doctype html>
 <section class="hero"><div class="wrap">
 <p class="k">Investor FAQ</p>
 <h1 class="serif">Every question,<br><em>answered clearly.</em></h1>
-<p class="l">{TOTAL} straight answers on buying, owning and earning from Dubai property, from someone who does it every day. Read them, or watch them as short videos (coming soon).</p>
+<p class="l">{TOTAL} straight answers on buying, owning and earning from Dubai property, from someone who does it every day. Read them, or watch the key ones as short videos.</p>
 <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" placeholder="Ask anything: Golden Visa, yields, fees, mortgages…" aria-label="Search the FAQ"><div class="res" role="listbox"></div></div>
 <div class="chips">{chips}</div>
 <div class="prog"><svg class="r" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="16" fill="none" stroke="rgba(214,230,245,.15)" stroke-width="3"/><circle class="f" cx="19" cy="19" r="16" fill="none" stroke="#8FB8E0" stroke-width="3" stroke-linecap="round" transform="rotate(-90 19 19)"/></svg><span>You've explored <b data-seen>0</b> of {TOTAL} questions</span></div>
