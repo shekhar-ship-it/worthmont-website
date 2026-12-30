@@ -12,7 +12,7 @@ def status(ok, **kw):  # a small, secret-free record of the last run, committed 
 
 
 def fail(msg):
-    status(False, error=msg, endpoint=globals().get('base', ''))
+    status(False, error=msg, endpoint=globals().get('base', ''), api_calls=globals().get('calls', 0))
     print('FAILED:', msg)
     sys.exit(2)
 
@@ -51,13 +51,21 @@ rows, limit, base = [], 1000, env('DP_URL').split('?')[0].strip()
 if 'dubaipulse' in base or not base.startswith('https://'):
     base = 'https://apis.data.dubai/open/dld/dld_projects-open-api'
 print('endpoint:', base)
-for offset in range(0, 200000, limit):
-    q = urllib.parse.urlencode({'limit': limit, 'offset': offset, 'order_by': 'project_number'})
-    url = base + ('&' if '?' in base else '?') + q
+offset, limit, calls = 0, 500, 0  # Data.Dubai allows 100 calls a week per account, so keep pages large but not so large the gateway times out
+while offset < 200000:
+    url = base + ('&' if '?' in base else '?') + urllib.parse.urlencode({'limit': limit, 'offset': offset})
+    calls += 1
+    if calls > 25:
+        fail('Stopped after 25 calls to protect the weekly API quota.')
     try:
         j = get(url, HDR)
     except urllib.error.HTTPError as e:
-        fail(f'Data.Dubai refused the request (HTTP {e.code}) at offset {offset}: {e.read().decode(errors="replace")[:400]}')
+        body = e.read().decode(errors='replace')[:400]
+        if e.code in (408, 504) and limit > 125:
+            limit //= 2
+            print(f'gateway timed out, retrying with pages of {limit}')
+            continue
+        fail(f'Data.Dubai refused the request (HTTP {e.code}) at offset {offset}: {body}')
     except urllib.error.URLError as e:
         fail(f'Could not reach Data.Dubai: {e.reason}')
     page = j if isinstance(j, list) else j.get('results') or j.get('data') or j.get('records') or (j.get('result') or {}).get('records') or j.get('result') or []
@@ -67,6 +75,7 @@ for offset in range(0, 200000, limit):
     print(f'offset {offset}: {len(page)} rows')
     if len(page) < limit:
         break
+    offset += limit
 
 if len(rows) < 1000:
     fail(f'Only {len(rows)} rows came back, so the current data was kept.')
@@ -81,5 +90,5 @@ with open(out, 'w', encoding='utf-8', newline='') as f:
     w.writeheader()
     for r in low:
         w.writerow({c: r.get(c, '') for c in COLS})
-status(True, projects=len(low), data_as_of=stamp, endpoint=base)
+status(True, projects=len(low), data_as_of=stamp, endpoint=base, api_calls=calls)
 print(f'saved {len(low)} projects to {os.path.basename(out)} (data as of {stamp})')
