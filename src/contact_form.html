@@ -77,7 +77,7 @@ try{var q=new URLSearchParams(location.search),keep={};['utm_source','utm_campai
 if(Object.keys(keep).length)sessionStorage.setItem('wm_utm',JSON.stringify(keep));}catch(e){}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a&&window.fbq)fbq('track','Contact');});
 var f=document.getElementById('leadForm');if(!f)return;
-var btn=f.querySelector('button'),err=f.querySelector('.err'),done=f.parentNode.querySelector('.done');
+var btn=f.querySelector('button'),err=f.querySelector('.err'),done=f.parentNode.querySelector('.done');var t0=0;f.addEventListener('focusin',function(){if(!t0)t0=Date.now();});
 function fail(m){err.textContent=m;err.style.display='block';btn.disabled=false;btn.textContent='Request my strategy call';try{window.turnstile&&turnstile.reset();}catch(e){}}
 f.addEventListener('submit',function(e){
   e.preventDefault();err.style.display='none';
@@ -89,7 +89,7 @@ f.addEventListener('submit',function(e){
   d.token=d['cf-turnstile-response']||'';delete d['cf-turnstile-response'];
   if(!d.token)return fail('Please complete the quick security check above the button.');
   try{var u=JSON.parse(sessionStorage.getItem('wm_utm')||'{}');for(var k in u)d[k]=u[k];}catch(x){}
-  d.page=location.pathname+location.search;
+  d.page=location.pathname+location.search;d.t=t0?Date.now()-t0:0;
   btn.disabled=true;btn.textContent='Sending…';
   fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
    .then(function(r){return r.json().catch(function(){return{ok:false};});})

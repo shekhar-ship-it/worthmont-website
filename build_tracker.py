@@ -66,6 +66,28 @@ def en(s):  # translate a DLD Arabic name; never let Arabic through
     return tidy(s)
 
 
+WORDS = {'ريزيدنس': 'Residence', 'ريزيدنسز': 'Residences', 'رزيدنس': 'Residence', 'رزيدنسز': 'Residences', 'تاور': 'Tower', 'برج': 'Tower',
+         'فيلا': 'Villa', 'فلل': 'Villas', 'فيلاز': 'Villas', 'من': 'by', 'بواسطة': 'by', 'باي': 'by', 'ذا': 'The', 'المرحلة': 'Phase',
+         'هايتس': 'Heights', 'جاردنز': 'Gardens', 'غاردنز': 'Gardens', 'بارك': 'Park', 'فيوز': 'Views', 'هاوس': 'House', 'سكوير': 'Square',
+         'داماك': 'DAMAC', 'عزيزي': 'Azizi', 'بن غاطي': 'Binghatti', 'شوبا': 'Sobha', 'إعمار': 'Emaar', 'اعمار': 'Emaar', 'دانوب': 'Danube',
+         'سامانا': 'Samana', 'امتياز': 'Imtiaz', 'إلينغتون': 'Ellington', 'نخيل': 'Nakheel', 'دبي': 'Dubai', 'جميرا': 'Jumeirah'}
+LET = dict(zip('اأإآبتثجحخدذرزسشصضطظعغفقكلمنهةويىئؤءگڤپ',
+               ['a', 'a', 'e', 'aa', 'b', 't', 'th', 'j', 'h', 'kh', 'd', 'dh', 'r', 'z', 's', 'sh', 's', 'd', 't', 'z', 'a', 'gh', 'f', 'q', 'k',
+                'l', 'm', 'n', 'h', 'a', 'o', 'i', 'a', 'e', 'o', '', 'g', 'v', 'p']))
+UNTRANSLATED = []
+
+
+def translit(s, n=''):  # last resort for a name nobody has translated yet; logged for review
+    out = s
+    for a, e in sorted(WORDS.items(), key=lambda kv: -len(kv[0])):
+        out = out.replace(a, f' {e} ')
+    out = re.sub('[\u0600-\u06FF]+', lambda m: (lambda t: t[:1].upper() + t[1:])(''.join(LET.get(c, '') for c in m.group(0))), out)
+    out = re.sub(r"[^\w&'().,\- ]", ' ', out)
+    out = re.sub(r'\s+', ' ', out).strip()
+    UNTRANSLATED.append(f'{n}\t{s}\t{out}')
+    return out
+
+
 def clean(s):
     s = re.sub(r'\s+', ' ', (s or '').replace('?', '–')).strip()
     return '' if AR.search(s) else s
@@ -90,7 +112,7 @@ P = {}
 for r in REGROWS:
     n = r['project_number'].strip()
     nm = r['project_name']
-    name = tidy(NEW[n]['PROJECT_EN']) if n in NEW else (EN['projects'].get(n) or en(nm) or f'DLD project {n}')
+    name = tidy(NEW[n]['PROJECT_EN']) if n in NEW else (EN['projects'].get(n) or en(nm) or (translit(re.sub(r'\s+', ' ', nm).strip(), n) if AR.search(nm) else '') or f'DLD project {n}')
     dev = co(tidy(DEV_EN[r['developer_number']])) if r['developer_number'] in DEV_EN else ''  # register's developer_name holds the master developer, so only trust names matched by developer number
     area = clean(r['area_name_en'])
     P[n] = {'n': int(n), 'dn': r['developer_number'].strip(), 'p': name, 'dv': dev, 'md': co(en(r['master_developer_name'])), 'a': area,
@@ -100,9 +122,13 @@ for r in REGROWS:
             'eb': en(r['escrow_agent_name']), 'u': int(num(r['no_of_units']) or 0), 'vl': int(num(r['no_of_villas']) or 0),
             'b': int(num(r['no_of_buildings']) or 0), 'z': clean(r['zoning_authority_en']),
             'ds': clean(r['project_description_en'])[:300], 'src': REG_D}
-for n, r in NEW.items():  # newer export wins where it has the project
+for n, r in NEW.items():  # the English export adds names, inspection dates and values; its figures win only if it is the newer file
     x = P.get(n, {'n': int(n), 'md': '', 'cd': '', 'xd': '', 'eb': '', 'b': 0})
     area = r['AREA_EN'].strip()
+    if n in P and SRC_D < REG_D:
+        x.update({'p': tidy(r['PROJECT_EN']), 'dv': co(tidy(r['DEVELOPER_EN'])), 'i': '', 'v': num(r['PROJECT_VALUE']),
+                  'ds': x.get('ds') or clean(r['DESCRIPTION_EN'])[:300]})
+        continue
     x.update({'dn': r['DEVELOPER_NUMBER'].strip(), 'p': tidy(r['PROJECT_EN']), 'dv': co(tidy(r['DEVELOPER_EN'])), 'a': area, 'k': AKA.get(area, ''),
               'm': clean(r['MASTER_PROJECT_EN']) or x.get('m', ''), 's': ST.get(r['PROJECT_STATUS'], r['PROJECT_STATUS'].title()),
               'pc': num(r['PERCENT_COMPLETED']), 'i': d(r['INSPECTION_DATE']), 'sd': d(r['START_DATE']), 'ed': d(r['END_DATE']),
@@ -112,6 +138,25 @@ for n, r in NEW.items():  # newer export wins where it has the project
         x['eb'] = 'Registered'
     P[n] = x
 P = sorted(P.values(), key=lambda x: x['p'].lower())
+# clean up known DLD data-entry anomalies so nothing on the page contradicts itself
+FIX = {'completed_pct': 0, 'bad_end': 0, 'bad_completion': 0, 'placeholder_value': 0, 'late': 0}
+for x in P:
+    if x['s'] == 'Completed' and (x['pc'] is None or x['pc'] < 100):
+        x['pc'] = 100.0; FIX['completed_pct'] += 1
+    if x['pc'] is not None:
+        x['pc'] = max(0.0, min(100.0, x['pc']))
+    if x['sd'] and x['ed'] and x['ed'] <= x['sd']:
+        x['ed'] = ''; FIX['bad_end'] += 1
+    if x.get('sd') and x.get('cd') and x['cd'] < x['sd']:
+        x['cd'] = ''; FIX['bad_completion'] += 1
+    if x.get('v') is not None and x['v'] < 5e6:
+        x['v'] = None; FIX['placeholder_value'] += 1
+    x['late'] = 1 if x['s'] == 'Active' and x['ed'] and x['ed'] < STAMP and (x['pc'] or 0) < 100 else 0
+    FIX['late'] += x['late']
+print('fixes:', FIX)
+open(os.path.join(ROOT, 'content', 'untranslated_names.txt'), 'w').write('\n'.join(UNTRANSLATED) + ('\n' if UNTRANSLATED else ''))
+if UNTRANSLATED:
+    print('names transliterated automatically (please review):', len(UNTRANSLATED))
 for x in P:
     for k, v in x.items():
         assert not (isinstance(v, str) and AR.search(v)), (x['n'], k, v)
@@ -215,7 +260,7 @@ var areas={};D.forEach(function(x){if(x.a)areas[x.a]=x.k?x.k+' ('+x.a+')':x.a});
 Object.keys(areas).sort(function(a,b){return areas[a].localeCompare(areas[b])}).forEach(function(a){var o=document.createElement('option');o.value=a;o.textContent=areas[a];fa.appendChild(o)});
 function fmtD(s){if(!s)return '—';var d=new Date(s+'T00:00:00');return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
 function fmtV(v){if(!v)return '—';return v>=1e9?'AED '+(v/1e9).toFixed(2)+'B':v>=1e6?'AED '+Math.round(v/1e6)+'M':'AED '+Math.round(v).toLocaleString()}
-function pct(x){return x.pc==null?'—':(Math.round(x.pc*10)/10)+'%'}
+function pct(x){return x.pc==null?'Not inspected':(Math.round(x.pc*10)/10)+'%'}
 function sc(s){return 's-'+s.toLowerCase().replace(/ /g,'-')}
 function size(x){return x.vl&&!x.u?x.vl.toLocaleString()+' villas / townhouses':x.u?x.u.toLocaleString()+' units'+(x.vl?' + '+x.vl.toLocaleString()+' villas':''):'—'}
 function row(x){return '<button class="row" type="button" aria-expanded="false" data-n="'+x.n+'"><div><div class="nm">'+esc(x.p)+'</div><div class="dv">'+(x.dv?esc(x.dv):x.md?'Master developer: '+esc(x.md):'Developer not listed')+'</div></div>'+
@@ -224,7 +269,7 @@ function row(x){return '<button class="row" type="button" aria-expanded="false" 
 '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="det" id="d'+x.n+'"></div>'}
 function det(x){var done=x.s==='Completed',cell=function(l,v){return '<div><span>'+l+'</span><b>'+v+'</b></div>'};
 var g=cell('DLD project number',x.n)+cell('Completion (DLD inspected)',pct(x))+cell(x.i?'Last inspection':'Status',x.i?fmtD(x.i):x.s)+cell(x.i?'Status':'Size',x.i?x.s:size(x))+
-cell('Construction start',fmtD(x.sd))+cell(done?'Completed':'Planned completion',fmtD(done&&x.cd?x.cd:x.ed))+(x.i?cell('Size',size(x)):cell('Buildings',x.b||'—'))+cell('Escrow',esc(x.eb||'Not yet assigned'))+
+cell('Construction start',fmtD(x.sd))+cell(done?'Completed':'Planned completion',fmtD(done&&x.cd?x.cd:x.ed)+(x.late?' <small style="color:#F0D39A;font-weight:500">(date passed)</small>':''))+(x.i?cell('Size',size(x)):cell('Buildings',x.b||'—'))+cell('Escrow',esc(x.eb||'Not yet assigned'))+
 cell('Master developer',esc(x.md||'—'))+cell('Master project',esc(x.m||'—'))+cell('Area (DLD name)',esc(x.a||'—'))+(x.v?cell('Project value',fmtV(x.v)):cell('Authority',esc(x.z||'—')));
 var t=x.tr||[0,0],trk=(t[0]+t[1])?'<div class="tr"><b>'+(x.dv?esc(x.dv):'This developer')+'</b> on DLD records: <b>'+t[0]+'</b> completed project'+(t[0]==1?'':'s')+' and <b>'+t[1]+'</b> in progress.</div>':'';
 var ds=DS&&DS[x.n]?'<p class="ds">'+esc(DS[x.n])+'</p>':'';
@@ -248,7 +293,7 @@ if(/^#p\d+$/.test(location.hash)){var x=byN[location.hash.slice(2)];if(x){q.valu
 /* lead form */
 var M=document.querySelector('.lm'),F=M.querySelector('form'),E=M.querySelector('.er'),G=M.querySelector('.go'),cp=null,wid=null,last=null;
 function ts(){if(!window.turnstile)return setTimeout(ts,300);if(wid===null)wid=turnstile.render('#ts',{sitekey:'0x4AAAAAAHHlf9SW8kFjz0iH',theme:'dark',size:'flexible'});else turnstile.reset(wid)}
-function openLead(x){cp=x;last=document.activeElement;M.querySelector('.ok').hidden=true;F.hidden=false;E.style.display='none';G.disabled=false;G.textContent='Send my enquiry';
+var t0=0;function openLead(x){cp=x;t0=Date.now();last=document.activeElement;M.querySelector('.ok').hidden=true;F.hidden=false;E.style.display='none';G.disabled=false;G.textContent='Send my enquiry';
 M.querySelector('.pj').innerHTML=x?'<div><b>'+esc(x.p)+'</b><span>DLD project '+x.n+(x.dv?' · '+esc(x.dv):'')+(x.k||x.a?' · '+esc(x.k||x.a):'')+'</span></div>':'<div><b>General enquiry</b><span>Project Tracker</span></div>';
 F.message.value=x?'I would like your advice on '+x.p+'.':'';M.hidden=false;document.body.classList.add('lm-open');setTimeout(function(){F.first_name.focus()},50);ts();
 if(window.gtag)gtag('event','tracker_enquiry_open',{project:x?x.n:''})}
@@ -261,7 +306,7 @@ F.addEventListener('submit',function(e){e.preventDefault();var d={};new FormData
 if(!d.first_name||!d.last_name||!d.message||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)||d.phone.replace(/\D/g,'').length<7)return fail('Please fill in every field: first and last name, email, phone and a message.');
 d.token=d['cf-turnstile-response']||'';delete d['cf-turnstile-response'];if(!d.token)return fail('Please complete the security check.');
 var x=cp,ctx=x?'Project Tracker enquiry: '+x.p+' (DLD project '+x.n+'; '+(x.dv||x.md||'developer n/a')+'; '+(x.k?x.k+' / ':'')+(x.a||'')+'; '+x.s+', '+pct(x)+' complete)':'Project Tracker enquiry: general';
-d.message=ctx+'\n\n'+d.message;d.project=x?x.p+' (DLD '+x.n+')':'';d.page=location.origin+location.pathname+(x?'#p'+x.n:'');
+d.message=ctx+'\n\n'+d.message;d.t=Date.now()-t0;d.project=x?x.p+' (DLD '+x.n+')':'';d.page=location.origin+location.pathname+(x?'#p'+x.n:'');
 ['utm_source','utm_campaign','utm_medium','utm_content','fbclid'].forEach(function(k){var v=u.get(k);if(v)d[k]=v});
 G.disabled=true;G.textContent='Sending…';
 fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){
@@ -280,8 +325,8 @@ LEAD = """<div class="lm" hidden><div class="lb" role="dialog" aria-modal="true"
 <div class="f"><label for="lf5">What would you like to know?</label><textarea id="lf5" name="message" required></textarea></div>
 <div id="ts"></div><p class="er" role="alert"></p>
 <button class="go" type="submit">Send my enquiry</button>
-<p class="fine">An advisor replies within one working day. Buyers pay Worthmont no fee.</p></form>
-<div class="ok" hidden><h3>Thank you. <em>We're on it.</em></h3><p>An advisor will look at the project and get back to you within one working day.</p></div>
+</form>
+<div class="ok" hidden><h3>Thank you. <em>We're on it.</em></h3><p>An advisor will look at the project and get back to you.</p></div>
 </div></div>"""
 page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -307,7 +352,7 @@ page = f'''<!doctype html>
 <select id="so" aria-label="Sort"><option value="sd">Newest first</option><option value="p">A–Z</option><option value="pc">Most complete</option><option value="i">Latest inspection</option><option value="ed">Completing soonest</option></select>
 </div></div>
 <main class="wrap"><p class="cnt"></p><div class="list"></div><button class="more" type="button" hidden>Show more</button>
-<div class="note"><p><b>How to read this.</b> Completion is the percentage recorded at DLD's last site inspection, so it can lag what you see on site. "Active" means the project is registered with DLD and under construction with an escrow account; "Pending" and "Not started" mean registration or works haven't begun. Developers often register each phase or tower as a separate project, so one launch can appear as several entries.</p>
+<div class="note"><p><b>How to read this.</b> Completion is the percentage recorded at DLD's last site inspection, so it can lag what you see on site. "Active" means the project is registered with DLD and under construction with an escrow account; "Pending" and "Not started" mean registration or works haven't begun. Developers often register each phase or tower as a separate project, so one launch can appear as several entries. Where a project is still active after its planned completion date, the date is marked as passed.</p>
 <p><b>Source.</b> Dubai Land Department open data: the full projects register ({reg_h}) and DLD's latest project export ({src_h}), whichever is newer for each project. Project and company names are shown in English; where DLD publishes a name only in Arabic, the English name is our transliteration. Worthmont is not affiliated with DLD and this page is not an official DLD record or certificate. Always confirm on DLD's own Project Status service before you rely on a figure.</p></div>
 <section class="cta"><h2>Found a project? <em>Let us vet it.</em></h2><p>Progress is one signal. We look at the developer's delivery record, the payment plan, the location and the exit, then tell you honestly whether it fits your goals.</p><button class="btn b1 ask-any" type="button" style="padding:15px 28px;font-size:15px;border:0;cursor:pointer">Get in touch</button></section>
 </main>
