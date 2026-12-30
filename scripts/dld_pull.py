@@ -1,5 +1,5 @@
 """Weekly: pulls DLD's projects register from the Dubai Pulse API and saves it as content/dld_register_<date>.csv.
-Needs env: DUBAI_PULSE_KEY, DUBAI_PULSE_SECRET, DP_URL (the dataset's API endpoint from your Dubai Pulse approval)."""
+Needs env: DUBAI_PULSE_KEY (your Data.Dubai API key) and DP_URL (the dataset's API endpoint)."""
 import csv, json, os, glob, sys, urllib.request, urllib.parse, urllib.error
 from datetime import date, datetime, timezone
 
@@ -12,7 +12,7 @@ def status(ok, **kw):  # a small, secret-free record of the last run, committed 
 
 
 def fail(msg):
-    status(False, error=msg)
+    status(False, error=msg, endpoint=globals().get('base', ''))
     print('FAILED:', msg)
     sys.exit(2)
 
@@ -23,7 +23,6 @@ def _hook(t, v, tb):  # anything unexpected (network errors, odd responses) is r
 
 
 sys.excepthook = _hook
-TOKEN_URL = 'https://api.dubaipulse.gov.ae/oauth/client_credential/accesstoken?grant_type=client_credentials'
 COLS = ['area_id', 'area_name_ar', 'area_name_en', 'cancellation_date', 'completion_date', 'developer_id', 'developer_name',
         'developer_number', 'escrow_agent_id', 'escrow_agent_name', 'master_developer_id', 'master_developer_name',
         'master_developer_number', 'master_project_ar', 'master_project_en', 'no_of_buildings', 'no_of_lands', 'no_of_units',
@@ -45,32 +44,22 @@ def get(url, headers):
         return json.loads(r.read().decode('utf-8'))
 
 
-key, secret = env('DUBAI_PULSE_KEY'), os.environ.get('DUBAI_PULSE_SECRET', '').strip()
-if secret:
-    body = urllib.parse.urlencode({'client_id': key, 'client_secret': secret}).encode()
-    req = urllib.request.Request(TOKEN_URL, data=body, headers={'Content-Type': 'application/x-www-form-urlencoded'})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            tok = json.loads(r.read().decode())['access_token']
-    except urllib.error.HTTPError as e:
-        fail(f'Dubai Pulse refused the key and secret (HTTP {e.code}): {e.read().decode()[:300]}')
-else:
-    print('No DUBAI_PULSE_SECRET set, so trying the key on its own as the access token.')
-    tok = key
-
-rows, limit, base = [], 1000, env('DP_URL')
+# Data.Dubai (which replaced Dubai Pulse): the API key goes in the x-gateway-apikey header. No token, no secret, no expiry.
+key = env('DUBAI_PULSE_KEY')
+HDR = {'x-gateway-apikey': key, 'Accept': 'application/json'}
+rows, limit, base = [], 1000, env('DP_URL').split('?')[0].strip()
+if 'dubaipulse' in base or not base.startswith('https://'):
+    base = 'https://apis.data.dubai/open/dld/dld_projects-open-api'
+print('endpoint:', base)
 for offset in range(0, 200000, limit):
     q = urllib.parse.urlencode({'limit': limit, 'offset': offset, 'order_by': 'project_number'})
     url = base + ('&' if '?' in base else '?') + q
     try:
-        j = get(url, {'Authorization': f'Bearer {tok}'})
+        j = get(url, HDR)
     except urllib.error.HTTPError as e:
-        if e.code not in (401, 403):
-            fail(f'Dubai Pulse data request failed (HTTP {e.code}): {e.read().decode()[:300]}')
-        try:
-            j = get(url, {'Authorization': tok})
-        except urllib.error.HTTPError as e2:
-            fail(f'Dubai Pulse refused access (HTTP {e2.code}): {e2.read().decode()[:300]}')
+        fail(f'Data.Dubai refused the request (HTTP {e.code}) at offset {offset}: {e.read().decode(errors="replace")[:400]}')
+    except urllib.error.URLError as e:
+        fail(f'Could not reach Data.Dubai: {e.reason}')
     page = j if isinstance(j, list) else j.get('results') or j.get('data') or j.get('records') or (j.get('result') or {}).get('records') or j.get('result') or []
     if not isinstance(page, list):
         fail(f'Unexpected API response: {str(j)[:300]}')
@@ -92,5 +81,5 @@ with open(out, 'w', encoding='utf-8', newline='') as f:
     w.writeheader()
     for r in low:
         w.writerow({c: r.get(c, '') for c in COLS})
-status(True, projects=len(low), data_as_of=stamp)
+status(True, projects=len(low), data_as_of=stamp, endpoint=base)
 print(f'saved {len(low)} projects to {os.path.basename(out)} (data as of {stamp})')

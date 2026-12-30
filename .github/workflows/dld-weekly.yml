@@ -21,7 +21,6 @@ jobs:
         continue-on-error: true
         env:
           DUBAI_PULSE_KEY: ${{ secrets.DUBAI_PULSE_KEY }}
-          DUBAI_PULSE_SECRET: ${{ secrets.DUBAI_PULSE_SECRET }}
           DP_URL: ${{ secrets.DP_URL }}
         run: python scripts/dld_pull.py
       - name: Rebuild the tracker page
