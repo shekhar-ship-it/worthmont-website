@@ -12,7 +12,7 @@ export async function onRequestPost({ request, env }) {
   const s = (v, n = 300) => String(v ?? '').trim().slice(0, n);
   const lead = {
     first_name: s(d.first_name, 80), last_name: s(d.last_name, 80), email: s(d.email, 160),
-    phone: s(d.phone, 40), message: s(d.message, 2000), page: s(d.page, 300),
+    phone: s(d.phone, 40), message: s(d.message, 2600), page: s(d.page, 300), project: s(d.project, 200),
     utm_source: s(d.utm_source, 120), utm_campaign: s(d.utm_campaign, 160),
     utm_medium: s(d.utm_medium, 120), utm_content: s(d.utm_content, 160), fbclid: s(d.fbclid, 300),
   };

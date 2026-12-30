@@ -17,6 +17,7 @@ CSS = """
 @keyframes wmhsh{0%{left:-60%;opacity:1}100%{left:130%;opacity:1}}
 .wmh .mfaq{display:none}
 @media(max-width:860px){.wmh nav,.wmh-btn{display:none}.wmh .mfaq{display:inline-flex;margin:0 0 0 auto;padding:7px 14px;font-size:12px}}
+@media(max-width:1180px) and (min-width:861px){.wmh nav{gap:22px!important}.wmh nav>a:nth-child(1),.wmh nav>a:nth-child(4){display:none}}@media(max-width:1020px) and (min-width:861px){.wmh nav>a:nth-child(3){display:none}.wmh nav{gap:18px!important}}
 @media(prefers-reduced-motion:reduce){.wmh .faqlink.shine:after{animation:none}}
 """
 
@@ -33,7 +34,7 @@ def header(prefix, active=''):
     return f'''<style>{CSS.strip()}</style>
 <header class="wmh"><div class="wmh-in">
 <a class="wmh-logo" href="{prefix}index.html" aria-label="Worthmont home"><img src="{prefix}assets/logo.png" alt="Worthmont"></a>
-<nav aria-label="Main"><a href="{prefix}index.html#filter">How we choose</a><a href="{prefix}index.html#strategies">Strategies</a><a href="{prefix}index.html#services">Services</a><a href="{prefix}index.html#team">Team</a><a href="{prefix}insights/index.html"{cur if active=='insights' else ''}>Insights</a><a class="faqlink{on}" href="{faq}"{cur if active=='faq' else ''}>FAQ</a></nav>
+<nav aria-label="Main"><a href="{prefix}index.html#filter">How we choose</a><a href="{prefix}index.html#strategies">Strategies</a><a href="{prefix}index.html#services">Services</a><a href="{prefix}index.html#team">Team</a><a href="{prefix}insights/index.html"{cur if active=='insights' else ''}>Insights</a><a href="{prefix}project-tracker/"{cur if active=='tracker' else ''}>Project Tracker</a><a class="faqlink{on}" href="{faq}"{cur if active=='faq' else ''}>FAQ</a></nav>
 <a class="faqlink mfaq{on}" href="{faq}">FAQ</a>
 <a class="wmh-btn" href="{prefix}index.html#contact">Book a strategy call</a>
 </div></header>
