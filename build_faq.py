@@ -66,7 +66,7 @@ for ti, t in enumerate(topics):
         cards.append(f'''<article class="qa" id="{E(q['id'])}" data-topic="{E(t['id'])}">
 <h3><button class="qh" aria-expanded="false" aria-controls="{E(q['id'])}-a"><span class="no">{qnum:02d}</span><span class="qt">{E(q['q'])}</span><span class="pm" aria-hidden="true"></span></button></h3>
 <div class="ab" id="{E(q['id'])}-a" role="region" hidden><div class="abi">
-<div class="vid" data-video="{E(q.get('video',''))}" style="--poster:url('{E(t['img'])}')"><button class="play" aria-label="Play the video answer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button><div class="vl"><b>Watch the answer</b><span>Video coming soon</span></div></div>
+<div class="vid" data-video="{E(q.get('video',''))}" style="--poster:url('{E(t['img'])}')"><button class="play" aria-label="Play the video answer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button><div class="vl"><b>Watch the answer</b><span>{"45-second video" if q.get("video") else "Video coming soon"}</span></div></div>
 <div class="tx">{body}{stat}{src}<div class="acts">{link}{cta}</div>{up}</div>
 </div></div></article>''')
     count = len(t['qs'])
@@ -143,7 +143,7 @@ a{color:inherit}.serif{font-family:var(--serif);font-weight:500}.wrap{max-width:
 .play:hover{transform:scale(1.08);background:rgba(255,255,255,.28)}.play svg{width:24px;height:24px;fill:#fff;margin-left:3px}.play::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(255,255,255,.35);animation:ping 2.2s ease-out infinite}
 @keyframes ping{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
 .vl{position:absolute;left:14px;right:14px;bottom:14px}.vl b{display:block;font-size:13.5px}.vl span{font-size:11.5px;color:#C3D2E3}
-.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:5;background:#071326}.vid.playing .play,.vid.playing .vl{display:none}
 .tx{max-width:680px;font-size:16.5px;color:#D3DFEC}.tx p{margin:0 0 14px}.tx strong{color:#fff;font-weight:600}.tx em{font-family:var(--serif);font-size:1.12em;color:var(--ac)}
 .tx ul{margin:0 0 16px;padding:0;list-style:none}.tx li{position:relative;padding-left:22px;margin-bottom:8px}.tx li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:1.5px;background:var(--ac)}
 .stat{display:flex;align-items:center;gap:18px;margin:20px 0 8px;padding:16px 20px;border-radius:16px;background:linear-gradient(90deg,rgba(143,184,224,.12),rgba(143,184,224,.02));border:1px solid rgba(143,184,224,.2)}
@@ -177,7 +177,7 @@ mark.tbc{background:none;color:inherit}.review mark.tbc{background:rgba(231,162,
 .mrail{position:sticky;top:76px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:12px 20px;margin:0 -28px 26px;background:rgba(7,19,38,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln);scrollbar-width:none}.mrail::-webkit-scrollbar{display:none}
 .mrail a{flex:none;font-size:13px;text-decoration:none;color:var(--mu);padding:7px 13px;border-radius:999px;border:1px solid var(--ln)}.mrail a.on{color:#0A1A33;background:#D6E6F5;border-color:#D6E6F5}}
 @media(min-width:981px){.mrail{display:none}}
-@media(max-width:720px){.wrap{padding:0 20px}.hero{padding:124px 0 40px}.hero .l{font-size:16px}.stats{grid-template-columns:repeat(2,1fr);gap:10px}.sc{padding:16px 14px}.sc b{font-size:28px}.sc p{font-size:12px}
+@media(max-width:720px){.vid.playing{height:auto;aspect-ratio:9/16;max-width:320px}.wrap{padding:0 20px}.hero{padding:124px 0 40px}.hero .l{font-size:16px}.stats{grid-template-columns:repeat(2,1fr);gap:10px}.sc{padding:16px 14px}.sc b{font-size:28px}.sc p{font-size:12px}
 .main{padding:20px 20px 30px}.mrail{margin:0 -20px 22px;padding:10px 16px}.th{min-height:170px;padding:22px;border-radius:20px}.tn{font-size:44px}
 .qh{grid-template-columns:34px 1fr 28px;padding:18px 0}.abi{grid-template-columns:1fr;gap:18px;padding:0 0 28px}
 .vid{aspect-ratio:auto;height:84px;border-radius:14px;display:flex;align-items:center}.play{position:relative;left:auto;top:auto;margin:0 14px;width:48px;height:48px;flex:none}.play svg{width:18px;height:18px}.vl{position:static}
@@ -207,7 +207,7 @@ document.querySelectorAll('.qh').forEach(function(b){b.addEventListener('click',
 document.querySelectorAll('.next').forEach(function(b){b.addEventListener('click',function(){var cur=b.closest('.qa');setOpen(cur,false);setTimeout(function(){go(b.dataset.go)},430)})});
 var toast=document.querySelector('.toast'),tt;function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2600)}
 document.querySelectorAll('.vid').forEach(function(v){v.querySelector('.play').addEventListener('click',function(){var src=v.dataset.video;if(!src){say('Video answers are coming soon. The full answer is right here.');return}
- var el=document.createElement('video');el.src=src;el.controls=true;el.autoplay=true;el.playsInline=true;v.appendChild(el);});});
+ if(v.querySelector('video'))return;var el=document.createElement('video');el.src=src;el.controls=true;el.autoplay=true;el.playsInline=true;v.appendChild(el);v.classList.add('playing');});});
 /* search */
 var inp=document.getElementById('q'),res=document.querySelector('.res'),fi=-1;
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
