@@ -42,7 +42,10 @@ with sync_playwright() as p:
   b=p.chromium.launch();pg=b.new_page(viewport={'width':1080,'height':1920})
   pg.goto(f'http://127.0.0.1:{port}/template.html');pg.evaluate('([s,w])=>setup(s,w)',[spec,W]);pg.evaluate('document.fonts.ready');pg.wait_for_timeout(800)
   if spec.get('dec') is not None: pg.evaluate(f"window._dec={spec['dec']}")
-  if mode=='stills':
+  if mode=='cover':
+    pg.add_style_tag(content='.cap,.top,.prog{display:none!important}')
+    pg.evaluate(f'render({min(sc[0]["end"]-0.3,sc[0]["start"]+2.4)})');pg.screenshot(path=sys.argv[3],type='jpeg',quality=85)
+  elif mode=='stills':
     ts=[ (s['start']+s['end'])/2+0.6 for s in sc]
     for k,t in enumerate(ts):
       pg.evaluate(f'render({t})');pg.screenshot(path=f"st_{spec['id']}_{k}.jpg",type='jpeg',quality=78)

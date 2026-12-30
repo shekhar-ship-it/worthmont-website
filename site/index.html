@@ -25,6 +25,38 @@ body{margin:0;background:#071326}a{color:#D6E6F5;text-decoration:none}a:hover{co
 .st1{animation-name:stepOn;animation-range:contain 8% contain 11%}.st2{animation-name:stepOn;animation-range:contain 17% contain 20%}.st3{animation-name:stepOn;animation-range:contain 26% contain 29%}.st4{animation-name:stepOn;animation-range:contain 35% contain 38%}.st5{animation-name:stepOn;animation-range:contain 44% contain 47%}
 .surv{animation-name:glow;animation-range:contain 53% contain 58%}.grid{animation-name:gridOut;animation-range:contain 60% contain 67%}.res{position:absolute;inset:0;pointer-events:none}.r1,.r2,.r3{animation-name:resIn;pointer-events:auto}.r1{animation-range:contain 63% contain 72%}.r2{animation-range:contain 66% contain 75%}.r3{animation-range:contain 69% contain 78%}
 .hzs{view-timeline-name:--hz;height:340vh}.hzv{position:sticky;top:0;height:100vh;overflow:hidden}.track{animation:hz linear both;animation-timeline:--hz;animation-range:contain 5% contain 95%}}
+.vfaq{background:#0A1A33;color:#E8F0F8;padding:130px 0 120px;overflow:hidden}
+.vf-in{max-width:1360px;margin:0 auto;padding:0 24px}
+.vf-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px}
+.vf-k{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#8FB8E0}
+.vfaq h2{margin:0;font-size:clamp(34px,4.4vw,60px);line-height:1.04;max-width:760px;font-weight:500}.vfaq h2 em{color:#A9CBEA}
+.vf-nav{display:flex;align-items:center;gap:12px}
+.vf-all{color:#E8F0F8;font-weight:600;border-bottom:2px solid #8FB8E0;padding-bottom:4px;margin-right:12px;font-size:15px}
+.vf-ar,.vf-x,.vf-pv,.vf-nx{width:46px;height:46px;border-radius:999px;border:1px solid rgba(214,230,245,.3);background:transparent;color:#E8F0F8;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,border-color .2s}
+.vf-ar:hover,.vf-x:hover,.vf-pv:hover,.vf-nx:hover{background:rgba(214,230,245,.12);border-color:rgba(214,230,245,.6)}
+.vfaq svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vf-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 24px 8px;margin:0 -24px;scroll-padding:0 24px}
+.vf-track::-webkit-scrollbar{display:none}
+.vc{all:unset;box-sizing:border-box;flex:0 0 clamp(210px,17.5vw,252px);aspect-ratio:9/16;position:relative;border-radius:18px;overflow:hidden;cursor:pointer;scroll-snap-align:start;background:#12284A;border:1px solid rgba(214,230,245,.14);transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.vc img,.vc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vc video{opacity:0;transition:opacity .4s}.vc.pl video{opacity:1}
+.vc:after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(180deg,rgba(7,19,38,0),rgba(7,19,38,.85))}
+.vc:hover,.vc:focus-visible{transform:translateY(-6px);border-color:rgba(214,230,245,.5)}
+.vc:focus-visible{outline:2px solid #8FB8E0;outline-offset:3px}
+.vp{position:absolute;z-index:2;bottom:16px;left:16px;width:40px;height:40px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;transition:background .3s}
+.vp svg{width:16px;height:16px;fill:#fff;stroke:none;margin-left:2px}.vc:hover .vp{background:#D6E6F5}.vc:hover .vp svg{fill:#0A1A33}
+.vd{position:absolute;z-index:2;bottom:27px;right:18px;font-size:12px;letter-spacing:.06em;color:#D6E3F1}
+.vq{position:absolute;z-index:2;left:18px;right:18px;bottom:20px;font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;line-height:1.12;color:#fff}
+.vf-lb{position:fixed;inset:0;z-index:200;background:rgba(4,12,26,.94);display:flex;align-items:center;justify-content:center;gap:28px;padding:24px}
+.vf-lb[hidden]{display:none}
+.vf-st{position:relative;height:min(86vh,calc((100vw - 48px)*16/9));aspect-ratio:9/16;display:flex;flex-direction:column;align-items:center}
+.vf-st video{width:100%;height:100%;border-radius:16px;background:#000;object-fit:contain}
+.vf-rd{position:absolute;bottom:-38px;color:#BFD5EA;font-size:14px;border-bottom:1px solid rgba(143,184,224,.5);padding-bottom:2px}
+.vf-x{position:absolute;top:22px;right:22px}
+body.vf-open{overflow:hidden}body.vf-open .mcta{opacity:0!important;pointer-events:none!important}
+@media(hover:none){.vc:hover{transform:none}}
+@media(max-width:860px){.vfaq{padding:90px 0 84px}.vf-ar{display:none}.vf-hd{margin-bottom:28px}.vc{flex-basis:62vw}.vq{font-size:22px}.vf-pv,.vf-nx{display:none}.vf-st{height:calc(100svh - 120px);max-width:calc(100vw - 32px)}.vf-x{top:12px;right:12px}}
+@media(prefers-reduced-motion:reduce){.vc{transition:none}}
 .faqlink{position:relative;overflow:hidden;display:inline-flex;align-items:center;padding:6px 14px;margin:-6px 0;border:1px solid rgba(214,230,245,.35);border-radius:999px;color:#fff!important;font-weight:600;letter-spacing:.06em;font-size:13px;background:rgba(214,230,245,.06)}
 .faqlink:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);opacity:0;pointer-events:none}
 .faqlink.shine{border-color:rgba(214,230,245,.75);box-shadow:0 0 18px rgba(150,190,235,.35);transition:border-color .6s,box-shadow .6s}
@@ -807,6 +839,19 @@ requestAnimationFrame(frame);
 </div>
 </section>
 
+<section id="videos" class="vfaq">
+<div class="vf-in">
+<div class="vf-hd"><div><p class="vf-k rv">Video FAQ</p><h2 class="serif rv">The big questions, <em>answered in under a minute.</em></h2></div>
+<div class="vf-nav"><a class="vf-all" href="faq/">All 45 answers</a><button type="button" class="vf-ar" data-d="-1" aria-label="Previous videos"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="vf-ar" data-d="1" aria-label="More videos"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<div class="vf-track"><button class="vc" type="button" data-i="0" data-id="is-it-a-bubble" aria-label="Play video: Is Dubai a bubble?"><img src="assets/faq-video/cover-is-it-a-bubble.jpg" alt="" loading="lazy"><video muted playsinline preload="none" src="assets/faq-video/is-it-a-bubble.mp4"></video><span class="vp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vd">38s</span></button><button class="vc" type="button" data-i="1" data-id="golden-visa" aria-label="Play video: What is the Golden Visa?"><img src="assets/faq-video/cover-golden-visa.jpg" alt="" loading="lazy"><video muted playsinline preload="none" src="assets/faq-video/golden-visa.mp4"></video><span class="vp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vd">37s</span></button><button class="vc" type="button" data-i="2" data-id="rental-yields" aria-label="Play video: What rental yields can I expect?"><img src="assets/faq-video/cover-rental-yields.jpg" alt="" loading="lazy"><video muted playsinline preload="none" src="assets/faq-video/rental-yields.mp4"></video><span class="vp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vd">39s</span></button><button class="vc" type="button" data-i="3" data-id="how-safe-is-dubai" aria-label="Play video: How safe is Dubai?"><img src="assets/faq-video/cover-how-safe-is-dubai.jpg" alt="" loading="lazy"><video muted playsinline preload="none" src="assets/faq-video/how-safe-is-dubai.mp4"></video><span class="vp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vd">38s</span></button><button class="vc" type="button" data-i="4" data-id="can-foreigners-buy" aria-label="Play video: Can foreigners buy property?"><img src="assets/faq-video/cover-can-foreigners-buy.jpg" alt="" loading="lazy"><video muted playsinline preload="none" src="assets/faq-video/can-foreigners-buy.mp4"></video><span class="vp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vd">39s</span></button><button class="vc" type="button" data-i="5" data-id="is-it-tax-free" aria-label="Play video: Is it really tax-free?"><img src="assets/faq-video/cover-is-it-tax-free.jpg" alt="" loading="lazy"><video muted playsinline preload="none" src="assets/faq-video/is-it-tax-free.mp4"></video><span class="vp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vd">32s</span></button><button class="vc" type="button" data-i="6" data-id="total-buying-costs" aria-label="Play video: What does it cost to buy?"><img src="assets/faq-video/cover-total-buying-costs.jpg" alt="" loading="lazy"><video muted playsinline preload="none" src="assets/faq-video/total-buying-costs.mp4"></video><span class="vp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vd">35s</span></button><button class="vc" type="button" data-i="7" data-id="off-plan-protection" aria-label="Play video: How is my off-plan money protected?"><img src="assets/faq-video/cover-off-plan-protection.jpg" alt="" loading="lazy"><video muted playsinline preload="none" src="assets/faq-video/off-plan-protection.mp4"></video><span class="vp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vd">30s</span></button><button class="vc" type="button" data-i="8" data-id="buy-remotely" aria-label="Play video: Can I buy completely remotely?"><img src="assets/faq-video/cover-buy-remotely.jpg" alt="" loading="lazy"><video muted playsinline preload="none" src="assets/faq-video/buy-remotely.mp4"></video><span class="vp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vd">29s</span></button></div>
+</div>
+<div class="vf-lb" role="dialog" aria-modal="true" aria-label="Video answer" hidden>
+<button type="button" class="vf-x" aria-label="Close video"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<button type="button" class="vf-pv" aria-label="Previous video"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="vf-st"><video controls playsinline></video><a class="vf-rd" href="faq/">Read the full answer</a></div>
+<button type="button" class="vf-nx" aria-label="Next video"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+</section>
 <section id="contact" class="cf" style="position:relative;padding:150px 24px 130px;overflow:hidden;background:#071326">
 <img src="https://static.wixstatic.com/media/nsplsh_37ad848971664b769308cd9bccac430b~mv2.jpg/v1/fit/w_1920,h_1920,q_82/a.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4">
 <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(circle at 30% 50%,rgba(7,19,38,.6),rgba(7,19,38,.96))"></div>
@@ -929,6 +974,21 @@ f.addEventListener('submit',function(e){
 </div>
 </div>
 <script>(function(){function go(){var ls=document.querySelectorAll('.faqlink');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.target.offsetParent){var el=e.target;io.unobserve(el);setTimeout(function(){el.classList.add('shine');setTimeout(function(){el.classList.remove('shine')},1700)},900)}})});ls.forEach(function(l){io.observe(l)})}if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go)})();</script>
+<script>(function(){var s=document.getElementById('videos');if(!s)return;var tr=s.querySelector('.vf-track'),cs=[].slice.call(s.querySelectorAll('.vc')),lb=s.querySelector('.vf-lb'),lv=lb.querySelector('video'),rd=lb.querySelector('.vf-rd'),cur=0,last=null;
+s.querySelectorAll('.vf-ar').forEach(function(b){b.addEventListener('click',function(){tr.scrollBy({left:(+b.dataset.d)*(cs[0].offsetWidth+18)*2,behavior:'smooth'})})});
+var hov=matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+cs.forEach(function(c,i){var v=c.querySelector('video');
+if(hov){c.addEventListener('mouseenter',function(){v.preload='auto';v.currentTime=2;var p=v.play();if(p)p.then(function(){c.classList.add('pl')}).catch(function(){})});c.addEventListener('mouseleave',function(){v.pause();c.classList.remove('pl')})}
+c.addEventListener('click',function(){last=c;open(i)})});
+function open(i){cur=(i+cs.length)%cs.length;var c=cs[cur];cs.forEach(function(x){var v=x.querySelector('video');v.pause();x.classList.remove('pl')});
+lv.src=c.querySelector('video').getAttribute('src');lv.poster=c.querySelector('img').getAttribute('src');rd.href='faq/#'+c.dataset.id;
+lb.hidden=false;document.body.classList.add('vf-open');lv.currentTime=0;var p=lv.play();if(p)p.catch(function(){});lb.querySelector('.vf-x').focus({preventScroll:true})}
+function close(){lv.pause();lv.removeAttribute('src');lv.load();lb.hidden=true;document.body.classList.remove('vf-open');if(last)last.focus({preventScroll:true})}
+lb.querySelector('.vf-x').addEventListener('click',close);lb.querySelector('.vf-pv').addEventListener('click',function(){open(cur-1)});lb.querySelector('.vf-nx').addEventListener('click',function(){open(cur+1)});
+lb.addEventListener('click',function(e){if(e.target===lb)close()});lv.addEventListener('ended',function(){if(cur<cs.length-1)open(cur+1)});
+document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')open(cur+1);else if(e.key==='ArrowLeft')open(cur-1);else if(e.key==='Tab'){var f=[].slice.call(lb.querySelectorAll('button,a,video')).filter(function(x){return x.offsetParent});var a=f.indexOf(document.activeElement);if(e.shiftKey&&a<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&a===f.length-1){e.preventDefault();f[0].focus()}}});
+var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>60)open(cur+(dx<0?1:-1))},{passive:true});
+})();</script>
 <div class="topbar" aria-hidden="true"></div>
 <nav class="rail" aria-label="Page sections"><div class="trk"></div><div class="fil"></div></nav>
 <script>
