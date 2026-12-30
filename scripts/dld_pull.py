@@ -26,10 +26,18 @@ def get(url, headers):
         return json.loads(r.read().decode('utf-8'))
 
 
-body = urllib.parse.urlencode({'client_id': env('DUBAI_PULSE_KEY'), 'client_secret': env('DUBAI_PULSE_SECRET')}).encode()
-req = urllib.request.Request(TOKEN_URL, data=body, headers={'Content-Type': 'application/x-www-form-urlencoded'})
-with urllib.request.urlopen(req, timeout=60) as r:
-    tok = json.loads(r.read().decode())['access_token']
+key, secret = env('DUBAI_PULSE_KEY'), os.environ.get('DUBAI_PULSE_SECRET', '').strip()
+if secret:
+    body = urllib.parse.urlencode({'client_id': key, 'client_secret': secret}).encode()
+    req = urllib.request.Request(TOKEN_URL, data=body, headers={'Content-Type': 'application/x-www-form-urlencoded'})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            tok = json.loads(r.read().decode())['access_token']
+    except urllib.error.HTTPError as e:
+        sys.exit(f'Dubai Pulse refused the key and secret (HTTP {e.code}): {e.read().decode()[:300]}')
+else:
+    print('No DUBAI_PULSE_SECRET set, so trying the key on its own as the access token.')
+    tok = key
 
 rows, limit, base = [], 1000, env('DP_URL')
 for offset in range(0, 200000, limit):
@@ -39,8 +47,11 @@ for offset in range(0, 200000, limit):
         j = get(url, {'Authorization': f'Bearer {tok}'})
     except urllib.error.HTTPError as e:
         if e.code not in (401, 403):
-            raise
-        j = get(url, {'Authorization': tok})
+            sys.exit(f'Dubai Pulse data request failed (HTTP {e.code}): {e.read().decode()[:300]}')
+        try:
+            j = get(url, {'Authorization': tok})
+        except urllib.error.HTTPError as e2:
+            sys.exit(f'Dubai Pulse refused access (HTTP {e2.code}): {e2.read().decode()[:300]}')
     page = j if isinstance(j, list) else j.get('results') or j.get('data') or j.get('records') or (j.get('result') or {}).get('records') or j.get('result') or []
     if not isinstance(page, list):
         sys.exit(f'Unexpected API response: {str(j)[:300]}')
