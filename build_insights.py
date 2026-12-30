@@ -69,7 +69,7 @@ a{color:inherit;text-decoration:none}.serif{font-family:'Cormorant Garamond',Geo
 
 def header(prefix, active=''):
     return f'''<header class="hdr"><div class="wrap"><a href="{prefix}index.html" aria-label="Worthmont home"><img src="{prefix}assets/logo.png" alt="Worthmont"></a>
-<nav aria-label="Main"><a href="{prefix}index.html#filter">How we choose</a><a href="{prefix}index.html#strategies">Strategies</a><a href="{prefix}index.html#services">Services</a><a href="{prefix}index.html#team">Team</a><a class="on" href="{prefix}insights/index.html">Insights</a></nav>
+<nav aria-label="Main"><a href="{prefix}index.html#filter">How we choose</a><a href="{prefix}index.html#strategies">Strategies</a><a href="{prefix}index.html#services">Services</a><a href="{prefix}index.html#team">Team</a><a class="on" href="{prefix}insights/index.html">Insights</a><a href="{prefix}faq/">FAQ</a></nav>
 <a class="btn" href="{prefix}index.html#contact">Book a strategy call</a></div></header>'''
 
 
