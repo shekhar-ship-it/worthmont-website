@@ -264,7 +264,7 @@ page = f'''<!doctype html>
 <section class="end"><div class="wrap"><p class="k">Still curious?</p><h2 class="serif">The best answers are <em>about your capital.</em></h2>
 <p>Thirty minutes with a RERA-licensed advisor: your goals, your options and an honest read of the market. No project pitches, no obligation.</p>
 <div class="row"><a class="btn" href="../index.html#contact">Book a strategy call</a><a class="ghost" href="https://wa.me/971569307073">WhatsApp +971 56 930 7073</a></div></div></section>
-<footer class="ft"><div class="wrap"><span>© Worthmont · 2102, Westburry Tower 1, Business Bay, Dubai</span><span>This FAQ is general information, not legal, tax or financial advice. Figures are the latest published at the time of writing.</span><span><a href="tel:+971569307073">+971 56 930 7073</a> · <a href="mailto:info@worthmont.com">info@worthmont.com</a></span></div></footer>
+<footer class="ft"><div class="wrap"><span>© Worthmont · 1801, B2B Tower, Business Bay, Dubai, UAE · <a href="https://maps.app.goo.gl/TAesweZ5A2aGCEgd6?g_st=ic" target="_blank" rel="noopener">Get directions</a></span><span>This FAQ is general information, not legal, tax or financial advice. Figures are the latest published at the time of writing.</span><span><a href="tel:+971569307073">+971 56 930 7073</a> · <a href="mailto:info@worthmont.com">info@worthmont.com</a></span></div></footer>
 <div class="nudge" role="complementary"><span>Have a question we didn't cover?</span><a href="../index.html#contact">Ask an advisor</a><button aria-label="Dismiss">×</button></div>
 <div class="toast" role="status" aria-live="polite"></div>
 <script>{JS}</script>

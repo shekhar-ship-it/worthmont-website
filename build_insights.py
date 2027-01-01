@@ -76,7 +76,7 @@ def header(prefix, active='insights'):
 
 def footer():
     return '''<section class="band"><div class="wrap"><h2 class="serif rv">What do you need your capital to <em>achieve?</em></h2><p class="rv">A 30-minute strategy call. No project pitches. Your goals, your options and an honest read of the market.</p><a class="btn rv" href="../index.html#contact" style="padding:17px 32px;font-size:15px">Book a strategy call</a></div></section>
-<footer class="ftr"><div class="wrap"><span>© Worthmont · 2102, Westburry Tower 1, Business Bay, Dubai</span><span><a href="tel:+971569307073">+971 56 930 7073</a> · <a href="mailto:info@worthmont.com">info@worthmont.com</a></span></div></footer>'''
+<footer class="ftr"><div class="wrap"><span>© Worthmont · 1801, B2B Tower, Business Bay, Dubai, UAE · <a href="https://maps.app.goo.gl/TAesweZ5A2aGCEgd6?g_st=ic" target="_blank" rel="noopener">Get directions</a></span><span><a href="tel:+971569307073">+971 56 930 7073</a> · <a href="mailto:info@worthmont.com">info@worthmont.com</a></span></div></footer>'''
 
 
 def IMG(p):
