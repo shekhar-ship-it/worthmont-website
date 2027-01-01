@@ -171,6 +171,35 @@ body.past-hero .mcta{opacity:1;pointer-events:auto;transform:translate(-50%,0)!i
 .lz.lz-m.m-clear .lz-mcard .pin,.lz.lz-m.m-clear .lz-mcard .cd{opacity:1}.lz.lz-m.m-clear .lz-mcard .cd{transform:none}.lz.lz-m.m-clear .lz-mcard .ln{transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){.lz.lz-m *{transition:none!important}}
 
+/* mobile first screen v2: hype crossed out, then three buildings come into focus as the shortlist */
+.lzm{display:none}
+@media(max-width:860px){
+.lz .lz-base,.lz .lz-tags,.lz .lz-clear,.lz .lz-ring,.lz .lz-hot,.lz .lz-mcard{display:none!important}
+.lzm{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lzm-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(10px) brightness(.55) saturate(.8);transform:scale(1.08)}
+.lzm-box{position:absolute;left:50%;top:0;width:390px;height:600px;transform-origin:top center;transform:translateX(-50%) scale(var(--s,1));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.lzm-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lzm-blur{filter:blur(6px) brightness(.55) saturate(.8)}
+.lzm-sharp{filter:brightness(.9) saturate(.85);opacity:0;animation:lzmPick 11s infinite both}
+.lzm-fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,19,38,.7) 0%,rgba(7,19,38,0) 16%,rgba(7,19,38,0) 80%,#071326 100%)}
+.lzm-edge{position:absolute;inset:0;background:linear-gradient(90deg,#071326 0,rgba(7,19,38,0) 6%,rgba(7,19,38,0) 94%,#071326 100%)}
+.lzm-fr{position:absolute;border:1.5px solid #8FB8E0;opacity:0;animation:lzmFrame 11s infinite both}
+.lzm-qs{position:absolute;left:26px;right:30px;top:116px;display:flex;flex-direction:column;gap:26px}
+.lzm-q{position:relative;opacity:0;animation:lzmQ 11s infinite both}
+.lzm-q p{margin:0;font:italic 500 27px/1.15 'Cormorant Garamond',Georgia,serif;color:#E8EEF6}
+.lzm-q small{display:block;margin-top:6px;font:400 12px Inter,Arial,sans-serif;color:#A9BCD3}
+.lzm-q.r{align-self:flex-end;text-align:right}
+.lzm-q i{position:absolute;left:-4px;right:-4px;top:15px;height:2px;background:#E9776A;transform-origin:left;transform:scaleX(0);animation:lzmStrike 11s infinite both}
+.lzm-ann{position:absolute;left:238px;right:18px;top:330px;text-shadow:0 1px 10px rgba(7,19,38,.95);opacity:0;animation:lzmAnn 11s infinite both}
+.lzm-ann p{margin:0;font:500 27px/1.02 'Cormorant Garamond',Georgia,serif;color:#fff}
+.lzm-ann span{display:block;margin-top:8px;font:400 12.5px/1.5 Inter,Arial,sans-serif;color:#D6E0EC}
+@keyframes lzmQ{0%{opacity:0;transform:translateY(6px)}7%,50%{opacity:1;transform:none}56%,100%{opacity:0;transform:none}}
+@keyframes lzmStrike{0%,28%{transform:scaleX(0)}36%,100%{transform:scaleX(1)}}
+@keyframes lzmPick{0%,56%{opacity:0}64%,94%{opacity:1}100%{opacity:0}}
+@keyframes lzmFrame{0%,58%{opacity:0;transform:scale(1.15)}66%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lzmAnn{0%,68%{opacity:0;transform:translateY(6px)}75%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+}
+@media(max-width:860px) and (prefers-reduced-motion:reduce){.lzm *{animation:none!important}.lzm-q{opacity:0!important}.lzm-sharp,.lzm-fr,.lzm-ann{opacity:1!important}}
 </style>
 <div class="lz-base"><img src="assets/hero-downtown.jpg" srcset="assets/hero-downtown-mobile.jpg 1280w, assets/hero-downtown.jpg 2560w" sizes="100vw" alt=""><div class="lz-tint"></div></div>
 <div class="lz-tags" aria-hidden="true"></div>
@@ -178,7 +207,23 @@ body.past-hero .mcta{opacity:1;pointer-events:auto;transform:translate(-50%,0)!i
 <div class="lz-shade"></div>
 <div class="lz-ring" aria-hidden="true"><span class="lz-tick"></span></div>
 <div class="lz-hot" aria-hidden="true"><span class="lz-pin"></span><div class="lz-card"><p class="k">WORTHMONT FILTER</p><p class="t">Passed 5 of 5</p><ul><li>Developer</li><li>Location</li><li>Building</li><li>Liquidity</li><li>Your goals</li></ul></div></div>
-<div class="lz-mcard" aria-hidden="true"><span class="ln"></span><span class="pin"></span><div class="cd"><p class="k">WORTHMONT FILTER</p><p class="t">Passed 5 of 5</p><ul><li>Developer</li><li>Location</li><li>Building</li><li>Liquidity</li><li>Your goals</li></ul></div></div>
+
+<div class="lzm" aria-hidden="true"><img class="lzm-bg" src="assets/hero-aerial-mobile.jpg" alt="" loading="eager"><div class="lzm-box">
+<img class="lzm-blur" src="assets/hero-aerial-mobile.jpg" alt="">
+<img class="lzm-sharp" src="assets/hero-aerial-mobile.jpg" alt="" style="clip-path:inset(128px 138px 310px 214px)">
+<img class="lzm-sharp" src="assets/hero-aerial-mobile.jpg" alt="" style="clip-path:inset(296px 168px 204px 155px);animation-delay:.35s">
+<img class="lzm-sharp" src="assets/hero-aerial-mobile.jpg" alt="" style="clip-path:inset(340px 278px 130px 6px);animation-delay:.7s">
+<div class="lzm-fade"></div>
+<span class="lzm-fr" style="left:210px;top:124px;width:46px;height:170px"></span>
+<span class="lzm-fr" style="left:151px;top:292px;width:75px;height:108px;animation-delay:.35s"></span>
+<span class="lzm-fr" style="left:2px;top:336px;width:114px;height:138px;animation-delay:.7s"></span>
+<div class="lzm-qs">
+<div class="lzm-q"><p>“Guaranteed 10% a year.”</p><small>Heard from a broker</small><i></i></div>
+<div class="lzm-q r" style="animation-delay:.6s"><p>“Prices go up this Friday.”</p><small>Heard at a launch event</small><i style="animation-delay:.6s"></i></div>
+<div class="lzm-q" style="animation-delay:1.2s"><p>“Flip it before handover.”</p><small>Heard in an ad</small><i style="animation-delay:1.2s"></i></div>
+</div>
+<div class="lzm-ann"><p>3 made the shortlist</p><span>They passed all 5 checks: developer, location, building, liquidity and your goals.</span></div>
+</div><div class="lzm-edge"></div></div>
 <a class="lz-scroll" href="#filter" aria-label="Scroll to see how we filter"><span>Scroll</span><span class="m" aria-hidden="true"></span></a>
 <div class="lz-copy"><div class="in">
 <div class="txt">
@@ -219,20 +264,9 @@ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var MOB=window.matchMedia('(max-width:860px)').matches;
 if(MOB){
   hero.classList.add('lz-m');
-  var mc=hero.querySelector('.lz-mcard'),tags=[].slice.call(tagsBox.children);
-  var pick=[[0,'l',11],[2,'r',20],[4,'l',29],[9,'r',38]],mk=[];
-  pick.forEach(function(q){var el=tags[q[0]];el.classList.add('mk');el.classList.remove('m-hide');el.style.top=q[2]+'%';if(q[1]=='l'){el.style.left='5%';el.style.right='auto';}else{el.style.left='auto';el.style.right='5%';}mk.push(el);});
-  function place(){var w=hero.clientWidth,h=hero.clientHeight,s=Math.max(w/IW,h/IH)*1.03,ox=(w-IW*s)*.45,oy=(h-IH*s)/2;var px=ox+1080*s,py=oy+600*s;var cx=Math.min(w-196-14,px+44);mc.style.setProperty('--px',px+'px');mc.style.setProperty('--py',py+'px');mc.style.setProperty('--cx',cx+'px');mc.style.setProperty('--lw',Math.max(0,cx-px)+'px');}
-  place();window.addEventListener('resize',place);
-  var timers=[];function at(ms,f){timers.push(setTimeout(f,ms));}
-  function play(){timers.forEach(clearTimeout);timers=[];hero.classList.remove('m-noise','m-cut','m-clear');mk.forEach(function(e){e.classList.remove('x','gone');});
-    if(reduce){hero.classList.add('m-cut','m-clear');return;}
-    at(60,function(){hero.classList.add('m-noise');});
-    mk.forEach(function(e,i){at(1700+i*320,function(){e.classList.add('x');});at(2050+i*320,function(){e.classList.add('gone');});});
-    at(2300,function(){hero.classList.add('m-cut');});
-    at(3400,function(){hero.classList.add('m-clear');});}
-  play();
-  hero.addEventListener('click',function(e){if(!e.target.closest('a'))play();});
+  var box=hero.querySelector('.lzm-box'),copy=hero.querySelector('.lz-copy .txt');
+  function fit(){var w=hero.clientWidth,top=copy?copy.getBoundingClientRect().top-hero.getBoundingClientRect().top:600;box.style.setProperty('--s',Math.max(.86,Math.min(w/390,(top-8)/600)).toFixed(3));}
+  fit();window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
   return;
 }
 
