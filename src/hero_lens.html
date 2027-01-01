@@ -84,21 +84,21 @@ body.past-hero .mcta{opacity:1;pointer-events:auto;transform:translate(-50%,0)!i
 @media(max-width:860px){
 .lz .lz-base,.lz .lz-tags,.lz .lz-clear,.lz .lz-ring,.lz .lz-hot,.lz .lz-mcard{display:none!important}
 .lzm{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.lzm-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(10px) brightness(.55) saturate(.8);transform:scale(1.08)}
-.lzm-box{position:absolute;left:50%;top:0;width:390px;height:600px;transform-origin:top center;transform:translateX(-50%) scale(var(--s,1));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.lzm-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(10px) brightness(.5) saturate(.9);transform:scale(1.08)}
+.lzm-box{position:absolute;left:50%;top:0;width:390px;height:600px;transform-origin:top center;transform:translateX(-50%) scale(var(--s,1));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,#000 80%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,#000 80%,transparent 100%);mask-composite:intersect}
 .lzm-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.lzm-blur{filter:blur(6px) brightness(.55) saturate(.8)}
-.lzm-sharp{filter:brightness(.9) saturate(.85);opacity:0;animation:lzmPick 9.35s infinite both}
-.lzm-fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,19,38,.7) 0%,rgba(7,19,38,0) 16%,rgba(7,19,38,0) 80%,#071326 100%)}
+.lzm-blur{filter:blur(5px) brightness(.72) saturate(.95)}
+.lzm-sharp{filter:brightness(.98) saturate(1.08) contrast(1.04);opacity:0;animation:lzmPick 9.35s infinite both}
+.lzm-fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,19,38,.55) 0%,rgba(7,19,38,0) 14%,rgba(7,19,38,0) 80%,rgba(7,19,38,.5) 100%)}
 .lzm-edge{position:absolute;inset:0;background:linear-gradient(90deg,#071326 0,rgba(7,19,38,0) 6%,rgba(7,19,38,0) 94%,#071326 100%)}
-.lzm-fr{position:absolute;border:1.5px solid #8FB8E0;opacity:0;animation:lzmFrame 9.35s infinite both}
+.lzm-fr{position:absolute;opacity:0;animation:lzmFrame 9.35s infinite both;--c:#D6E6F5;background:linear-gradient(var(--c),var(--c)) 0 0/12px 1.5px,linear-gradient(var(--c),var(--c)) 0 0/1.5px 12px,linear-gradient(var(--c),var(--c)) 100% 0/12px 1.5px,linear-gradient(var(--c),var(--c)) 100% 0/1.5px 12px,linear-gradient(var(--c),var(--c)) 0 100%/12px 1.5px,linear-gradient(var(--c),var(--c)) 0 100%/1.5px 12px,linear-gradient(var(--c),var(--c)) 100% 100%/12px 1.5px,linear-gradient(var(--c),var(--c)) 100% 100%/1.5px 12px;background-repeat:no-repeat}
 .lzm-qs{position:absolute;left:26px;right:30px;top:116px;display:flex;flex-direction:column;gap:26px}
 .lzm-q{position:relative;opacity:0;animation:lzmQ1 9.35s infinite both}.lzm-q.q2{animation-name:lzmQ2}.lzm-q.q3{animation-name:lzmQ3}
 .lzm-q p{margin:0;font:italic 500 27px/1.15 'Cormorant Garamond',Georgia,serif;color:#E8EEF6}
 .lzm-q small{display:block;margin-top:6px;font:400 12px Inter,Arial,sans-serif;color:#A9BCD3}
 .lzm-q.r{align-self:flex-end;text-align:right}
 .lzm-q i{position:absolute;left:-4px;right:-4px;top:15px;height:2px;background:#E9776A;transform-origin:left;transform:scaleX(0);animation:lzmS1 9.35s infinite both}.lzm-q.q2 i{animation-name:lzmS2}.lzm-q.q3 i{animation-name:lzmS3}
-.lzm-ann{position:absolute;left:238px;right:18px;top:330px;text-shadow:0 1px 10px rgba(7,19,38,.95);opacity:0;animation:lzmAnn 9.35s infinite both}
+.lzm-ann{position:absolute;left:26px;right:60px;top:128px;text-shadow:0 1px 10px rgba(7,19,38,.95);opacity:0;animation:lzmAnn 9.35s infinite both}
 .lzm-ann p{margin:0;font:500 27px/1.02 'Cormorant Garamond',Georgia,serif;color:#fff}
 .lzm-ann span{display:block;margin-top:8px;font:400 12.5px/1.5 Inter,Arial,sans-serif;color:#D6E0EC}
 @keyframes lzmQ1{0%,2%{opacity:0;transform:translateY(6px)}7%,47%{opacity:1;transform:none}52%,100%{opacity:0;transform:none}}
@@ -122,13 +122,13 @@ body.past-hero .mcta{opacity:1;pointer-events:auto;transform:translate(-50%,0)!i
 
 <div class="lzm" aria-hidden="true"><img class="lzm-bg" src="assets/hero-aerial-mobile.jpg" alt="" loading="eager"><div class="lzm-box">
 <img class="lzm-blur" src="assets/hero-aerial-mobile.jpg" alt="">
-<img class="lzm-sharp" src="assets/hero-aerial-mobile.jpg" alt="" style="clip-path:inset(128px 138px 310px 214px)">
-<img class="lzm-sharp" src="assets/hero-aerial-mobile.jpg" alt="" style="clip-path:inset(296px 168px 204px 155px);animation-delay:.3s">
-<img class="lzm-sharp" src="assets/hero-aerial-mobile.jpg" alt="" style="clip-path:inset(340px 278px 130px 6px);animation-delay:.6s">
+<img class="lzm-sharp" src="assets/hero-aerial-mobile.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 28px 112px at 109px 384px,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 28px 112px at 109px 384px,#000 62%,transparent 100%)">
+<img class="lzm-sharp" src="assets/hero-aerial-mobile.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 22px 76px at 199px 364px,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 22px 76px at 199px 364px,#000 62%,transparent 100%);animation-delay:.3s">
+<img class="lzm-sharp" src="assets/hero-aerial-mobile.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 22px 60px at 333px 344px,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 22px 60px at 333px 344px,#000 62%,transparent 100%);animation-delay:.6s">
 <div class="lzm-fade"></div>
-<span class="lzm-fr" style="left:210px;top:124px;width:46px;height:170px"></span>
-<span class="lzm-fr" style="left:151px;top:292px;width:75px;height:108px;animation-delay:.3s"></span>
-<span class="lzm-fr" style="left:2px;top:336px;width:114px;height:138px;animation-delay:.6s"></span>
+<span class="lzm-fr" style="left:80px;top:270px;width:58px;height:196px"></span>
+<span class="lzm-fr" style="left:176px;top:286px;width:46px;height:152px;animation-delay:.3s"></span>
+<span class="lzm-fr" style="left:310px;top:282px;width:46px;height:120px;animation-delay:.6s"></span>
 <div class="lzm-qs">
 <div class="lzm-q"><p>“Guaranteed 10% a year.”</p><small>Heard from a broker</small><i></i></div>
 <div class="lzm-q r q2"><p>“Prices go up this Friday.”</p><small>Heard at a launch event</small><i></i></div>
