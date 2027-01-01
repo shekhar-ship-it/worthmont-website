@@ -84,11 +84,11 @@ body.past-hero .mcta{opacity:1;pointer-events:auto;transform:translate(-50%,0)!i
 @media(max-width:860px){
 .lz .lz-base,.lz .lz-tags,.lz .lz-clear,.lz .lz-ring,.lz .lz-hot,.lz .lz-mcard{display:none!important}
 .lzm{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.lzm-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(10px) brightness(.5) saturate(.9);transform:scale(1.08)}
+.lzm-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
 .lzm-box{position:absolute;left:50%;top:0;width:390px;height:600px;transform-origin:top center;transform:translateX(-50%) scale(var(--s,1));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,#000 80%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,#000 80%,transparent 100%);mask-composite:intersect}
 .lzm-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.lzm-blur{filter:blur(5px) brightness(.72) saturate(.95)}
-.lzm-sharp{filter:brightness(.98) saturate(1.08) contrast(1.04);opacity:0;animation:lzmPick 9.35s infinite both}
+.lzm-blur{}
+.lzm-sharp{opacity:0;will-change:opacity;animation:lzmPick 9.35s infinite both}
 .lzm-fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,19,38,.55) 0%,rgba(7,19,38,0) 14%,rgba(7,19,38,0) 80%,rgba(7,19,38,.5) 100%)}
 .lzm-edge{position:absolute;inset:0;background:linear-gradient(90deg,#071326 0,rgba(7,19,38,0) 6%,rgba(7,19,38,0) 94%,#071326 100%)}
 .lzm-fr{position:absolute;opacity:0;animation:lzmFrame 9.35s infinite both;--c:#D6E6F5;background:linear-gradient(var(--c),var(--c)) 0 0/12px 1.5px,linear-gradient(var(--c),var(--c)) 0 0/1.5px 12px,linear-gradient(var(--c),var(--c)) 100% 0/12px 1.5px,linear-gradient(var(--c),var(--c)) 100% 0/1.5px 12px,linear-gradient(var(--c),var(--c)) 0 100%/12px 1.5px,linear-gradient(var(--c),var(--c)) 0 100%/1.5px 12px,linear-gradient(var(--c),var(--c)) 100% 100%/12px 1.5px,linear-gradient(var(--c),var(--c)) 100% 100%/1.5px 12px;background-repeat:no-repeat}
@@ -120,11 +120,11 @@ body.past-hero .mcta{opacity:1;pointer-events:auto;transform:translate(-50%,0)!i
 <div class="lz-ring" aria-hidden="true"><span class="lz-tick"></span></div>
 <div class="lz-hot" aria-hidden="true"><span class="lz-pin"></span><div class="lz-card"><p class="k">WORTHMONT FILTER</p><p class="t">Passed 5 of 5</p><ul><li>Developer</li><li>Location</li><li>Building</li><li>Liquidity</li><li>Your goals</li></ul></div></div>
 
-<div class="lzm" aria-hidden="true"><img class="lzm-bg" src="assets/hero-aerial-mobile.jpg" alt="" loading="eager"><div class="lzm-box">
-<img class="lzm-blur" src="assets/hero-aerial-mobile.jpg" alt="">
-<img class="lzm-sharp" src="assets/hero-aerial-mobile.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 28px 112px at 109px 384px,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 28px 112px at 109px 384px,#000 62%,transparent 100%)">
-<img class="lzm-sharp" src="assets/hero-aerial-mobile.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 22px 76px at 199px 364px,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 22px 76px at 199px 364px,#000 62%,transparent 100%);animation-delay:.3s">
-<img class="lzm-sharp" src="assets/hero-aerial-mobile.jpg" alt="" style="-webkit-mask-image:radial-gradient(ellipse 22px 60px at 333px 344px,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 22px 60px at 333px 344px,#000 62%,transparent 100%);animation-delay:.6s">
+<div class="lzm" aria-hidden="true"><img class="lzm-bg" src="assets/hero-m-bg.jpg" alt="" loading="eager" decoding="sync"><div class="lzm-box">
+<img class="lzm-blur" src="assets/hero-m-blur.jpg" alt="" loading="eager" decoding="sync">
+<img class="lzm-sharp" src="assets/hero-m-focus1.jpg" alt="" loading="eager" decoding="sync">
+<img class="lzm-sharp" src="assets/hero-m-focus2.jpg" alt="" loading="eager" decoding="sync" style="animation-delay:.3s">
+<img class="lzm-sharp" src="assets/hero-m-focus3.jpg" alt="" loading="eager" decoding="sync" style="animation-delay:.6s">
 <div class="lzm-fade"></div>
 <span class="lzm-fr" style="left:80px;top:270px;width:58px;height:196px"></span>
 <span class="lzm-fr" style="left:176px;top:286px;width:46px;height:152px;animation-delay:.3s"></span>
