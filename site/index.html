@@ -236,7 +236,7 @@ body.past-hero .mcta{opacity:1;pointer-events:auto;transform:translate(-50%,0)!i
 <p class="lz-p">Dubai is a great market, but not every property in it is a great investment. We find the few that are and match them to your goals. <b>Strategy first. Property second.</b></p>
 <div class="lz-cta"><a class="btn" href="#contact" style="color:#0A1A33;padding:17px 30px;border-radius:999px;font:600 15px Inter,Arial,sans-serif">Book a strategy call</a><a class="ghost" href="#filter" style="border:1px solid rgba(214,230,245,.5);padding:17px 30px;border-radius:999px;font:500 15px Inter,Arial,sans-serif">See how we filter</a></div>
 </div>
-<div class="lz-hint"><i></i><span>Move the lens to <b>cut through the noise</b></span></div>
+<div class="lz-hint"><i></i><span>Move the lens to <b>see what passes</b></span></div>
 </div></div>
 </section>
 <script>
@@ -244,21 +244,21 @@ body.past-hero .mcta{opacity:1;pointer-events:auto;transform:translate(-50%,0)!i
 var hero=document.querySelector('.lz');if(!hero)return;
 var tagsBox=hero.querySelector('.lz-tags'),hot=hero.querySelector('.lz-hot'),card=hero.querySelector('.lz-card'),img=hero.querySelector('.lz-base img'),clr=hero.querySelector('.lz-clear'),cim=hero.querySelector('.lz-clear img');
 var T=[
-['Broker · WhatsApp','#25D366','Guaranteed 10% returns, every year!',1],
-['Instagram ad','#E1306C','Only 3 units left. Book today.',1],
-['Launch event','#F2A23A','Prices go up this Friday.',1],
-['Broker · WhatsApp','#25D366','Pay just 1% a month.',0],
-['Developer email','#8FB8E0','Flip it for a profit before handover.',1],
-['Cold call','#A78BFA','Double your money in 3 years.',1],
-['Instagram ad','#E1306C','Golden Visa included!*',0],
-['Broker · WhatsApp','#25D366','Below market price, off-market deal.',0],
-['Developer email','#8FB8E0','VIP pre-launch. Ends tonight.',0],
-['YouTube ad','#FF4E45','The next Downtown. Buy now.',1],
-['Launch event','#F2A23A','Free DLD fees this week only.',0],
-['Cold call','#A78BFA','8% net yield, zero effort.',1]
+['Developer','#8FB8E0','Has this developer handed over on time?',0],
+['Location','#8FB8E0','Who actually rents here, and for how much?',0],
+['Building','#8FB8E0','What will the service charges be each year?',0],
+['Liquidity','#8FB8E0','Could I resell it quickly if I needed to?',0],
+['Price','#8FB8E0','Is this price fair against recent DLD sales?',0],
+['Your goals','#8FB8E0','Is this for yield, growth or a Golden Visa?',0],
+['Developer','#8FB8E0','How did its last projects resell?',0],
+['Location','#8FB8E0','What new supply is coming nearby?',0],
+['Building','#8FB8E0','How will it hold up after five years?',0],
+['Liquidity','#8FB8E0','How many units like this sold last year?',0],
+['Price','#8FB8E0','Does the payment plan hide a premium?',0],
+['Your goals','#8FB8E0','When do I want my money back?',0]
 ];
 var P=[[4,17],[27,15],[50,16],[73,14],[86,25],[9,33],[34,31],[60,28],[80,41],[45,46],[67,54],[86,61]];
-T.forEach(function(t,i){var s=document.createElement('div');var p=P[i%P.length];s.className='lz-tag'+(t[3]?' hot':'')+((i%2||p[1]>40)?' m-hide':'');s.innerHTML='<small><i></i>'+t[0]+'</small><b>\u201c'+t[2]+'\u201d</b>';s.style.setProperty('--c',t[1]);s.style.left='min('+p[0]+'%, calc(100% - '+(window.innerWidth<860?185:250)+'px))';s.style.top=p[1]+'%';s.style.setProperty('--d',(7+(i*1.7)%6)+'s');s.style.setProperty('--dl',(-(i*0.9)%5)+'s');s.style.setProperty('--mx',((i%3)-1)*10+'px');s.style.setProperty('--my',(i%2?-12:10)+'px');s.style.transitionDelay=(i*70)+'ms';tagsBox.appendChild(s);});
+T.forEach(function(t,i){var s=document.createElement('div');var p=P[i%P.length];s.className='lz-tag'+(t[3]?' hot':'')+((i%2||p[1]>40)?' m-hide':'');s.innerHTML='<small><i></i>'+t[0]+'</small><b>'+t[2]+'</b>';s.style.setProperty('--c',t[1]);s.style.left='min('+p[0]+'%, calc(100% - '+(window.innerWidth<860?185:250)+'px))';s.style.top=p[1]+'%';s.style.setProperty('--d',(7+(i*1.7)%6)+'s');s.style.setProperty('--dl',(-(i*0.9)%5)+'s');s.style.setProperty('--mx',((i%3)-1)*10+'px');s.style.setProperty('--my',(i%2?-12:10)+'px');s.style.transitionDelay=(i*70)+'ms';tagsBox.appendChild(s);});
 var IW=2560,IH=1440,HX=1675,HY=1060;
 var W,H,R,hx,hy;
 function layout(){W=hero.clientWidth;H=hero.clientHeight;R=W<860?Math.max(120,W*0.32):Math.min(240,Math.max(160,W*0.145));var s=Math.max(W/IW,H/IH)*1.03,ox=(W-IW*s)*(W<860?.45:.5),oy=(H-IH*s)/2,X=W<860?1330:HX,Y=W<860?1040:HY;hx=ox+X*s;hy=oy+Y*s;var cw=W<860?200:250,cl=Math.min(Math.max(hx+34,12),W-12-cw)-hx;card.style.left=cl+'px';card.classList.toggle('noline',cl<0);hero.style.setProperty('--hx',hx+'px');hero.style.setProperty('--hy',hy+'px');}
