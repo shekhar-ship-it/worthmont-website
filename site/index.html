@@ -171,7 +171,7 @@ body.past-hero .mcta{opacity:1;pointer-events:auto;transform:translate(-50%,0)!i
 .lz.lz-m.m-clear .lz-mcard .pin,.lz.lz-m.m-clear .lz-mcard .cd{opacity:1}.lz.lz-m.m-clear .lz-mcard .cd{transform:none}.lz.lz-m.m-clear .lz-mcard .ln{transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){.lz.lz-m *{transition:none!important}}
 
-/* mobile first screen v2: hype crossed out, then three buildings come into focus as the shortlist */
+/* mobile first screen v3: three checks tick in, then three buildings come into focus as the shortlist */
 .lzm{display:none}
 @media(max-width:860px){
 .lz .lz-base,.lz .lz-tags,.lz .lz-clear,.lz .lz-ring,.lz .lz-hot,.lz .lz-mcard{display:none!important}
@@ -186,19 +186,19 @@ body.past-hero .mcta{opacity:1;pointer-events:auto;transform:translate(-50%,0)!i
 .lzm-fr{position:absolute;opacity:0;animation:lzmFrame 9.35s infinite both;--c:#D6E6F5;background:linear-gradient(var(--c),var(--c)) 0 0/12px 1.5px,linear-gradient(var(--c),var(--c)) 0 0/1.5px 12px,linear-gradient(var(--c),var(--c)) 100% 0/12px 1.5px,linear-gradient(var(--c),var(--c)) 100% 0/1.5px 12px,linear-gradient(var(--c),var(--c)) 0 100%/12px 1.5px,linear-gradient(var(--c),var(--c)) 0 100%/1.5px 12px,linear-gradient(var(--c),var(--c)) 100% 100%/12px 1.5px,linear-gradient(var(--c),var(--c)) 100% 100%/1.5px 12px;background-repeat:no-repeat}
 .lzm-qs{position:absolute;left:26px;right:30px;top:116px;display:flex;flex-direction:column;gap:26px}
 .lzm-q{position:relative;opacity:0;animation:lzmQ1 9.35s infinite both}.lzm-q.q2{animation-name:lzmQ2}.lzm-q.q3{animation-name:lzmQ3}
-.lzm-q p{margin:0;font:italic 500 27px/1.15 'Cormorant Garamond',Georgia,serif;color:#E8EEF6}
-.lzm-q small{display:block;margin-top:6px;font:400 12px Inter,Arial,sans-serif;color:#A9BCD3}
+.lzm-q p{margin:0;display:flex;align-items:center;gap:12px;font:500 27px/1.15 'Cormorant Garamond',Georgia,serif;color:#F2F6FB}
+.lzm-q small{display:block;margin-top:6px;padding-left:36px;font:400 12px Inter,Arial,sans-serif;color:#A9BCD3}
 .lzm-q.r{align-self:flex-end;text-align:right}
-.lzm-q i{position:absolute;left:-4px;right:-4px;top:15px;height:2px;background:#E9776A;transform-origin:left;transform:scaleX(0);animation:lzmS1 9.35s infinite both}.lzm-q.q2 i{animation-name:lzmS2}.lzm-q.q3 i{animation-name:lzmS3}
+.lzm-q i{flex:none;position:relative;width:24px;height:24px;border-radius:50%;background:#BFD5EA;transform:scale(0);animation:lzmS1 9.35s infinite both}.lzm-q i::after{content:"";position:absolute;left:8.5px;top:4.5px;width:5px;height:10px;border:solid #071326;border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}.lzm-q.q2 i{animation-name:lzmS2}.lzm-q.q3 i{animation-name:lzmS3}
 .lzm-ann{position:absolute;left:26px;right:60px;top:128px;text-shadow:0 1px 10px rgba(7,19,38,.95);opacity:0;animation:lzmAnn 9.35s infinite both}
 .lzm-ann p{margin:0;font:500 27px/1.02 'Cormorant Garamond',Georgia,serif;color:#fff}
 .lzm-ann span{display:block;margin-top:8px;font:400 12.5px/1.5 Inter,Arial,sans-serif;color:#D6E0EC}
 @keyframes lzmQ1{0%,2%{opacity:0;transform:translateY(6px)}7%,47%{opacity:1;transform:none}52%,100%{opacity:0;transform:none}}
 @keyframes lzmQ2{0%,14%{opacity:0;transform:translateY(6px)}19%,47%{opacity:1;transform:none}52%,100%{opacity:0;transform:none}}
 @keyframes lzmQ3{0%,26%{opacity:0;transform:translateY(6px)}31%,47%{opacity:1;transform:none}52%,100%{opacity:0;transform:none}}
-@keyframes lzmS1{0%,10%{transform:scaleX(0)}14%,100%{transform:scaleX(1)}}
-@keyframes lzmS2{0%,22%{transform:scaleX(0)}26%,100%{transform:scaleX(1)}}
-@keyframes lzmS3{0%,34%{transform:scaleX(0)}38%,100%{transform:scaleX(1)}}
+@keyframes lzmS1{0%,10%{transform:scale(0)}14%,100%{transform:scale(1)}}
+@keyframes lzmS2{0%,22%{transform:scale(0)}26%,100%{transform:scale(1)}}
+@keyframes lzmS3{0%,34%{transform:scale(0)}38%,100%{transform:scale(1)}}
 @keyframes lzmPick{0%,52%{opacity:0}60%,94%{opacity:1}100%{opacity:0}}
 @keyframes lzmFrame{0%,54%{opacity:0;transform:scale(1.15)}62%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
 @keyframes lzmAnn{0%,64%{opacity:0;transform:translateY(6px)}71%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
@@ -222,9 +222,9 @@ body.past-hero .mcta{opacity:1;pointer-events:auto;transform:translate(-50%,0)!i
 <span class="lzm-fr" style="left:176px;top:286px;width:46px;height:152px;animation-delay:.3s"></span>
 <span class="lzm-fr" style="left:310px;top:282px;width:46px;height:120px;animation-delay:.6s"></span>
 <div class="lzm-qs">
-<div class="lzm-q"><p>“Guaranteed 10% a year.”</p><small>Heard from a broker</small><i></i></div>
-<div class="lzm-q r q2"><p>“Prices go up this Friday.”</p><small>Heard at a launch event</small><i></i></div>
-<div class="lzm-q q3"><p>“Flip it before handover.”</p><small>Heard in an ad</small><i></i></div>
+<div class="lzm-q"><p><i></i>Developer track record</p><small>Delivered on time, built as promised</small></div>
+<div class="lzm-q q2"><p><i></i>Real rental demand</p><small>Tenants and jobs, not launch-day buzz</small></div>
+<div class="lzm-q q3"><p><i></i>Resale liquidity</p><small>Buyers there when you want to exit</small></div>
 </div>
 <div class="lzm-ann"><p>3 made the shortlist</p><span>They passed all 5 checks: developer, location, building, liquidity and your goals.</span></div>
 </div><div class="lzm-edge"></div></div>
@@ -233,7 +233,7 @@ body.past-hero .mcta{opacity:1;pointer-events:auto;transform:translate(-50%,0)!i
 <div class="txt">
 <p class="lz-eyebrow">Dubai real estate advisory</p>
 <h1 class="lz-h1">See Dubai <em>clearly.</em></h1>
-<p class="lz-p">The market sells hype. We cut through it, so your capital only meets the few properties built to perform. <b>Strategy first. Property second.</b></p>
+<p class="lz-p">Dubai is a great market, but not every property in it is a great investment. We find the few that are and match them to your goals. <b>Strategy first. Property second.</b></p>
 <div class="lz-cta"><a class="btn" href="#contact" style="color:#0A1A33;padding:17px 30px;border-radius:999px;font:600 15px Inter,Arial,sans-serif">Book a strategy call</a><a class="ghost" href="#filter" style="border:1px solid rgba(214,230,245,.5);padding:17px 30px;border-radius:999px;font:500 15px Inter,Arial,sans-serif">See how we filter</a></div>
 </div>
 <div class="lz-hint"><i></i><span>Move the lens to <b>cut through the noise</b></span></div>
